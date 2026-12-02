@@ -145,6 +145,7 @@ class KitTests(unittest.TestCase):
         self.assertIn("Handover:", hand)
         self.assertIn("Not in this release", hand)
         self.assertIn("Sound, 3D, product screens", hand)
+        self.assertIn("mobile app-store screenshot sizes", hand)
         self.assertNotIn("Motion, sound, video, 3D and landing pages", hand)
         self.assertIn("sh brand/build/rebuild.sh", hand)
         self.assertIn("recorded product changes: none", hand)

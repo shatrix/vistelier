@@ -16,7 +16,7 @@ Nine steps, five gates. Move between steps with `vst.py step <step>`; gates are 
 | `directions` ◆ | Two or three truly different routes | the brief | moodboard, palette, type and one sample per direction | `decide --gate directions` |
 | `logo` ◆ | A mark that is theirs | the chosen direction | rounds of 3 to 6 marks on one sheet, at real sizes, then refine, then final | `decide --gate logo` (no lock yet) |
 | `system` ◆ | One system for everything after | the final logo, the direction | colours, type, logo rules, voice, a brand sheet; `brand.json` filled; `vst.py tokens --approved` | fill `logo.clear_space` and `logo.min_size_px`, then `decide --gate system`; lock `logo` and the other parts |
-| `packages` | Make what the client needs next (apply the brand, branded screenshots, social posts) | the locked system | one package at a time; the first piece is approved, then the rest | `decide --gate packages` and the package commands |
+| `packages` | Make what the client needs next (apply the brand, branded screenshots, social posts, landing page, one-page PDF, motion video) | the locked system | one package at a time; the first piece is approved, then the rest | `decide --gate packages` and the package commands |
 | `handover` | Leave nothing unclear | everything | folders with READMEs (including `kit/guidelines/`); a list of placeholders and what could not be checked | `journal.md`; `placeholders.md` |
 
 ## Step notes
@@ -81,13 +81,15 @@ Nine steps, five gates. Move between steps with `vst.py step <step>`; gates are 
   `kit/guidelines/index.html` with the browser capability (see
   [browser.md](../tools/browser.md)) and print it to A4; the page has print styles.
 - **packages.** Offer the catalogue for the project type: apply the brand, branded
-  screenshots, social posts (see [after-kit.md](../packages/after-kit.md)). Follow `status.next`: it carries one recommendation, its first piece and one
-  question, with `if_yes` and `if_no` (`package skip`). Start with `vst.py package start`,
-  build the first piece with `package finish`, then ask. On a yes, `package approve` builds
-  the rest. Apply is special: `apply plan` makes a diff, and `apply run --said` is the one
-  approval and the only step that changes product files; it needs the approved kit and a clear
-  yes, backs up and records, and `apply undo` restores. Never edit product files by hand. Motion,
-  sound, video, 3D, landing pages and other project types are not available yet.
+  screenshots, social posts, landing page, one-page PDF and motion video (see
+  [after-kit.md](../packages/after-kit.md)). Follow `status.next`: it carries one recommendation,
+  its first piece and one question, with `if_yes` and `if_no` (`package skip`). Start with
+  `vst.py package start`, build the first piece with `package finish`, then ask. On a yes,
+  `package approve` builds the rest. Apply is special: `apply plan` makes a diff, and
+  `apply run --said` is the one approval and the only step that changes product files; it needs
+  the approved kit and a clear yes, backs up and records, and `apply undo` restores. Never edit
+  product files by hand. Sound, 3D, product screens, trailers, ad campaigns, larger print jobs
+  and mobile app-store screenshot sizes are not available yet.
 
 ## The gate protocol
 

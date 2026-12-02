@@ -208,9 +208,9 @@ Goal: the full kit, built and checked, shown once. Nothing is locked until the c
 
     Use real screenshots or photos from a normal session, never mock-ups or demo/test builds: no
     demo banner, sample-data label or debug UI. Point `cta_url` at a real route or link (`#` warns);
-    the PDF needs a full `https://` or `mailto:` address. The same finish and approve rhythm
-    applies to the landing page, PDF and motion loop. Sound, 3D, product screens, trailers, ad
-    campaigns and larger print jobs are not available yet; say so plainly and do not invent a menu.
+    the PDF needs a full `https://` or `mailto:` address. The same rhythm applies to the landing
+    page, PDF and motion loop. Sound, 3D, product screens, trailers, ad campaigns, larger print jobs
+    and mobile app-store screenshot sizes are not available yet; say so plainly.
 
 Say: "Here is your kit: logo, colours, type, guidelines and the launch files. I checked every
 file. If you are happy, say yes and I will lock it so everything later matches. Or tell me what

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Documentation corrections:
+
+- The agent guides list all six after-kit packages and the current not-yet list, instead of the
+  earlier three-package wording and the stale landing-page line.
+- The design note now describes the bundled artcraft kit instead of a fetched pinned release.
+- The not-yet list names mobile app-store screenshot sizes beside the other later work.
+
 ## 0.4.0 — 2026-12-02
 
 The first public release. Plainer start, the after-kit packages and the field-test fixes.
