@@ -1,0 +1,13 @@
+{
+  "created": "{{DATE}}",
+  "gates": {},
+  "locks": {},
+  "mode": "quick",
+  "open_question": null,
+  "packages": [],
+  "product_changes": [],
+  "round": null,
+  "schema": 1,
+  "step": "hello",
+  "tool": "vistelier"
+}

@@ -1,0 +1,9 @@
+# Drafts and experiments are not versioned.
+work/
+# Large media stays out of Git. To version media, use Git LFS instead.
+*.mp4
+*.mov
+*.webm
+*.wav
+*.exr
+*.blend1

@@ -1,0 +1,233 @@
+{
+  "axes": {
+    "calm_loud": "-1 means calm, +1 means loud",
+    "classic_technical": "-1 means classic, +1 means technical",
+    "geometric_organic": "-1 means geometric, +1 means organic",
+    "warm_cool": "-1 means warm, +1 means cool"
+  },
+  "tiles": [
+    {
+      "axes": {
+        "calm_loud": -1,
+        "classic_technical": -1,
+        "geometric_organic": 0,
+        "warm_cool": 0
+      },
+      "colors": [
+        "#ECEBE6",
+        "#2F2E2B",
+        "#8C9480"
+      ],
+      "density": "sparse",
+      "genre": "serif",
+      "id": "t01",
+      "motif": "arches",
+      "name": "Quiet paper"
+    },
+    {
+      "axes": {
+        "calm_loud": 1,
+        "classic_technical": 1,
+        "geometric_organic": -1,
+        "warm_cool": 1
+      },
+      "colors": [
+        "#0B1D2A",
+        "#00C2A8",
+        "#F2F5F7",
+        "#FF4F3B"
+      ],
+      "density": "dense",
+      "genre": "mono",
+      "id": "t02",
+      "motif": "grid",
+      "name": "Signal grid"
+    },
+    {
+      "axes": {
+        "calm_loud": -1,
+        "classic_technical": 0,
+        "geometric_organic": 1,
+        "warm_cool": -1
+      },
+      "colors": [
+        "#E8EFE2",
+        "#5C7A4B",
+        "#D9A441",
+        "#2E3A28"
+      ],
+      "density": "medium",
+      "genre": "sans",
+      "id": "t03",
+      "motif": "blobs",
+      "name": "Soft garden"
+    },
+    {
+      "axes": {
+        "calm_loud": 1,
+        "classic_technical": -1,
+        "geometric_organic": 1,
+        "warm_cool": -1
+      },
+      "colors": [
+        "#F7D23E",
+        "#D6336C",
+        "#1F1F1F",
+        "#FFFFFF"
+      ],
+      "density": "dense",
+      "genre": "script",
+      "id": "t04",
+      "motif": "blobs",
+      "name": "Street market"
+    },
+    {
+      "axes": {
+        "calm_loud": -1,
+        "classic_technical": 1,
+        "geometric_organic": -1,
+        "warm_cool": 1
+      },
+      "colors": [
+        "#D7DDE1",
+        "#4A5560",
+        "#1B2228"
+      ],
+      "density": "sparse",
+      "genre": "sans",
+      "id": "t05",
+      "motif": "grid",
+      "name": "Cold steel"
+    },
+    {
+      "axes": {
+        "calm_loud": 0,
+        "classic_technical": 1,
+        "geometric_organic": -1,
+        "warm_cool": 1
+      },
+      "colors": [
+        "#10141A",
+        "#3DDC97",
+        "#9AA5B1"
+      ],
+      "density": "medium",
+      "genre": "mono",
+      "id": "t06",
+      "motif": "circles",
+      "name": "Night lab"
+    },
+    {
+      "axes": {
+        "calm_loud": -1,
+        "classic_technical": -1,
+        "geometric_organic": 0,
+        "warm_cool": -1
+      },
+      "colors": [
+        "#1E3A34",
+        "#C9A227",
+        "#EFEDE6",
+        "#5B4636"
+      ],
+      "density": "medium",
+      "genre": "naskh",
+      "id": "t07",
+      "motif": "arches",
+      "name": "Old library"
+    },
+    {
+      "axes": {
+        "calm_loud": 1,
+        "classic_technical": 0,
+        "geometric_organic": 1,
+        "warm_cool": 0
+      },
+      "colors": [
+        "#FF6B35",
+        "#2EC4B6",
+        "#FFE14D",
+        "#1B1B3A"
+      ],
+      "density": "dense",
+      "genre": "display",
+      "id": "t08",
+      "motif": "circles",
+      "name": "Bright toybox"
+    },
+    {
+      "axes": {
+        "calm_loud": 0,
+        "classic_technical": -1,
+        "geometric_organic": 1,
+        "warm_cool": -1
+      },
+      "colors": [
+        "#F6F4F0",
+        "#E0A458",
+        "#A23B72",
+        "#2B2D42"
+      ],
+      "density": "sparse",
+      "genre": "ruqaa",
+      "id": "t09",
+      "motif": "arches",
+      "name": "Sunset ink"
+    },
+    {
+      "axes": {
+        "calm_loud": 1,
+        "classic_technical": 0,
+        "geometric_organic": -1,
+        "warm_cool": 0
+      },
+      "colors": [
+        "#111111",
+        "#FF2E4C",
+        "#F2F2F2",
+        "#FFD400"
+      ],
+      "density": "dense",
+      "genre": "kufi",
+      "id": "t10",
+      "motif": "shards",
+      "name": "Shard poster"
+    },
+    {
+      "axes": {
+        "calm_loud": -1,
+        "classic_technical": 0,
+        "geometric_organic": -1,
+        "warm_cool": 1
+      },
+      "colors": [
+        "#E6F2F5",
+        "#7FB7C9",
+        "#1F4E5F"
+      ],
+      "density": "sparse",
+      "genre": "sans",
+      "id": "t11",
+      "motif": "stripes",
+      "name": "Ice drift"
+    },
+    {
+      "axes": {
+        "calm_loud": 0,
+        "classic_technical": 1,
+        "geometric_organic": -1,
+        "warm_cool": 1
+      },
+      "colors": [
+        "#1C3F94",
+        "#FFFFFF",
+        "#9DB4E8"
+      ],
+      "density": "medium",
+      "genre": "sans",
+      "id": "t12",
+      "motif": "stripes",
+      "name": "Blueprint"
+    }
+  ]
+}

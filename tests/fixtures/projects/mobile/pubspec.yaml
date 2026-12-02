@@ -1,0 +1,5 @@
+name: example_steps
+description: Counts steps.
+dependencies:
+  flutter:
+    sdk: flutter

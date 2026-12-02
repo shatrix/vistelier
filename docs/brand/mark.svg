@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100" viewBox="0 0 100 100">
+  <title>mark.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <polygon points="30,84 70,84 90,97 10,97" fill="#ffeba8"/>
+    <path d="M28 10 L72 10 C75.314 10 78 12.686 78 16 L78 84 C78 87.314 75.314 90 72 90 L28 90 C24.686 90 22 87.314 22 84 L22 16 C22 12.686 24.686 10 28 10 Z" fill="#0b3d2a" stroke="#00764c" stroke-width="3"/>
+    <rect x="30" y="18" width="40" height="64" fill="#ffd75e"/>
+    <polygon points="30,18 52,24 52,78 30,82" fill="#00764c"/>
+    <circle cx="48" cy="52" r="2.6" fill="#ffd75e"/>
+  </g>
+</svg>

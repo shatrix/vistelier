@@ -1,0 +1,41 @@
+{
+  "colors": {
+    "accent": {"hex": "#0B5FFF", "name": "Signal Blue", "use": "Links and key actions"},
+    "primary": {"hex": "#12263A", "name": "Deep Navy", "use": "Headlines and the logo"},
+    "surface": {"hex": "#FFFFFF", "name": "Paper", "use": "Page background"},
+    "text": {"hex": "#1A1A1A", "name": "Ink", "use": "Body text"}
+  },
+  "contrast_pairs": [
+    {"bg": "surface", "fg": "text", "min": 7.0},
+    {"bg": "surface", "fg": "primary", "min": 4.5},
+    {"bg": "surface", "fg": "accent", "min": 4.5}
+  ],
+  "identity": {
+    "name": "Example Project",
+    "spelling": "Example Project",
+    "story": "A small studio that makes calm, readable things.",
+    "tagline": "Clear by default"
+  },
+  "imagery": {"never": ["stock handshakes"], "style": "Natural light, plain backgrounds"},
+  "logo": {
+    "clear_space": "Height of the first letter on every side",
+    "min_size_px": 24,
+    "variants": {
+      "primary": {"pdf": "logo/primary.pdf", "png": "logo/primary.png", "svg": "logo/primary.svg"}
+    }
+  },
+  "motion": {
+    "durations": {"fast": 0.15, "slow": 0.4},
+    "easing": {"standard": "cubic-bezier(0.2, 0, 0, 1)"}
+  },
+  "schema": 1,
+  "sound": {"loudness_lufs": -16.0, "true_peak_dbtp": -1.0},
+  "typography": {
+    "families": [
+      {"family": "Example Sans", "files": ["fonts/ExampleSans-Regular.woff2"],
+       "licence": "SIL OFL 1.1", "role": "text", "weights": [400, 700]}
+    ],
+    "scale": [12, 14, 16, 20, 28, 40]
+  },
+  "voice": {"avoid": ["jargon"], "tone": ["plain", "warm"], "use": ["short sentences"]}
+}

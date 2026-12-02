@@ -1,0 +1,253 @@
+{
+  "tools": {
+    "figcraft": {
+      "command": "figcraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "vectorcraft": {
+      "command": "vectorcraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "designcraft": {
+      "command": "designcraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "deckcraft": {
+      "command": "deckcraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "photocraft": {
+      "command": "photocraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "lightcraft": {
+      "command": "lightcraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "effectcraft": {
+      "command": "effectcraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "anicraft": {
+      "command": "anicraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "filmcraft": {
+      "command": "filmcraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "solidcraft": {
+      "command": "solidcraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "materialcraft": {
+      "command": "materialcraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "texturecraft": {
+      "command": "texturecraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "soundcraft": {
+      "command": "soundcraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "pdfcraft": {
+      "command": "pdfcraft-cli",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "artcraft",
+      "install": [
+        "sh .agents/skills/artcraft/scripts/install.sh"
+      ]
+    },
+    "browser": {
+      "command": "playwright",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "external",
+      "install": [
+        "sudo apt install pipx",
+        "pipx install playwright",
+        "playwright install chromium"
+      ]
+    },
+    "blender": {
+      "command": "blender",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "external",
+      "install": [
+        "sudo apt install blender"
+      ]
+    },
+    "ffmpeg": {
+      "command": "ffmpeg",
+      "version_args": [
+        "-version"
+      ],
+      "kind": "external",
+      "install": [
+        "sudo apt install ffmpeg"
+      ]
+    },
+    "inkscape": {
+      "command": "inkscape",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "external",
+      "install": [
+        "sudo apt install inkscape"
+      ]
+    },
+    "rsvg": {
+      "command": "rsvg-convert",
+      "version_args": [
+        "--version"
+      ],
+      "kind": "external",
+      "install": [
+        "sudo apt install librsvg2-bin"
+      ]
+    }
+  },
+  "capabilities": {
+    "vector": [
+      "vectorcraft",
+      "inkscape",
+      "rsvg"
+    ],
+    "ui": [
+      "figcraft",
+      "browser"
+    ],
+    "print": [
+      "designcraft"
+    ],
+    "deck": [
+      "deckcraft"
+    ],
+    "photo": [
+      "photocraft"
+    ],
+    "raw": [
+      "lightcraft"
+    ],
+    "motion": [
+      "effectcraft",
+      "blender"
+    ],
+    "animation2d": [
+      "anicraft"
+    ],
+    "video": [
+      "filmcraft",
+      "ffmpeg"
+    ],
+    "model3d": [
+      "solidcraft",
+      "blender"
+    ],
+    "material": [
+      "materialcraft"
+    ],
+    "render3d": [
+      "texturecraft",
+      "blender"
+    ],
+    "sound": [
+      "soundcraft"
+    ],
+    "web": [
+      "browser"
+    ],
+    "capture": [
+      "browser"
+    ],
+    "pdf": [
+      "pdfcraft"
+    ]
+  }
+}

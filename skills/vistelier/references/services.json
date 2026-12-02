@@ -1,0 +1,459 @@
+{
+  "later": [
+    {
+      "id": "sonic-logo",
+      "label": "Sonic logo"
+    },
+    {
+      "id": "trailer",
+      "label": "Trailer"
+    },
+    {
+      "id": "3d-render",
+      "label": "3D render"
+    },
+    {
+      "id": "product-screens",
+      "label": "Product screens"
+    },
+    {
+      "id": "marketing-kit",
+      "label": "Marketing kit"
+    },
+    {
+      "id": "campaign",
+      "label": "Campaign"
+    }
+  ],
+  "next": [],
+  "not_yet_summary": "sound, 3D, product screens, trailers, ad campaigns and larger print jobs",
+  "now": [
+    {
+      "checks": [
+        "vst.py qa",
+        "vst.py lint",
+        "vst.py check"
+      ],
+      "commands": [
+        "vst.py kit draft",
+        "vst.py kit check",
+        "vst.py kit approve --said \"...\""
+      ],
+      "description": "The approved logo, colour roles, type, tokens and the brand sheet.",
+      "guide": "references/method/quick-path.md",
+      "id": "brand-kit",
+      "intro": "a logo, with the colours and fonts that go with it",
+      "label": "Brand kit",
+      "outputs": [
+        "kit/logo/",
+        "kit/tokens/",
+        "kit/guidelines/"
+      ]
+    },
+    {
+      "checks": [
+        "vst.py qa",
+        "vst.py lint"
+      ],
+      "commands": [
+        "vst.py export launch --draft",
+        "vst.py export launch"
+      ],
+      "description": "The files a new project needs on day one, made from the approved logo.",
+      "guide": "references/desks/launch.md",
+      "id": "launch-essentials",
+      "intro": "the small images every project needs: favicon, app icons and link previews",
+      "label": "Launch images",
+      "outputs": [
+        "deliveries/launch/"
+      ]
+    },
+    {
+      "checks": [
+        "vst.py qa",
+        "vst.py lint"
+      ],
+      "commands": [
+        "vst.py guidelines --draft",
+        "vst.py guidelines"
+      ],
+      "description": "The full brand guide: logo rules, colour, type, voice and applied examples.",
+      "guide": "references/method/journey.md",
+      "id": "guidelines",
+      "intro": "a one-page guide that shows how to use your new look",
+      "label": "Brand guidelines",
+      "outputs": [
+        "kit/guidelines/index.html"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "checks": [
+        "plan",
+        "diff",
+        "explicit yes",
+        "backup",
+        "undo",
+        "no commit"
+      ],
+      "commands": [
+        "vst.py package start apply-brand --round R",
+        "vst.py apply plan --round R --file TARGET=SOURCE ...",
+        "vst.py apply run --round R --said TEXT"
+      ],
+      "description": "A planned, diffed and approved copy of prepared brand files into the project, with a backup and undo.",
+      "first_piece": "a diff preview of the exact files",
+      "guide": "references/packages/after-kit.md",
+      "id": "apply-brand",
+      "inputs": [
+        "files prepared in the workspace"
+      ],
+      "intro": "apply the approved brand to your project's files, such as colours, fonts and the favicon, after you approve the exact changes",
+      "label": "Apply the brand to your project",
+      "outputs": [
+        "the approved project files"
+      ],
+      "stage": "now",
+      "tools": [
+        "vector",
+        "browser"
+      ]
+    },
+    {
+      "checks": [
+        "dimensions",
+        "brand colours",
+        "caption fit",
+        "claims",
+        "README"
+      ],
+      "commands": [
+        "vst.py package start store-screenshots --round R --screenshot FILE",
+        "vst.py package finish store-screenshots",
+        "vst.py package approve store-screenshots --said TEXT"
+      ],
+      "description": "Real screenshots of the product in branded frames, with a first hero image and a checked README.",
+      "first_piece": "one 1920x1080 hero screenshot",
+      "guide": "references/packages/after-kit.md",
+      "id": "store-screenshots",
+      "inputs": [
+        "real screenshots of the product, or photos of a physical product",
+        "captions"
+      ],
+      "intro": "your real screenshots in branded frames, for a store page, a website or a launch",
+      "label": "Branded screenshots",
+      "outputs": [
+        "deliveries/screenshots/"
+      ],
+      "stage": "now",
+      "tools": [
+        "browser"
+      ]
+    },
+    {
+      "checks": [
+        "dimensions",
+        "contrast",
+        "caption fit",
+        "claims",
+        "sources"
+      ],
+      "commands": [
+        "vst.py package start social-posts --round R --screenshot FILE",
+        "vst.py package finish social-posts",
+        "vst.py package approve social-posts --said TEXT"
+      ],
+      "description": "Square, portrait and link-card launch images from the same real screenshot or brand graphic and the brand system.",
+      "first_piece": "one 1080x1080 square post",
+      "guide": "references/packages/after-kit.md",
+      "id": "social-posts",
+      "inputs": [
+        "real screenshots of the product, or photos of a physical product",
+        "captions"
+      ],
+      "intro": "social launch posts in square, portrait and link-card sizes",
+      "label": "Social posts",
+      "outputs": [
+        "deliveries/social/"
+      ],
+      "stage": "now",
+      "tools": [
+        "browser"
+      ]
+    },
+    {
+      "checks": [
+        "responsive",
+        "contrast",
+        "copy",
+        "links",
+        "README",
+        "local assets"
+      ],
+      "commands": [
+        "vst.py package start landing-page --round R --copy FILE [--screenshot FILE]",
+        "vst.py package finish landing-page",
+        "vst.py package approve landing-page --said TEXT"
+      ],
+      "description": "A one-page launch site built from the approved kit, with desktop and phone previews.",
+      "first_piece": "one desktop landing page",
+      "guide": "references/packages/after-kit.md",
+      "id": "landing-page",
+      "inputs": [
+        "approved copy",
+        "optional screenshot or photo"
+      ],
+      "intro": "a one-page launch site that shows what the project is and how to try it",
+      "label": "Landing page",
+      "outputs": [
+        "deliveries/landing/"
+      ],
+      "stage": "now",
+      "tools": [
+        "browser"
+      ]
+    },
+    {
+      "checks": [
+        "A4 page",
+        "one page",
+        "fonts",
+        "copy fit",
+        "README",
+        "local assets"
+      ],
+      "commands": [
+        "vst.py package start one-page-pdf --round R --copy FILE [--screenshot FILE]",
+        "vst.py package finish one-page-pdf",
+        "vst.py package approve one-page-pdf --said TEXT"
+      ],
+      "description": "A single A4 page built from the approved kit, for an office printer or PDF sharing.",
+      "first_piece": "one A4 one-page PDF",
+      "guide": "references/packages/after-kit.md",
+      "id": "one-page-pdf",
+      "inputs": [
+        "approved copy",
+        "optional screenshot or photo"
+      ],
+      "intro": "a one-page A4 PDF for a launch, a leave-behind or a printed sheet",
+      "label": "One-page PDF",
+      "outputs": [
+        "deliveries/print/"
+      ],
+      "stage": "now",
+      "tools": [
+        "browser",
+        "pdf"
+      ]
+    },
+    {
+      "checks": [
+        "dimensions",
+        "duration",
+        "H.264",
+        "silent",
+        "README",
+        "local assets"
+      ],
+      "commands": [
+        "vst.py package start motion-video --round R",
+        "vst.py package finish motion-video",
+        "vst.py package approve motion-video --said TEXT"
+      ],
+      "description": "A short silent logo loop from the approved logo, in square and wide sizes.",
+      "first_piece": "one 1080x1080 logo loop",
+      "guide": "references/packages/after-kit.md",
+      "id": "motion-video",
+      "inputs": [
+        "the approved logo in the kit"
+      ],
+      "intro": "a short silent logo loop for social and the web",
+      "label": "Motion video",
+      "outputs": [
+        "deliveries/motion/"
+      ],
+      "stage": "now",
+      "tools": [
+        "vector",
+        "video"
+      ]
+    }
+  ],
+  "project_types": {
+    "agency": {
+      "next": [],
+      "now": [
+        "brand-kit",
+        "launch-essentials",
+        "guidelines"
+      ],
+      "packages": [
+        "apply-brand",
+        "store-screenshots",
+        "social-posts",
+        "landing-page",
+        "one-page-pdf",
+        "motion-video"
+      ]
+    },
+    "desktop": {
+      "next": [],
+      "now": [
+        "brand-kit",
+        "launch-essentials",
+        "guidelines"
+      ],
+      "packages": [
+        "apply-brand",
+        "store-screenshots",
+        "social-posts",
+        "landing-page",
+        "one-page-pdf",
+        "motion-video"
+      ]
+    },
+    "ecommerce": {
+      "next": [],
+      "now": [
+        "brand-kit",
+        "launch-essentials",
+        "guidelines"
+      ],
+      "packages": [
+        "apply-brand",
+        "store-screenshots",
+        "social-posts",
+        "landing-page",
+        "one-page-pdf",
+        "motion-video"
+      ]
+    },
+    "game": {
+      "next": [],
+      "now": [
+        "brand-kit",
+        "launch-essentials",
+        "guidelines"
+      ],
+      "packages": [
+        "apply-brand",
+        "store-screenshots",
+        "social-posts",
+        "landing-page",
+        "one-page-pdf",
+        "motion-video"
+      ]
+    },
+    "media": {
+      "next": [],
+      "now": [
+        "brand-kit",
+        "launch-essentials",
+        "guidelines"
+      ],
+      "packages": [
+        "apply-brand",
+        "store-screenshots",
+        "social-posts",
+        "landing-page",
+        "one-page-pdf",
+        "motion-video"
+      ]
+    },
+    "mobile": {
+      "next": [],
+      "now": [
+        "brand-kit",
+        "launch-essentials",
+        "guidelines"
+      ],
+      "packages": [
+        "apply-brand",
+        "social-posts",
+        "landing-page",
+        "one-page-pdf",
+        "motion-video"
+      ]
+    },
+    "oss": {
+      "next": [],
+      "now": [
+        "brand-kit",
+        "launch-essentials",
+        "guidelines"
+      ],
+      "packages": [
+        "apply-brand",
+        "store-screenshots",
+        "social-posts",
+        "landing-page",
+        "one-page-pdf",
+        "motion-video"
+      ]
+    },
+    "personal": {
+      "next": [],
+      "now": [
+        "brand-kit",
+        "launch-essentials",
+        "guidelines"
+      ],
+      "packages": [
+        "apply-brand",
+        "store-screenshots",
+        "social-posts",
+        "landing-page",
+        "one-page-pdf",
+        "motion-video"
+      ]
+    },
+    "physical": {
+      "next": [],
+      "now": [
+        "brand-kit",
+        "launch-essentials",
+        "guidelines"
+      ],
+      "packages": [
+        "apply-brand",
+        "social-posts",
+        "landing-page",
+        "one-page-pdf",
+        "motion-video"
+      ]
+    },
+    "saas": {
+      "next": [],
+      "now": [
+        "brand-kit",
+        "launch-essentials",
+        "guidelines"
+      ],
+      "packages": [
+        "apply-brand",
+        "store-screenshots",
+        "social-posts",
+        "landing-page",
+        "one-page-pdf",
+        "motion-video"
+      ]
+    },
+    "unknown": {
+      "next": [],
+      "now": [
+        "brand-kit",
+        "launch-essentials",
+        "guidelines"
+      ],
+      "packages": [
+        "apply-brand",
+        "social-posts",
+        "landing-page",
+        "one-page-pdf",
+        "motion-video"
+      ]
+    }
+  },
+  "schema": 1
+}

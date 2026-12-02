@@ -1,0 +1,1687 @@
+{
+  "commit": "5026800714d07231937d92eb4cceabf06e05d74e",
+  "families": [
+    {
+      "character": "Fat, dramatic Didone for big statements.",
+      "family": "Abril Fatface",
+      "files": [
+        {
+          "bytes": 67364,
+          "path": "ofl/abrilfatface/AbrilFatface-Regular.ttf",
+          "sha256": "5971d4a3758a922a9fedc7f6fb825a96341a2e718c45a4b2c9a6b417c8c4dbe9",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/abrilfatface/AbrilFatface-Regular.ttf"
+        }
+      ],
+      "genre": "display",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4415,
+        "sha256": "aba8997e16b1e3888c6e855ba883c70d96bd4375bff8cb9c7ce0f097200f74b8",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/abrilfatface/OFL.txt"
+      },
+      "pairs": [
+        "aref-ruqaa"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "abril-fatface",
+      "uses": [
+        "headlines",
+        "menus",
+        "posters"
+      ],
+      "weights": [
+        400
+      ]
+    },
+    {
+      "character": "Clean and rounded-edged, easy for web text.",
+      "family": "Almarai",
+      "files": [
+        {
+          "bytes": 152824,
+          "path": "ofl/almarai/Almarai-Regular.ttf",
+          "sha256": "5b5cad33c8e5922083728d271cdcda91f96ba291f1307eccc4f4ef732dc19622",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/almarai/Almarai-Regular.ttf"
+        },
+        {
+          "bytes": 156672,
+          "path": "ofl/almarai/Almarai-Bold.ttf",
+          "sha256": "06401391b5b39fbcf2bc0c6a6e03faf992435e7b011183a1861737e913af8613",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/almarai/Almarai-Bold.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4391,
+        "sha256": "142e053c374dd465a92bd7378116b517e344dbc662361308130fc2566db30c2a",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/almarai/OFL.txt"
+      },
+      "pairs": [
+        "public-sans",
+        "work-sans"
+      ],
+      "scripts": [
+        "arabic",
+        "latin"
+      ],
+      "slug": "almarai",
+      "uses": [
+        "body",
+        "web",
+        "headings"
+      ],
+      "weights": [
+        400,
+        700
+      ]
+    },
+    {
+      "character": "Classical Naskh in the traditional book style.",
+      "family": "Amiri",
+      "files": [
+        {
+          "bytes": 431116,
+          "path": "ofl/amiri/Amiri-Regular.ttf",
+          "sha256": "ab391c4147d054c48976e98322ad0eefe1427aa0e0502a12a4c75d80a70cfcd7",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/amiri/Amiri-Regular.ttf"
+        },
+        {
+          "bytes": 413480,
+          "path": "ofl/amiri/Amiri-Bold.ttf",
+          "sha256": "cfccb794268e7d573d857e6d6a67f89cf8a053e8ffd85dfa0c8ec1bb36fc4827",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/amiri/Amiri-Bold.ttf"
+        }
+      ],
+      "genre": "naskh",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4389,
+        "sha256": "72de68e5954f4fdd24702292ef5a32f003ca960ec9330dc86e5eefb5dffb9b22",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/amiri/OFL.txt"
+      },
+      "pairs": [
+        "cormorant-garamond",
+        "dancing-script",
+        "eb-garamond",
+        "fraunces",
+        "libre-baskerville",
+        "lora",
+        "newsreader",
+        "source-sans-3"
+      ],
+      "scripts": [
+        "arabic",
+        "latin"
+      ],
+      "slug": "amiri",
+      "uses": [
+        "body",
+        "books",
+        "heritage"
+      ],
+      "weights": [
+        400,
+        700
+      ]
+    },
+    {
+      "character": "Heavy grotesque with strong impact.",
+      "family": "Archivo Black",
+      "files": [
+        {
+          "bytes": 90988,
+          "path": "ofl/archivoblack/ArchivoBlack-Regular.ttf",
+          "sha256": "dd9a89a019b4849f66ab75455fe7bdf931311042cbb0f0f97acc061539703180",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/archivoblack/ArchivoBlack-Regular.ttf"
+        }
+      ],
+      "genre": "display",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4492,
+        "sha256": "3173acd82f8c6159b5b1037b539fcbd4edff68e65c2ea8b9412b5a5ca97b08ff",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/archivoblack/OFL.txt"
+      },
+      "pairs": [
+        "baloo-bhaijaan-2",
+        "lalezar"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "archivo-black",
+      "uses": [
+        "headlines",
+        "posters",
+        "signs"
+      ],
+      "weights": [
+        400
+      ]
+    },
+    {
+      "character": "Handwritten Ruqaa, compact and expressive.",
+      "family": "Aref Ruqaa",
+      "files": [
+        {
+          "bytes": 110696,
+          "path": "ofl/arefruqaa/ArefRuqaa-Regular.ttf",
+          "sha256": "ceb786d83ba92f35e96efcd8623c2858d288e0c543c8761ba35b1020989464f9",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/arefruqaa/ArefRuqaa-Regular.ttf"
+        },
+        {
+          "bytes": 123852,
+          "path": "ofl/arefruqaa/ArefRuqaa-Bold.ttf",
+          "sha256": "247071015b7eefd63f94d6e47949c5d10294ed31bd432f809ba9a219d93f91bb",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/arefruqaa/ArefRuqaa-Bold.ttf"
+        }
+      ],
+      "genre": "ruqaa",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4464,
+        "sha256": "41ac14451a624c69490e24b9aaaaa1f65dc9dc17c3f6f38172fc43d5ba654a1b",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/arefruqaa/OFL.txt"
+      },
+      "pairs": [
+        "abril-fatface",
+        "cormorant-garamond",
+        "playfair-display"
+      ],
+      "scripts": [
+        "arabic",
+        "latin"
+      ],
+      "slug": "aref-ruqaa",
+      "uses": [
+        "headlines",
+        "invitations",
+        "accents"
+      ],
+      "weights": [
+        400,
+        700
+      ]
+    },
+    {
+      "character": "Round, bubbly and friendly.",
+      "family": "Baloo Bhaijaan 2",
+      "files": [
+        {
+          "bytes": 285508,
+          "path": "ofl/baloobhaijaan2/BalooBhaijaan2[wght].ttf",
+          "sha256": "3e9f07fbc796c0ddcb3e6e0aa26f9c86741d9f5b7f5cb72f4ed3c06e55a19336",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/baloobhaijaan2/BalooBhaijaan2%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "display",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4384,
+        "sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/baloobhaijaan2/OFL.txt"
+      },
+      "pairs": [
+        "archivo-black",
+        "fraunces",
+        "outfit"
+      ],
+      "scripts": [
+        "arabic",
+        "latin"
+      ],
+      "slug": "baloo-bhaijaan-2",
+      "uses": [
+        "kids",
+        "headlines",
+        "packaging"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ]
+    },
+    {
+      "character": "Tall, all-capital and loud; one weight only.",
+      "family": "Bebas Neue",
+      "files": [
+        {
+          "bytes": 61400,
+          "path": "ofl/bebasneue/BebasNeue-Regular.ttf",
+          "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/bebasneue/BebasNeue-Regular.ttf"
+        }
+      ],
+      "genre": "display",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4337,
+        "sha256": "72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/bebasneue/OFL.txt"
+      },
+      "pairs": [
+        "changa",
+        "lalezar"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "bebas-neue",
+      "uses": [
+        "posters",
+        "headlines",
+        "sports"
+      ],
+      "weights": [
+        400
+      ]
+    },
+    {
+      "character": "Contemporary, clean and geometric Arabic with sharp joins.",
+      "family": "Cairo",
+      "files": [
+        {
+          "bytes": 599548,
+          "path": "ofl/cairo/Cairo[slnt,wght].ttf",
+          "sha256": "667c987182391c91f4e57a2f455b1794fb5e3ee6ca4ef3383e86bb690fa9c964",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4473,
+        "sha256": "a4554e1799d42e1405924b61eb0e0722ae1623b1f1f07f995348f96c496362a9",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/cairo/OFL.txt"
+      },
+      "pairs": [
+        "manrope",
+        "outfit",
+        "plus-jakarta-sans",
+        "space-mono",
+        "syne"
+      ],
+      "scripts": [
+        "arabic",
+        "latin"
+      ],
+      "slug": "cairo",
+      "uses": [
+        "headings",
+        "body",
+        "web"
+      ],
+      "weights": [
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ]
+    },
+    {
+      "character": "Quick, informal handwriting.",
+      "family": "Caveat",
+      "files": [
+        {
+          "bytes": 403648,
+          "path": "ofl/caveat/Caveat[wght].ttf",
+          "sha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/caveat/Caveat%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "script",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4385,
+        "sha256": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/caveat/OFL.txt"
+      },
+      "pairs": [
+        "tajawal"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "caveat",
+      "uses": [
+        "notes",
+        "accents",
+        "captions"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    {
+      "character": "Compact and sporty, with a strong voice.",
+      "family": "Changa",
+      "files": [
+        {
+          "bytes": 132140,
+          "path": "ofl/changa/Changa[wght].ttf",
+          "sha256": "7c4f7a14d4b70ac8816ea8df3a0b127aee4c5f5af7239aca2afecc84ddc7f4d3",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/changa/Changa%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4388,
+        "sha256": "6b12c8d417bb766fa017d1161c7ca050392817a7eecbf3110fc2a8616564b956",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/changa/OFL.txt"
+      },
+      "pairs": [
+        "bebas-neue",
+        "figtree",
+        "manrope"
+      ],
+      "scripts": [
+        "arabic",
+        "latin"
+      ],
+      "slug": "changa",
+      "uses": [
+        "headlines",
+        "sports",
+        "packaging"
+      ],
+      "weights": [
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800
+      ]
+    },
+    {
+      "character": "Delicate, high-fashion Garamond for large sizes.",
+      "family": "Cormorant Garamond",
+      "files": [
+        {
+          "bytes": 1195560,
+          "path": "ofl/cormorantgaramond/CormorantGaramond[wght].ttf",
+          "sha256": "b20b7d9626dd956b2c5e558692ad328b1f19e3275e2782db4fa07670d83f35e0",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+        },
+        {
+          "bytes": 715644,
+          "path": "ofl/cormorantgaramond/CormorantGaramond-Italic[wght].ttf",
+          "sha256": "0f48ea6abb2084537854f7174c470991a463b13036309e3b50a81511611c530d",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "serif",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4387,
+        "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/cormorantgaramond/OFL.txt"
+      },
+      "pairs": [
+        "amiri",
+        "aref-ruqaa"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "cormorant-garamond",
+      "uses": [
+        "headings",
+        "fashion",
+        "invitations"
+      ],
+      "weights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    {
+      "character": "Compact old-style serif, quiet and scholarly.",
+      "family": "Crimson Pro",
+      "files": [
+        {
+          "bytes": 246324,
+          "path": "ofl/crimsonpro/CrimsonPro[wght].ttf",
+          "sha256": "16aa9fb7300a93637da51fac03a071b2ff08b6bbf65f99c794c25f040b58af6a",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/crimsonpro/CrimsonPro%5Bwght%5D.ttf"
+        },
+        {
+          "bytes": 253176,
+          "path": "ofl/crimsonpro/CrimsonPro-Italic[wght].ttf",
+          "sha256": "a74dc11dcf2fbb1452064e42395a40a907ca630b49cff86012223785e52b2559",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/crimsonpro/CrimsonPro-Italic%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "serif",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4393,
+        "sha256": "1820869bd5baa1c2d88fa87c89eea532cf9442d841008acab720654b7f82823d",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/crimsonpro/OFL.txt"
+      },
+      "pairs": [
+        "noto-naskh-arabic"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "crimson-pro",
+      "uses": [
+        "body",
+        "long-reading",
+        "editorial"
+      ],
+      "weights": [
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ]
+    },
+    {
+      "character": "Lively connected script with a bouncy rhythm.",
+      "family": "Dancing Script",
+      "files": [
+        {
+          "bytes": 133636,
+          "path": "ofl/dancingscript/DancingScript[wght].ttf",
+          "sha256": "21808625578fe8d8cd10cb684be546dca077b27cd03a53a2f1ec11dc743c924c",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/dancingscript/DancingScript%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "script",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4443,
+        "sha256": "6f090277c00af96651ce6dbcc38ff1591047a3bffef486e80b6a32e8276a8201",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/dancingscript/OFL.txt"
+      },
+      "pairs": [
+        "amiri"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "dancing-script",
+      "uses": [
+        "accents",
+        "invitations",
+        "signatures"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    {
+      "character": "Low-contrast geometric shapes with a clean, modern feel.",
+      "family": "DM Sans",
+      "files": [
+        {
+          "bytes": 240164,
+          "path": "ofl/dmsans/DMSans[opsz,wght].ttf",
+          "sha256": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/dmsans/DMSans%5Bopsz%2Cwght%5D.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4482,
+        "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/dmsans/OFL.txt"
+      },
+      "pairs": [
+        "ibm-plex-sans-arabic",
+        "readex-pro"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "dm-sans",
+      "uses": [
+        "headings",
+        "body",
+        "interface"
+      ],
+      "weights": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ]
+    },
+    {
+      "character": "Sharp, high-contrast serif for headlines.",
+      "family": "DM Serif Display",
+      "files": [
+        {
+          "bytes": 76580,
+          "path": "ofl/dmserifdisplay/DMSerifDisplay-Regular.ttf",
+          "sha256": "8cc3643535edf039aa5d95440a8542735e9197e4f4b8d9303e980fefbf5ab616",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/dmserifdisplay/DMSerifDisplay-Regular.ttf"
+        }
+      ],
+      "genre": "display",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4605,
+        "sha256": "a3e5cdd67d4571dd0a24fcc968de0efde7ae97ef752daf0906e4767619dd7231",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/dmserifdisplay/OFL.txt"
+      },
+      "pairs": [
+        "lalezar",
+        "reem-kufi"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "dm-serif-display",
+      "uses": [
+        "headlines",
+        "logos",
+        "posters"
+      ],
+      "weights": [
+        400
+      ]
+    },
+    {
+      "character": "Classic, bookish and refined.",
+      "family": "EB Garamond",
+      "files": [
+        {
+          "bytes": 851176,
+          "path": "ofl/ebgaramond/EBGaramond[wght].ttf",
+          "sha256": "ef9512f92f6d579e5dc75af59a5a4b1b8b47d2eda89e00b954d44520e5369027",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf"
+        },
+        {
+          "bytes": 754468,
+          "path": "ofl/ebgaramond/EBGaramond-Italic[wght].ttf",
+          "sha256": "bba2c4499c93c9612b90b9825d32b07da52fce2fe57562a1eb6b833553f93c4e",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ebgaramond/EBGaramond-Italic%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "serif",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4398,
+        "sha256": "0985066662eb755ed3683ae5482a81a9195b49ce3f7e165cc2388b3dbece7dd7",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ebgaramond/OFL.txt"
+      },
+      "pairs": [
+        "amiri",
+        "noto-naskh-arabic"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "eb-garamond",
+      "uses": [
+        "body",
+        "books",
+        "heritage"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ]
+    },
+    {
+      "character": "Friendly, simple and approachable; easy at small sizes.",
+      "family": "Figtree",
+      "files": [
+        {
+          "bytes": 62712,
+          "path": "ofl/figtree/Figtree[wght].ttf",
+          "sha256": "26ad3db9b31ff7dde67a91ff515d022d2f495cd506590699cf264f0bfe6fb714",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/figtree/Figtree%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4388,
+        "sha256": "140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/figtree/OFL.txt"
+      },
+      "pairs": [
+        "changa",
+        "readex-pro"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "figtree",
+      "uses": [
+        "body",
+        "interface",
+        "headings"
+      ],
+      "weights": [
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ]
+    },
+    {
+      "character": "Soft, wonky old-style with plenty of warmth.",
+      "family": "Fraunces",
+      "files": [
+        {
+          "bytes": 360440,
+          "path": "ofl/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf",
+          "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf"
+        },
+        {
+          "bytes": 414904,
+          "path": "ofl/fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf",
+          "sha256": "b24448c43702fac4ee856781d461a0dfba8d8e594b6e8e190234b75fed2c0e01",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/fraunces/Fraunces-Italic%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf"
+        }
+      ],
+      "genre": "serif",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4391,
+        "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/fraunces/OFL.txt"
+      },
+      "pairs": [
+        "amiri",
+        "baloo-bhaijaan-2"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "fraunces",
+      "uses": [
+        "headings",
+        "food",
+        "lifestyle"
+      ],
+      "weights": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ]
+    },
+    {
+      "character": "Engineered and neutral with a hint of character.",
+      "family": "IBM Plex Sans",
+      "files": [
+        {
+          "bytes": 537244,
+          "path": "ofl/ibmplexsans/IBMPlexSans[wdth,wght].ttf",
+          "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4456,
+        "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ibmplexsans/OFL.txt"
+      },
+      "pairs": [
+        "ibm-plex-sans-arabic"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "ibm-plex-sans",
+      "uses": [
+        "body",
+        "interface",
+        "documents"
+      ],
+      "weights": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    {
+      "character": "Neutral, engineered Arabic that matches IBM Plex Sans.",
+      "family": "IBM Plex Sans Arabic",
+      "files": [
+        {
+          "bytes": 235924,
+          "path": "ofl/ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf",
+          "sha256": "6f611412270a132bbac838da9259d4c68569b4175f3b3b8fa3fa36a30b56dab9",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf"
+        },
+        {
+          "bytes": 246992,
+          "path": "ofl/ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf",
+          "sha256": "691e0c891a38637ae6bbdb69700f8042cb0724a137bee615068ffdb92244f61f",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4456,
+        "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ibmplexsansarabic/OFL.txt"
+      },
+      "pairs": [
+        "dm-sans",
+        "ibm-plex-sans",
+        "jetbrains-mono",
+        "plus-jakarta-sans"
+      ],
+      "scripts": [
+        "arabic",
+        "latin"
+      ],
+      "slug": "ibm-plex-sans-arabic",
+      "uses": [
+        "body",
+        "interface",
+        "documents"
+      ],
+      "weights": [
+        400,
+        700
+      ]
+    },
+    {
+      "character": "Tall, clear coding face with a modern feel.",
+      "family": "JetBrains Mono",
+      "files": [
+        {
+          "bytes": 187208,
+          "path": "ofl/jetbrainsmono/JetBrainsMono[wght].ttf",
+          "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "mono",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4399,
+        "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/jetbrainsmono/OFL.txt"
+      },
+      "pairs": [
+        "ibm-plex-sans-arabic"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "jetbrains-mono",
+      "uses": [
+        "code",
+        "technical",
+        "data"
+      ],
+      "weights": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800
+      ]
+    },
+    {
+      "character": "Chunky, playful display Arabic in one weight.",
+      "family": "Lalezar",
+      "files": [
+        {
+          "bytes": 290016,
+          "path": "ofl/lalezar/Lalezar-Regular.ttf",
+          "sha256": "7b80807bc831f141de0f7dcf6816412bf0c548968d548c5156ca388733390ea9",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/lalezar/Lalezar-Regular.ttf"
+        }
+      ],
+      "genre": "display",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4383,
+        "sha256": "327bac41d89cf9f32e0efe353228018e1661cff458a5d4905714958514df7bd5",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/lalezar/OFL.txt"
+      },
+      "pairs": [
+        "archivo-black",
+        "bebas-neue",
+        "dm-serif-display",
+        "space-grotesk"
+      ],
+      "scripts": [
+        "arabic",
+        "latin"
+      ],
+      "slug": "lalezar",
+      "uses": [
+        "headlines",
+        "posters",
+        "kids"
+      ],
+      "weights": [
+        400
+      ]
+    },
+    {
+      "character": "Sturdy, traditional and formal.",
+      "family": "Libre Baskerville",
+      "files": [
+        {
+          "bytes": 171900,
+          "path": "ofl/librebaskerville/LibreBaskerville[wght].ttf",
+          "sha256": "05a95421961341c5b2556285e8415df9db27dab4f4abe22b446b3c6a8b916c5d",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/librebaskerville/LibreBaskerville%5Bwght%5D.ttf"
+        },
+        {
+          "bytes": 167456,
+          "path": "ofl/librebaskerville/LibreBaskerville-Italic[wght].ttf",
+          "sha256": "223959683dc73ec4437bd61fabaa4b3f22209e22855ffd3aee36ba61a5116e97",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/librebaskerville/LibreBaskerville-Italic%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "serif",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4542,
+        "sha256": "3624eddd4c8f8a908130a417ae7cd089c9da69899c4e0ca1a5217d0a6fae16fd",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/librebaskerville/OFL.txt"
+      },
+      "pairs": [
+        "amiri"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "libre-baskerville",
+      "uses": [
+        "body",
+        "legal",
+        "institutions"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    {
+      "character": "Warm, balanced book serif with brushed curves.",
+      "family": "Lora",
+      "files": [
+        {
+          "bytes": 212196,
+          "path": "ofl/lora/Lora[wght].ttf",
+          "sha256": "822a6621ccbe8d97d20ac88c1c41f5615c9c2c202eaa75f272cd452aac6475a7",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/lora/Lora%5Bwght%5D.ttf"
+        },
+        {
+          "bytes": 221232,
+          "path": "ofl/lora/Lora-Italic[wght].ttf",
+          "sha256": "22d8d8854b53807aa664ca34f2031a9ed57a1d0dea296b8b96cdd3aad937a2b3",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/lora/Lora-Italic%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "serif",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4423,
+        "sha256": "1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/lora/OFL.txt"
+      },
+      "pairs": [
+        "amiri",
+        "noto-naskh-arabic"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "lora",
+      "uses": [
+        "body",
+        "articles",
+        "editorial"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    {
+      "character": "Crisp, slightly technical and modern.",
+      "family": "Manrope",
+      "files": [
+        {
+          "bytes": 164700,
+          "path": "ofl/manrope/Manrope[wght].ttf",
+          "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/manrope/Manrope%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4387,
+        "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/manrope/OFL.txt"
+      },
+      "pairs": [
+        "cairo",
+        "changa"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "manrope",
+      "uses": [
+        "headings",
+        "interface",
+        "product"
+      ],
+      "weights": [
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800
+      ]
+    },
+    {
+      "character": "Newspaper-style text serif with sharp detail.",
+      "family": "Newsreader",
+      "files": [
+        {
+          "bytes": 451664,
+          "path": "ofl/newsreader/Newsreader[opsz,wght].ttf",
+          "sha256": "8a08d13f8a6c0d51be379a60af84f945f65369a67e509ee3c3bdcc421254d7c1",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/newsreader/Newsreader%5Bopsz%2Cwght%5D.ttf"
+        },
+        {
+          "bytes": 495684,
+          "path": "ofl/newsreader/Newsreader-Italic[opsz,wght].ttf",
+          "sha256": "796668611f80b64d5adf182fde3b6f29ed83b4e7cbec7b96937e84ac01364792",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/newsreader/Newsreader-Italic%5Bopsz%2Cwght%5D.ttf"
+        }
+      ],
+      "genre": "serif",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4394,
+        "sha256": "fdfad38143ec470553cae82a1e45320bdd1b9ec70415d37bd0171051d8a4ded8",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/newsreader/OFL.txt"
+      },
+      "pairs": [
+        "amiri",
+        "noto-naskh-arabic"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "newsreader",
+      "uses": [
+        "articles",
+        "journalism",
+        "reports"
+      ],
+      "weights": [
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800
+      ]
+    },
+    {
+      "character": "Plain, dependable Naskh for long reading.",
+      "family": "Noto Naskh Arabic",
+      "files": [
+        {
+          "bytes": 307592,
+          "path": "ofl/notonaskharabic/NotoNaskhArabic[wght].ttf",
+          "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "naskh",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4382,
+        "sha256": "a7a5a25eb188bf1cd96982030d53e23c33485c69b1044a562254226857ee13af",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/notonaskharabic/OFL.txt"
+      },
+      "pairs": [
+        "crimson-pro",
+        "eb-garamond",
+        "lora",
+        "newsreader",
+        "source-serif-4",
+        "work-sans"
+      ],
+      "scripts": [
+        "arabic",
+        "latin"
+      ],
+      "slug": "noto-naskh-arabic",
+      "uses": [
+        "body",
+        "articles",
+        "reports"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    {
+      "character": "Round geometric letters with an upbeat, youthful tone.",
+      "family": "Outfit",
+      "files": [
+        {
+          "bytes": 110884,
+          "path": "ofl/outfit/Outfit[wght].ttf",
+          "sha256": "fc7287273e66929776e2ba54f144fe699080bec29f61bf649d70d871468aeade",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/outfit/Outfit%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4389,
+        "sha256": "c676351bf8576b9aba743cd5eaa8c0e7ee0d51f805d720447b4df4ddb6a2e416",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/outfit/OFL.txt"
+      },
+      "pairs": [
+        "baloo-bhaijaan-2",
+        "cairo"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "outfit",
+      "uses": [
+        "headings",
+        "logos",
+        "social"
+      ],
+      "weights": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ]
+    },
+    {
+      "character": "High contrast and elegant; best large.",
+      "family": "Playfair Display",
+      "files": [
+        {
+          "bytes": 300724,
+          "path": "ofl/playfairdisplay/PlayfairDisplay[wght].ttf",
+          "sha256": "c40f2293766a503bc70cce9e512ef844a4ccb7cbcde792fe2ea31d191917d8d6",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
+        },
+        {
+          "bytes": 278688,
+          "path": "ofl/playfairdisplay/PlayfairDisplay-Italic[wght].ttf",
+          "sha256": "a5e26dc5e2e77fb2803a0bf02fd4f81ee136ec8dea863ccdb0c59a263b21378b",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/playfairdisplay/PlayfairDisplay-Italic%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "serif",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4449,
+        "sha256": "566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/playfairdisplay/OFL.txt"
+      },
+      "pairs": [
+        "aref-ruqaa",
+        "reem-kufi"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "playfair-display",
+      "uses": [
+        "headings",
+        "luxury",
+        "editorial"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ]
+    },
+    {
+      "character": "Polished and confident with a slightly editorial edge.",
+      "family": "Plus Jakarta Sans",
+      "files": [
+        {
+          "bytes": 176288,
+          "path": "ofl/plusjakartasans/PlusJakartaSans[wght].ttf",
+          "sha256": "89b3fb38aa0d275d7a731d0d817a4f1622b316b4d7fbdedcf02ee9099ff68bc8",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/plusjakartasans/PlusJakartaSans%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4402,
+        "sha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/plusjakartasans/OFL.txt"
+      },
+      "pairs": [
+        "cairo",
+        "ibm-plex-sans-arabic"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "plus-jakarta-sans",
+      "uses": [
+        "headings",
+        "landing-pages",
+        "product"
+      ],
+      "weights": [
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800
+      ]
+    },
+    {
+      "character": "Plain, sturdy and trustworthy; made for public information.",
+      "family": "Public Sans",
+      "files": [
+        {
+          "bytes": 103316,
+          "path": "ofl/publicsans/PublicSans[wght].ttf",
+          "sha256": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/publicsans/PublicSans%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4390,
+        "sha256": "157a9e77f7580246e97c769490e2e977ae94399f9d30f4556015c41fe8c28bac",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/publicsans/OFL.txt"
+      },
+      "pairs": [
+        "almarai",
+        "tajawal"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "public-sans",
+      "uses": [
+        "body",
+        "forms",
+        "documents"
+      ],
+      "weights": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ]
+    },
+    {
+      "character": "Open, very legible Arabic with adjustable width.",
+      "family": "Readex Pro",
+      "files": [
+        {
+          "bytes": 278544,
+          "path": "ofl/readexpro/ReadexPro[HEXP,wght].ttf",
+          "sha256": "268bba7e1e8f3b14d798b3fb0e40ebaa3fc39308c9ac0020e2faf6df181cc30e",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/readexpro/ReadexPro%5BHEXP%2Cwght%5D.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4444,
+        "sha256": "b41267a3903a45955f77b44596e080480c577fb7221df59672d0bc8cd8cd4b6f",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/readexpro/OFL.txt"
+      },
+      "pairs": [
+        "dm-sans",
+        "figtree"
+      ],
+      "scripts": [
+        "arabic",
+        "latin"
+      ],
+      "slug": "readex-pro",
+      "uses": [
+        "body",
+        "interface",
+        "education"
+      ],
+      "weights": [
+        200,
+        300,
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    {
+      "character": "Geometric Kufi with a clean, modern look.",
+      "family": "Reem Kufi",
+      "files": [
+        {
+          "bytes": 127152,
+          "path": "ofl/reemkufi/ReemKufi[wght].ttf",
+          "sha256": "33ead1986cd48c138c4d906c9e5a6341877268461f97623409a2014de1cd4aa4",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/reemkufi/ReemKufi%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "kufi",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4434,
+        "sha256": "3e1dea8822e6e4008fe0ebd2f65f88579683cfee198c0089407fa197535dbe65",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/reemkufi/OFL.txt"
+      },
+      "pairs": [
+        "dm-serif-display",
+        "playfair-display",
+        "space-grotesk",
+        "syne"
+      ],
+      "scripts": [
+        "arabic",
+        "latin"
+      ],
+      "slug": "reem-kufi",
+      "uses": [
+        "logos",
+        "headlines",
+        "signs"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    {
+      "character": "Calm, open and very readable; a quiet workhorse.",
+      "family": "Source Sans 3",
+      "files": [
+        {
+          "bytes": 646340,
+          "path": "ofl/sourcesans3/SourceSans3[wght].ttf",
+          "sha256": "042fe2cc0b933e328410d7acbd0aa6a1873dca5aef81875f4bc214b08825c7b9",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/sourcesans3/SourceSans3%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4579,
+        "sha256": "09746787287a289323b0ec3cff4d1a4a801331b82b7207c1e186f5d26619a392",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/sourcesans3/OFL.txt"
+      },
+      "pairs": [
+        "amiri",
+        "tajawal"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "source-sans-3",
+      "uses": [
+        "body",
+        "interface",
+        "documents"
+      ],
+      "weights": [
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ]
+    },
+    {
+      "character": "Clear, practical text serif that adapts to size.",
+      "family": "Source Serif 4",
+      "files": [
+        {
+          "bytes": 1209508,
+          "path": "ofl/sourceserif4/SourceSerif4[opsz,wght].ttf",
+          "sha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/sourceserif4/SourceSerif4%5Bopsz%2Cwght%5D.ttf"
+        },
+        {
+          "bytes": 855432,
+          "path": "ofl/sourceserif4/SourceSerif4-Italic[opsz,wght].ttf",
+          "sha256": "15fbc7e4679489a501998c3669272637a6646388ef7e4bd77eebb5bf967a1f42",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/sourceserif4/SourceSerif4-Italic%5Bopsz%2Cwght%5D.ttf"
+        }
+      ],
+      "genre": "serif",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4400,
+        "sha256": "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/sourceserif4/OFL.txt"
+      },
+      "pairs": [
+        "noto-naskh-arabic"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "source-serif-4",
+      "uses": [
+        "body",
+        "articles",
+        "reports"
+      ],
+      "weights": [
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ]
+    },
+    {
+      "character": "Quirky, techy letterforms with a distinct personality.",
+      "family": "Space Grotesk",
+      "files": [
+        {
+          "bytes": 136676,
+          "path": "ofl/spacegrotesk/SpaceGrotesk[wght].ttf",
+          "sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4495,
+        "sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/spacegrotesk/OFL.txt"
+      },
+      "pairs": [
+        "lalezar",
+        "reem-kufi"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "space-grotesk",
+      "uses": [
+        "headings",
+        "tech",
+        "posters"
+      ],
+      "weights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    {
+      "character": "Geometric typewriter-like mono with retro charm.",
+      "family": "Space Mono",
+      "files": [
+        {
+          "bytes": 99356,
+          "path": "ofl/spacemono/SpaceMono-Regular.ttf",
+          "sha256": "95837e182baeeada83368f7748db28357f0a1b75c6b84ff7065b5edf933c8e18",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/spacemono/SpaceMono-Regular.ttf"
+        },
+        {
+          "bytes": 98232,
+          "path": "ofl/spacemono/SpaceMono-Bold.ttf",
+          "sha256": "405e73d41afb7e5906efce206a326af5c956f38e255f35421c260e861e599c59",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/spacemono/SpaceMono-Bold.ttf"
+        }
+      ],
+      "genre": "mono",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4392,
+        "sha256": "8e4ee42b2553e1e01504e61cb0d46d148cd8c9e5eacaa3622a7df2d4f2955b9f",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/spacemono/OFL.txt"
+      },
+      "pairs": [
+        "cairo"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "space-mono",
+      "uses": [
+        "code",
+        "labels",
+        "accents"
+      ],
+      "weights": [
+        400,
+        700
+      ]
+    },
+    {
+      "character": "Artsy and unusual; wide bold weights stand out.",
+      "family": "Syne",
+      "files": [
+        {
+          "bytes": 146980,
+          "path": "ofl/syne/Syne[wght].ttf",
+          "sha256": "ce5ac77142a65cab2248a1a2ebb740b1d4d9c20b52488877d3ff664d1356104a",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/syne/Syne%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "display",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4402,
+        "sha256": "cc43cdce6f91c57989af8459341c276655e34224e954fa69c2ad700831a742d8",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/syne/OFL.txt"
+      },
+      "pairs": [
+        "cairo",
+        "reem-kufi"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "syne",
+      "uses": [
+        "headlines",
+        "culture",
+        "galleries"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ]
+    },
+    {
+      "character": "Simple, light and modern; good for interfaces.",
+      "family": "Tajawal",
+      "files": [
+        {
+          "bytes": 60364,
+          "path": "ofl/tajawal/Tajawal-Regular.ttf",
+          "sha256": "6882892da3e03527d5db2bbab3b48bde6ef2e878a43f522d1a4eebda90010a19",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/tajawal/Tajawal-Regular.ttf"
+        },
+        {
+          "bytes": 59988,
+          "path": "ofl/tajawal/Tajawal-Bold.ttf",
+          "sha256": "0342ab6b74b6bd1b4b5bf7beda45a9734a2b3147a31e8a3a45b6a3417a52d9d7",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/tajawal/Tajawal-Bold.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4464,
+        "sha256": "9b584984f9db0ee30347391a76eff9c0a6b03dc450c3c6afe3757a2cb3a4db87",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/tajawal/OFL.txt"
+      },
+      "pairs": [
+        "caveat",
+        "public-sans",
+        "source-sans-3"
+      ],
+      "scripts": [
+        "arabic",
+        "latin"
+      ],
+      "slug": "tajawal",
+      "uses": [
+        "body",
+        "interface",
+        "headings"
+      ],
+      "weights": [
+        400,
+        700
+      ]
+    },
+    {
+      "character": "Slightly wide and grounded, friendly without being soft.",
+      "family": "Work Sans",
+      "files": [
+        {
+          "bytes": 361072,
+          "path": "ofl/worksans/WorkSans[wght].ttf",
+          "sha256": "f50f61f2ba738e239442d40bf1069adb195c224b6a5a73a581fc2f3ed62a9f63",
+          "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/worksans/WorkSans%5Bwght%5D.ttf"
+        }
+      ],
+      "genre": "sans",
+      "licence": "OFL-1.1",
+      "licence_file": {
+        "bytes": 4396,
+        "sha256": "749aca05078664ce682dce1b1b10096ac397cb088c1a6df4e1bb56f0092a9272",
+        "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/worksans/OFL.txt"
+      },
+      "pairs": [
+        "almarai",
+        "noto-naskh-arabic"
+      ],
+      "scripts": [
+        "latin"
+      ],
+      "slug": "work-sans",
+      "uses": [
+        "headings",
+        "body",
+        "web"
+      ],
+      "weights": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ]
+    }
+  ],
+  "source": "google/fonts"
+}

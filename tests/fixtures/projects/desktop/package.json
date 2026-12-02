@@ -1,0 +1,4 @@
+{
+  "name": "example-notes",
+  "devDependencies": {"electron": "30.0.0"}
+}

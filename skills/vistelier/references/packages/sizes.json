@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-01",
+  "schema": 1,
+  "sizes": {
+    "landing-desktop": {
+      "height": 800,
+      "use": "desktop landing-page preview",
+      "width": 1280
+    },
+    "landing-phone": {
+      "height": 844,
+      "use": "phone landing-page preview",
+      "width": 390
+    },
+    "motion-square": {
+      "height": 1080,
+      "use": "square logo loop",
+      "width": 1080
+    },
+    "motion-wide": {
+      "height": 1080,
+      "use": "wide logo loop",
+      "width": 1920
+    },
+    "one-page-a4": {
+      "height": 1123,
+      "use": "A4 one-page PDF preview at about 96 dpi",
+      "width": 794
+    },
+    "social-link": {
+      "height": 630,
+      "use": "link card / landscape post",
+      "width": 1200
+    },
+    "social-portrait": {
+      "height": 1350,
+      "use": "social post",
+      "width": 1080
+    },
+    "social-square": {
+      "height": 1080,
+      "use": "social post",
+      "width": 1080
+    },
+    "store-small": {
+      "height": 720,
+      "use": "smaller store image",
+      "width": 1280
+    },
+    "store-wide": {
+      "height": 1080,
+      "use": "store hero screenshot",
+      "width": 1920
+    }
+  }
+}

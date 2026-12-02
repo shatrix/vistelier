@@ -1,0 +1,37 @@
+{
+  "colors": {},
+  "contrast_pairs": [],
+  "identity": {
+    "name": "",
+    "spelling": "",
+    "story": "",
+    "tagline": ""
+  },
+  "imagery": {
+    "never": [],
+    "style": ""
+  },
+  "logo": {
+    "clear_space": "",
+    "min_size_px": 0,
+    "variants": {}
+  },
+  "motion": {
+    "durations": {},
+    "easing": {}
+  },
+  "schema": 1,
+  "sound": {
+    "loudness_lufs": -16,
+    "true_peak_dbtp": -1
+  },
+  "typography": {
+    "families": [],
+    "scale": []
+  },
+  "voice": {
+    "avoid": [],
+    "tone": [],
+    "use": []
+  }
+}

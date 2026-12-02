@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" viewBox="0 0 100 100" role="img" aria-label="Example mark">
+  <sodipodi:namedview inkscape:zoom="2"/>
+  <metadata>Example metadata</metadata>
+  <title>Example mark</title>
+  <g id="Layer_1" data-name="Layer 1" inkscape:label="Layer 1" class="layer">
+    <path d="M10 10 L90 10 L50 90 Z" style="fill:#123456;stroke:none;font-size:9px" data-name="Shape"/>
+  </g>
+</svg>
