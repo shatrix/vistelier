@@ -77,6 +77,10 @@ class StartTests(unittest.TestCase):
                           "landing-page", "one-page-pdf", "motion-video"])
         self.assertIn("launch posts for social media", out["intro"])
         self.assertIn("branded screenshots for a store page or website", out["intro"])
+        self.assertIn("a one-page launch site", out["intro"])
+        self.assertIn("a one-page PDF you can print or share", out["intro"])
+        self.assertIn("a short silent logo loop", out["intro"])
+        self.assertIn("mobile app-store screenshot sizes", out["intro"])
         self.assertNotIn("SoundCraft", out["intro"])
         self.assertNotIn("EffectCraft", out["intro"])
 

@@ -68,7 +68,7 @@ board. `vst.py kit draft` creates a starting system round when one does not exis
 
 ## Packages after the kit
 
-After the kit, `status` and `HANDOVER.md` return an `offer` of two or three packages, and
+After the kit, `status` and `HANDOVER.md` return an `offer` of up to three packages, and
 `status.next` turns it into one recommendation and one question. The welcome board shows them
 under “After the kit”. Start one with `vst.py package start`, show the first piece, and ask
 one question. `package approve` builds the rest; `package skip` drops a package from the

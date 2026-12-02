@@ -1,6 +1,6 @@
 ---
 name: vistelier
-description: 'A creative studio for the project you are in: brand, logo, app icon, favicon, colours, type, launch images and brand guidelines, made as editable files with local creative apps (ArtCraft CLIs, Blender, a browser). Use it when the user says "use the Vistelier skill" or "use Vistelier", or asks to make the app look nice, better or professional, to name it and give it a logo, to make an app icon or favicon, launch images, a social avatar or banners, or brand guidelines. Guides a non-designer through a few plain decisions, keeps one approved brand system and checks every result. After the brand kit, clients can also ask for an explicitly approved brand application to their project, branded screenshots, social launch posts, a one-page landing site, a one-page PDF and a short silent logo loop; sound, 3D, product screens, trailers, ad campaigns and larger print jobs arrive in later releases.'
+description: 'A creative studio for the project you are in: brand, logo, app icon, favicon, colours, type, launch images and brand guidelines, made as editable files with local creative apps (ArtCraft CLIs, Blender, a browser). Use it when the user says "use the Vistelier skill" or "use Vistelier", or asks to make the app look nice, better or professional, to name it and give it a logo, to make an app icon or favicon, launch images, a social avatar or banners, or brand guidelines. Guides a non-designer through a few plain decisions, keeps one approved brand system and checks every result. After the brand kit, clients can also ask for an explicitly approved brand application to their project, branded screenshots, social launch posts, a one-page landing site, a one-page PDF and a short silent logo loop; sound, 3D, product screens, trailers, ad campaigns, larger print jobs and mobile app-store screenshot sizes arrive in later releases.'
 ---
 
 # Vistelier
@@ -63,7 +63,7 @@ Nine steps. A diamond marks a gate: you stop and the client decides. Each step i
 | `directions` | 2 or 3 truly different creative directions | ◆ |
 | `logo` | Rounds of 3 to 6 marks at real sizes, then refine, then final | ◆ |
 | `system` | Colours, type, logo rules, voice, brand sheet; then locked | ◆ |
-| `packages` | One recommendation at a time: apply the brand, branded screenshots or social posts; first piece approved, then the rest | |
+| `packages` | One recommendation at a time: apply the brand, branded screenshots, social posts, landing page, one-page PDF or motion video; first piece approved, then the rest | |
 | `handover` | Everything in folders with READMEs; open items listed | |
 
 Everything between gates runs without questions. Rounds inside a gate are normal.
@@ -158,12 +158,12 @@ guidelines remain available. A tool capability is not a promise of a finished de
 | Product design | Components and key screens in FigCraft | later release |
 | Web | Larger sites and web apps | later release |
 | Marketing | Ad campaigns, decks, templates, larger print jobs | later release |
-| Motion | Motion identity, animated logo, loops | arrives in Phase 3 |
-| Film | Storyboards, promo and social videos | arrives in Phase 3 |
-| 3D | Models, product shots, scenes | arrives in Phase 3 |
-| Sound | Sonic logo, music beds, interface sounds | arrives in Phase 3 |
+| Motion | Motion identity, animated logo, longer motion pieces | later release |
+| Film | Storyboards, promo and social videos | later release |
+| 3D | Models, product shots, scenes | later release |
+| Sound | Sonic logo, music beds, interface sounds | later release |
 | Quality | Technical checks, consistency, critique | `vst.py qa` and `vst.py lint`; [critique.md](references/quality/critique.md) |
-| Agency services | Campaigns, localisation, print, merch, audits | arrives in Phase 4 |
+| Agency services | Campaigns, localisation, print, merch, audits | later release |
 
 ## The CLI
 

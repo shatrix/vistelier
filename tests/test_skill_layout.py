@@ -166,6 +166,22 @@ class SkillLayoutTests(unittest.TestCase):
         self.assertNotIn("arrives in Phase 1", skill)
         self.assertIn("no finalize", quick.lower())
 
+    def test_after_kit_packages_are_current(self):
+        def flat(path: Path) -> str:
+            return " ".join(path.read_text(encoding="utf-8").split())
+
+        skill = flat(SKILL / "SKILL.md")
+        journey = flat(SKILL / "references" / "method" / "journey.md")
+        quick = flat(SKILL / "references" / "method" / "quick-path.md")
+        for name in ("apply the brand", "branded screenshots", "social posts",
+                     "landing page", "one-page PDF", "motion video"):
+            self.assertIn(name, skill, name)
+            self.assertIn(name, journey, name)
+        self.assertNotIn("landing pages and other project types are not available yet", journey)
+        self.assertNotIn("arrives in Phase", skill)
+        self.assertIn("mobile app-store screenshot sizes", skill)
+        self.assertIn("mobile app-store screenshot sizes", quick)
+
     def test_artcraft_skill_named_not_linked(self):
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("`../artcraft/SKILL.md`", text)
@@ -184,6 +200,20 @@ class SkillLayoutTests(unittest.TestCase):
             with self.assertRaises(cli_util.UserError) as ctx:
                 cli_util.read_json(p)
             self.assertIn("line 1", str(ctx.exception))
+
+
+class PublicDocsTests(unittest.TestCase):
+    def test_design_describes_the_bundled_artcraft_kit(self):
+        text = " ".join((ROOT / "docs" / "design.md")
+                        .read_text(encoding="utf-8").split())
+        self.assertIn("bundled copy", text)
+        self.assertNotIn("fetches a **pinned release**", text)
+        self.assertNotIn("no copy kept in this repo", text)
+
+    def test_readme_names_the_app_store_size_limit(self):
+        text = " ".join((ROOT / "README.md")
+                        .read_text(encoding="utf-8").split())
+        self.assertIn("mobile app-store screenshot sizes", text)
 
 
 if __name__ == "__main__":

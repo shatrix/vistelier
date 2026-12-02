@@ -5,7 +5,7 @@ writes what is missing, and gives the model one plain summary to relay.
 """
 from pathlib import Path
 
-from . import board, journey, kit, lint, locks, packages, state
+from . import board, journey, kit, lint, locks, packages, services, state
 from .brandfile import load_brand
 from .cli_util import UserError
 
@@ -190,8 +190,8 @@ def _summary(ws: Path, brand: dict, lint_findings: list[str],
         "## Not in this release",
         "",
     ]
-    lines.append("Sound, 3D, product screens, trailers, ad campaigns and larger print jobs "
-                 "are not available yet.")
+    not_yet = services.load_services()["not_yet_summary"]
+    lines.append(not_yet[:1].upper() + not_yet[1:] + " are not available yet.")
     return "\n".join(lines) + "\n"
 
 

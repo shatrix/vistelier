@@ -34,14 +34,15 @@ later.
   store page or website, social launch posts, a one-page landing site, a one-page PDF and a
   short silent logo loop. The first piece is shown before the rest; applying to your project
   uses a plan, diff, a clear yes, a backup and undo. Mobile apps and physical products get apply,
-  social posts, landing page, PDF and motion, but app-store screenshot sizes come later.
+  social posts, landing page, PDF and motion, but the mobile app-store screenshot sizes come later.
 - It sets up the studio in your project, checks which creative apps you have (and tells you
   how to install the rest), and checks every file it makes. The first message is a plain
   introduction: what it can make now, what is not ready yet, and what it will never do.
 - Fonts are free (SIL OFL) and come from the `google/fonts` repository, but they are
   downloaded only after you say yes.
 
-Sound, 3D, product screens, trailers, ad campaigns and larger print jobs arrive later.
+Sound, 3D, product screens, trailers, ad campaigns, larger print jobs and mobile app-store
+screenshot sizes arrive later.
 
 ## Start
 
@@ -66,8 +67,8 @@ Sound, 3D, product screens, trailers, ad campaigns and larger print jobs arrive 
    - "Use the Vistelier skill to make a favicon, launch images and brand guidelines."
    - "Use Vistelier to apply the brand to my app, then make screenshots and social posts."
 
-   Sound, 3D, product screens, trailers, ad campaigns and larger print jobs are later releases;
-   the studio will say so if you ask now.
+   Sound, 3D, product screens, trailers, ad campaigns, larger print jobs and mobile app-store
+   screenshot sizes are later releases; the studio will say so if you ask now.
 
 ## What you need
 

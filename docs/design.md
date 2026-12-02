@@ -3,7 +3,8 @@
 > **Public release note (0.4.0):** this document describes the whole design direction, including
 > future desks. The current release covers the brand kit, launch assets and the after-kit packages
 > listed in the README, including a short silent logo loop. The wider motion/video desk, sound, 3D,
-> product screens, trailers, ads and larger print jobs are not available yet.
+> product screens, trailers, ads, larger print jobs and mobile app-store screenshot sizes are not
+> available yet.
 
 **Status:** v1.0, **approved 2026-11-27**. Decisions and the assumptions the build follows are in
 [§13](#13-decisions-assumptions-and-open-points). How it is built and used, in short:
@@ -202,31 +203,32 @@ kit. Why a separate repo:
 - Vistelier must also route to Blender, browsers and other tools. It is tool-agnostic. ArtCraft is
   its main toolset, not its only one.
 - Its installer installs or updates the artcraft skill too, so the client runs one command. It
-  fetches a **pinned release** of `artcraft-agent-kit` (a git tag) rather than keeping a copy
-  in this repo, so the two never drift apart. Each Vistelier release names the artcraft kit
-  version it was tested with.
+  installs a **bundled copy** of a pinned `artcraft-agent-kit` commit (`vendor/artcraft.json`),
+  so nothing is downloaded during install and the tested version is recorded. A newer local kit
+  can be used with `--artcraft-kit DIR`, and `scripts/sync-artcraft.sh` refreshes the bundle.
 
 Repository layout:
 
 ```
 vistelier/                       (this repo)
   README.md  AGENTS.md  CHANGELOG.md  LICENSE  install.sh
-  skills/vistelier/              THE SKILL, self-contained
-    SKILL.md                     studio lead: journey, gates, rules, desk index (< 250 lines)
+  docs/                        design.md and the project's own brand files
+  skills/vistelier/            THE SKILL, self-contained
+    SKILL.md                   studio lead: journey, gates, rules, desk index (< 250 lines)
     references/
-      desks/                     strategy, direction, identity, product, web, marketing,
-                                 motion, film, 3d, sound, quality (one file each)
-      packages/                  one file per project type: what to offer, in what order
-      method/                    discovery questions, taste tiles, critique rubric,
-                                 anti-generic rules, plain-language glossary
-      tools/                     capability → tool routing; one adapter note per non-ArtCraft
-                                 tool (blender, browser, ffmpeg)
-      library/                   design reference library (§9): construction methods,
-                                 type pairings, layout patterns, motion and sound patterns
-      schema/                    brand.json schema, record templates (status, decision log…)
-    scripts/                     scaffold, tokens generator, board generator, QA checks,
-                                 consistency lint, env check (Python stdlib + optional Pillow/numpy)
-    assets/                      board page template, taste tiles, contact-sheet templates
+      desks/                   strategy, identity, launch (future desks add one file each)
+      packages/                after-kit catalogue, sizes and apply rules
+      method/                  quick path, full journey, board and records
+      tools/                   capability → tool routing; adapter notes (blender, browser, ffmpeg)
+      library/                 design reference library (§9): logo methods, colour, fonts
+      quality/                 critique rubric
+      schema/                  brand.json schema notes
+    scripts/                   vst.py and its Python modules (stdlib only)
+    assets/                    board stylesheet and workspace templates
+  skills/artcraft/             the bundled artcraft skill
+  tests/                       unit, integration and end-to-end tests with fixture projects
+  scripts/                     check.sh and sync-artcraft.sh
+  vendor/artcraft.json         the pinned artcraft kit version
 ```
 
 ### 7.3 What Vistelier creates in the client's project
@@ -511,7 +513,7 @@ client agent with personas is a possible later addition, not Phase 0 work.
 | A1 | Licence **Apache-2.0** | Same as the artcraft kit; patent grant; friendly to companies |
 | A2 | **Agent-neutral**, like the artcraft kit: plain Markdown + POSIX shell + Python stdlib. Claude Code is the main test agent; Codex, Gemini CLI, opencode and Cursor read it through `AGENTS.md` | Public kit; the artcraft kit already works this way |
 | A3 | **Linux first** (Ubuntu/Debian x86_64), because the ArtCraft apps are tested there. Blender, browser and ffmpeg routes work elsewhere, but macOS/Windows are not supported at first | Honest support claims |
-| A4 | The installer fetches a **pinned artcraft kit release**; no copy kept in this repo (§7.2) | No drift between the two |
+| A4 | The installer uses a **bundled artcraft kit copy**, pinned in `vendor/artcraft.json`; a newer local kit can override it (§7.2) | Nothing is downloaded; the tested version is recorded |
 | A5 | The client folder is `brand/`, with `vistelier/` as the fallback when `brand/` is taken (§7.3) | A word the client understands |
 | A6 | **Words are written by the agent itself** (taglines, copy, guideline text). D3 covers media generators, not the agent's own writing | Copywriting is part of any studio's job |
 | A7 | **No synthetic voices**: voice-over is the client's own recording; otherwise on-screen type and music | Text-to-speech is generative AI, so D3 rules it out |
@@ -532,7 +534,7 @@ client agent with personas is a possible later addition, not Phase 0 work.
 |---|---|
 | Where do photos come from without generative AI? | §7.8: the product itself, illustration, 3D, type-led design, the client's photos, CC0 assets (D7) |
 | How is the kit itself tested? | Unit tests for the scripts (tokens, lock check, lint, board), fixture projects per type, pilots with a rubric (§11, Phase 0) |
-| How does the artcraft kit get installed? | Pinned release fetched by the installer (A4) |
+| How does the artcraft kit get installed? | Bundled copy installed; a newer local kit can override it (A4) |
 | What if a step needs a download (font, asset, tool)? | Named and asked for first, every time (§10) |
 | Who owns the outputs? | The client, fully. Fonts keep their own licences; the kit is Apache-2.0 |
 | What if the agent has no browser pane to show the board? | It opens the page with the system browser (`xdg-open`) and also posts the key images in the chat |
@@ -600,4 +602,4 @@ any agent can continue next week.
   <https://github.com/sciboyrocks/design-language-skill>,
   <https://github.com/nextlevelbuilder/ui-ux-pro-max-skill>
 - ArtCraft agent kit: <https://github.com/shatrix/artcraft-agent-kit> (a local checkout is used
-  for maintenance and the pinned bundle)
+  for maintenance; the bundled copy is recorded in `vendor/artcraft.json`)

@@ -69,8 +69,12 @@ class ServicesTests(unittest.TestCase):
         self.assertIn("After your brand kit is ready, I can also put it to work:\n"
                       "  - add the new look to your project's files\n"
                       "  - branded screenshots for a store page or website\n"
-                      "  - launch posts for social media", text)
-        self.assertIn("Not yet: sound, 3D, product screens, trailers, ad campaigns and larger print jobs.", text)
+                      "  - launch posts for social media\n"
+                      "  - a one-page launch site\n"
+                      "  - a one-page PDF you can print or share\n"
+                      "  - a short silent logo loop", text)
+        self.assertIn("Not yet: sound, 3D, product screens, trailers, ad campaigns, larger print "
+                      "jobs and mobile app-store screenshot sizes.", text)
         self.assertNotIn("marketing material", text)
         self.assertIn("say yes", text)
         self.assertIn("No AI image, video, voice or music generators, and nothing is "
