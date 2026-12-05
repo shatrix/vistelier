@@ -40,6 +40,33 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(len(result["entries"]), 2)
         self.assertEqual(load_state(self.ws)["packages"][0]["status"], "first-ready")
 
+    def test_plan_counts_changed_and_new_files_apart(self):
+        # A field run told the client "the exact change is 11 files": 5 edits and 6 new files.
+        source = self.ws / "work" / "apply-r01" / "apply"
+        (source / "brand.css").write_text(":root { --brand: #123456; }\n", encoding="utf-8")
+        (source / "fav.svg").write_text("<svg xmlns='http://www.w3.org/2000/svg'/>\n",
+                                        encoding="utf-8")
+        result = apply.plan(self.ws, "apply-r01", [
+            "index.html=work/apply-r01/apply/index.html",
+            "src/brand.css=work/apply-r01/apply/brand.css",
+            "public/fav.svg=work/apply-r01/apply/fav.svg"])
+        self.assertEqual(result["changed"], ["index.html"])
+        self.assertEqual(result["new"], ["src/brand.css", "public/fav.svg"])
+        self.assertEqual(result["summary"], "1 changed file and 2 new files")
+        self.assertIn("ready: 1 changed file and 2 new files.", result["tell_client"])
+        nxt = result["next"]
+        self.assertEqual(nxt["if_yes"], 'vst.py apply run --round apply-r01 --said "<their words>"')
+        self.assertEqual(nxt["if_no"], "vst.py package skip apply-brand")
+        self.assertEqual(nxt["if_stop"], packages.STOP_COMMAND)
+        tell, _ = packages.next_after_kit(self.ws)
+        self.assertIn("would change: 1 changed file and 2 new files.", tell)
+
+    def test_change_summary_words(self):
+        self.assertEqual(apply.change_summary(["a"] * 5, ["b"] * 6),
+                         "5 changed files and 6 new files")
+        self.assertEqual(apply.change_summary([], ["b"]), "1 new file")
+        self.assertEqual(apply.change_summary(["a", "b"], []), "2 changed files")
+
     def test_run_and_undo(self):
         plan = apply.plan(self.ws, "apply-r01", [
             "index.html=work/apply-r01/apply/index.html",

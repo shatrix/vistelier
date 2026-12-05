@@ -155,6 +155,21 @@ def _free_round(ws: Path, package_id: str) -> str:
     return f"{prefix}-r99"
 
 
+def _plan_summary(ws: Path, round_id: str) -> str:
+    """": 5 changed files and 6 new files" from the round's apply plan, or "" without one."""
+    from . import apply
+    try:
+        loaded = apply.load_plan(ws, round_id)
+    except UserError:
+        return ""
+    entries = loaded["data"].get("entries") if isinstance(loaded, dict) else None
+    if not isinstance(entries, list):
+        return ""
+    entries = [e for e in entries if isinstance(e, dict) and isinstance(e.get("target"), str)]
+    return ": " + apply.change_summary([e["target"] for e in entries if e.get("before")],
+                                       [e["target"] for e in entries if not e.get("before")])
+
+
 def next_after_kit(ws: Path, lead: str = "The kit is done.") -> tuple[str, dict] | None:
     """(tell_client, next) once the kit is approved, or None when no package applies.
 
@@ -178,8 +193,8 @@ def next_after_kit(ws: Path, lead: str = "The kit is done.") -> tuple[str, dict]
                          "prompt": f"Prepare the changed files in work/{rid}/apply/, then run "
                                    f"vst.py apply plan --round {rid} --file TARGET=SOURCE ...",
                          "package": pkg["id"], "round": rid})
-            return (f"The diff is ready: it shows the exact {noun} files that would change. "
-                    f"The {noun} is untouched until you say yes.",
+            return (f"The diff is ready: it shows the exact {noun} files that would change"
+                    f"{_plan_summary(ws, rid)}. The {noun} is untouched until you say yes.",
                     {"action": "ask", "prompt": f"Do you approve these exact {noun} files?",
                      "package": pkg["id"], "round": rid,
                      "if_yes": f"vst.py apply run --round {rid} --said \"<their words>\"",

@@ -92,7 +92,8 @@ This package is deliberately conservative.
    or theme file with the brand colours and fonts, the favicon, the page title.
 2. `vst.py apply plan --round <round> --file TARGET=SOURCE ...` writes a plan and a unified diff.
    It touches no project file.
-3. The plan is shown to the client. They approve the exact files.
+3. The plan is shown to the client. They approve the exact files. Say its `summary` ("2 changed
+   files and 3 new files"); `changed` and `new` list them.
 4. `vst.py apply run --round <round> --said "<their words>"` is the one approval. It refuses
    before the kit is approved and refuses a bare "ok", "go" or "continue". It backs up the
    targets, copies the approved files, records the change and never commits.

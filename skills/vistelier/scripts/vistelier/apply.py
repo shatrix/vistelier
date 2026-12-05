@@ -167,14 +167,29 @@ def plan(ws: Path, round_id: str, pairs: list[str]) -> dict:
     packages.set_status(ws, "apply-brand", "first-ready", round=round_id,
                         first_piece="diff preview",
                         files=[f"work/{round_id}/{PLAN}", f"work/{round_id}/{DIFF}"])
+    changed = [e["target"] for e in entries if e["before"] is not None]
+    added = [e["target"] for e in entries if e["before"] is None]
+    noun = packages.product_noun(ws)
     return {"plan": f"work/{round_id}/{PLAN}", "diff": f"work/{round_id}/{DIFF}",
             "files": [e["target"] for e in entries],
+            "changed": changed, "new": added, "summary": change_summary(changed, added),
             "entries": entries,
-            "tell_client": f"The plan and diff are ready. The {packages.product_noun(ws)} is "
-                           "untouched.",
+            "tell_client": f"The plan and diff are ready: {change_summary(changed, added)}. "
+                           f"The {noun} is untouched until you say yes.",
             "next": {"action": "ask",
-                     "prompt": f"Do you approve these exact {packages.product_noun(ws)} "
-                               "files?"}}
+                     "prompt": f"Do you approve these exact {noun} files?",
+                     "if_yes": f'vst.py apply run --round {round_id} --said "<their words>"',
+                     "if_no": "vst.py package skip apply-brand",
+                     "if_stop": packages.STOP_COMMAND}}
+
+
+def change_summary(changed: list[str], added: list[str]) -> str:
+    """"5 changed files and 6 new files": how a person counts a change, not one total."""
+    def count(n: int, word: str) -> str:
+        return f"{n} {word} file" + ("" if n == 1 else "s")
+    parts = [count(len(changed), "changed")] if changed else []
+    parts += [count(len(added), "new")] if added else []
+    return " and ".join(parts) or "no files"
 
 
 def _current(path: Path) -> bytes | None:
