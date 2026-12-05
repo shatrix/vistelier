@@ -196,7 +196,8 @@ Start with one **1080×1080** silent logo loop. After approval, build the **1920
 
 The loop is four seconds at 24 fps, H.264, with no audio. It uses the approved logo, colours
 and type; there is no generative video. The MP4 and a poster PNG are in `deliveries/motion/`.
-The source SVG frames stay in `work/R/motion/frames/`. Check: exact size, H.264, four seconds,
+Three key frames (first, middle, last) stay as SVG in `work/R/motion/frames/`; the others are
+deleted after encoding and rebuilt on the next run. Check: exact size, H.264, four seconds,
 silent, README.
 
 ## Sizes
