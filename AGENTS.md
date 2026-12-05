@@ -22,7 +22,7 @@ document is `docs/design.md`.
   code by hand, never run `git commit` in a client project.
 - CLI contract: every `vst.py` subcommand prints exactly one JSON object on stdout:
   `{"ok": true, ...}` with exit 0, or `{"ok": false, "error": "<plain sentence>"}` with exit 1.
-  `check`, `lint`, `qa`, `export launch`, `brand check`, `kit check` and `package check` are reports: they print
+  `check`, `lint`, `qa`, `audit`, `export launch`, `brand check`, `kit check` and `package check` are reports: they print
   `"ok": true` and exit 1 when they find problems.
   No tracebacks on expected errors.
 - Generated files are deterministic: sorted keys, `indent=2`, a trailing newline, no timestamps

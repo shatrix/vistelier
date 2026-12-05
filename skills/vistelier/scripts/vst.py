@@ -265,6 +265,7 @@ def build_parser() -> argparse.ArgumentParser:
                              "needs no lock and never touches kit/")
     guidep.add_argument("--round", help="round id for --draft (default: the current round)")
     lintp = sub.add_parser("lint", help="find colours in deliveries/ and kit/ that are not brand colours")
+    auditp = sub.add_parser("audit", help="report workspace slips before the handover; exits 1 on problems")
     startp = sub.add_parser("start", help="studio step 0: workspace, scan, tools and welcome board")
     startp.add_argument("--folder", help="workspace folder name (default: brand)")
     startp.add_argument("--mode", help="quick or full (default: quick for a new workspace)")
@@ -272,7 +273,7 @@ def build_parser() -> argparse.ArgumentParser:
     for p in (startp, qap):
         p.add_argument("--project", default=".", help="project folder (default: current)")
     for p in (status, step, decide, scan, envp, board, sheetp, tilesp, neighp, tastep, lintp,
-              guidep):
+              guidep, auditp):
         p.add_argument("--project", default=None, help=FOUND)
     return parser
 
@@ -633,6 +634,10 @@ def main(argv=None) -> None:
             from vistelier import guidelines
             cli_util.emit(**guidelines.build_guidelines(_find_ws(args.project), args.draft,
                                                         args.round))
+        if args.command == "audit":
+            from vistelier import audit
+            result = audit.audit(_find_ws(args.project))
+            cli_util.emit(code=1 if result["problems"] else 0, **result)
         if args.command == "lint":
             from vistelier import lint
             findings = lint.lint_workspace(_find_ws(args.project))

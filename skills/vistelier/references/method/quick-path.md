@@ -166,7 +166,7 @@ Goal: the full kit, built and checked, shown once. Nothing is locked until the c
     `kit approve` already writes `brand/HANDOVER.md`, the kit READMEs and
     `brand/build/rebuild.sh`; run `vst.py handover` if you need to refresh them. Read the
     summary to the client, say where `deliveries/launch/` and `kit/guidelines/` are, and list
-    placeholders and what could not be checked.
+    placeholders and what could not be checked. Fix each `audit:` warning first (`vst.py audit`).
 
     After the kit, `kit approve`, `handover` and `status` return one recommendation in
     `tell_client` and a `next` of `{"action": "ask", "if_yes": ..., "if_no": ...}`. Say the

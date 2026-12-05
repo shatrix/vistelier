@@ -177,7 +177,7 @@ except `version` takes `--project DIR` (default: the current folder; run inside 
 command finds the project above it). A file path may be given from the workspace
 (`work/r01/a.png`) or from the project root (`brand/work/r01/a.png`); both mean the same file.
 Each command prints one JSON object: `{"ok": true, ...}`, or `{"ok": false, "error": "..."}` with exit 1. `check`, `lint`,
-`qa`, `export launch`, `brand check`, `kit check` and `package check` are reports: they print `"ok": true` and
+`qa`, `audit`, `export launch`, `brand check`, `kit check` and `package check` are reports: they print `"ok": true` and
 exit 1 when they find problems.
 If a `brand/` folder that Vistelier did not make already exists, `start` stops; run it again
 with `--folder vistelier`.
@@ -192,6 +192,7 @@ with `--folder vistelier`.
 | `vst.py lock PART --note N` | Lock an approved brand part (`colors`, `logo`, `typography`, ...) |
 | `vst.py unlock PART` | Unlock a part, only when the client asks for a change |
 | `vst.py check` | List locked parts that changed; exits 1 if any |
+| `vst.py audit` | Report workspace slips (nested `brand/brand/`, stray work folders, hand-made samples, renamed directions, open packages, missing critiques); exits 1 on problems; `handover` lists them too |
 | `vst.py tokens [--approved]` | Write design tokens (colours, fonts, type sizes, motion) to `kit/tokens/`; `--approved` also checks roles, type licence and contrast pairs, and writes nothing if one fails (use it at the system gate) |
 | `vst.py palette (--mood M \| --from HEX) [--neutral HEX] [--write]` | Build a palette with guaranteed contrast; `--neutral` tints the background, surface, text and muted roles with a second colour; `--write` saves it to `brand.json` (refuses if `colors` is locked) |
 | `vst.py fonts find [--script S] [--genre G]` | List open-licence families from the catalogue |
