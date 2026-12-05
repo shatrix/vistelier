@@ -63,7 +63,7 @@ screenshot sizes arrive later.
    `pipx ensurepath`.
 4. Ask your agent. This is how you ask:
    - "Use the Vistelier skill to make a logo and app icon for my app."
-   - "Use Vistelier to make my app look more professional."
+   - "Use Vistelier to give my app a professional brand: a logo, colours and fonts."
    - "Use the Vistelier skill to make a favicon, launch images and brand guidelines."
    - "Use Vistelier to apply the brand to my app, then make screenshots and social posts."
 
@@ -121,7 +121,8 @@ Tested with install.sh from this repo, on dash 0.5.12 and Python 3.14.4.
 
 ## First use
 
-Tell your agent: "start the studio" (or "use Vistelier"). Or run it yourself from the project:
+Tell your agent: "Use Vistelier to make a brand for this project" (or "start the studio"). Or run
+it yourself from the project:
 
     python3 .agents/skills/vistelier/scripts/vst.py start        # add --open to open the board
 

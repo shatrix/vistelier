@@ -79,6 +79,8 @@ icons from my logo"), skip discovery and taste. See "Short requests and experts"
 
 - Use plain words. Say "the main colour", not "the primary swatch". Explain a design term only
   if you must use it.
+- Call the work the brand: the logo, colours, fonts and launch files. Never call it a redesign;
+  the product's screens stay as they are unless the client approves the apply package.
 - Show, do not ask. Put real work on the board and let the client react. Do not ask them to
   describe a style.
 - One decision at a time. Offer two to four options, say which one you would pick and why.
