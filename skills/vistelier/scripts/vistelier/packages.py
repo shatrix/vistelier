@@ -142,6 +142,8 @@ ROUND_PREFIX = {"apply-brand": "apply", "store-screenshots": "store",
                 "social-posts": "social", "landing-page": "landing",
                 "one-page-pdf": "print", "motion-video": "motion"}
 IN_PROGRESS = ("started", "first-ready", "first-approved")
+# The client's "stop here": every open package is recorded as declined at once.
+STOP_COMMAND = 'vst.py package stop --said "<their words>"'
 
 
 def _free_round(ws: Path, package_id: str) -> str:
@@ -181,7 +183,8 @@ def next_after_kit(ws: Path, lead: str = "The kit is done.") -> tuple[str, dict]
                     {"action": "ask", "prompt": f"Do you approve these exact {noun} files?",
                      "package": pkg["id"], "round": rid,
                      "if_yes": f"vst.py apply run --round {rid} --said \"<their words>\"",
-                     "if_no": f"vst.py package skip {pkg['id']}"})
+                     "if_no": f"vst.py package skip {pkg['id']}",
+                     "if_stop": STOP_COMMAND})
         if status == "started":
             return (f"I'm building the first {label} piece.",
                     {"action": "run", "command": f"vst.py package finish {pkg['id']}",
@@ -190,7 +193,8 @@ def next_after_kit(ws: Path, lead: str = "The kit is done.") -> tuple[str, dict]
                 {"action": "ask", "prompt": "Do you approve the first piece?",
                  "package": pkg["id"], "round": rid,
                  "if_yes": f"vst.py package approve {pkg['id']} --said \"<their words>\"",
-                 "if_no": f"vst.py package skip {pkg['id']}"})
+                 "if_no": f"vst.py package skip {pkg['id']}",
+                     "if_stop": STOP_COMMAND})
     choices = offer(ws)
     if not choices:
         return None
@@ -223,7 +227,7 @@ def next_after_kit(ws: Path, lead: str = "The kit is done.") -> tuple[str, dict]
                  + ". I'll give you the exact command.")
     tell += " If you would rather stop here, just say so. " + question
     action = {"action": "ask", "prompt": question, "package": first["id"], "if_yes": start,
-              "if_no": f"vst.py package skip {first['id']}"}
+              "if_no": f"vst.py package skip {first['id']}", "if_stop": STOP_COMMAND}
     if without_image:
         action["if_yes_without_image"] = without_image
     return tell.strip(), action
@@ -247,6 +251,38 @@ def skip(ws: Path, package_id: str, said: str = "") -> dict:
         {"action": "wait", "question": "Anything missing before we finish?"})
     return {"package": package_id, "skipped": True,
             "tell_client": f"Skipped {pkg['label'].lower()}. " + tell, "next": next_action}
+
+
+HANDOVER_STEP = 'vst.py step handover --question "Anything missing before we finish?"'
+
+
+def stop(ws: Path, said: str) -> dict:
+    """The client wants no more packages now ("stop here"): every package that is not done is
+    recorded as skipped in one decision, so no later status offers them again."""
+    if not isinstance(said, str) or not said.strip():
+        raise UserError("--said needs the client's own words, such as \"stop here\"")
+    open_entries = [p for p in entries(ws) if p.get("state", {}).get("status") != "done"]
+    ids = [p["id"] for p in open_entries]
+    if ids:
+        state.record_decision(ws, "packages", ids, said.strip(), "stop after the kit",
+                              "the client wants no more packages now",
+                              [{"option": i, "why": "declined: stop here"} for i in ids])
+        for pkg in open_entries:
+            rid = pkg.get("state", {}).get("round")
+            set_status(ws, pkg["id"], "skipped",
+                       **({"round": rid} if isinstance(rid, str) else {}))
+        _refresh_board(ws)
+    labels = [p["label"].lower() for p in open_entries]
+    if not labels:
+        lead = "Nothing more to make."
+    elif len(labels) == 1:
+        lead = f"Stopped here; I won't make the {labels[0]}."
+    else:
+        lead = f"Stopped here; I won't make the {', '.join(labels[:-1])} or {labels[-1]}."
+    return {"skipped": ids, "stopped": True,
+            "tell_client": lead + " Any of them can still be made later if you ask. "
+                                  "I'll hand over the files and what is still open.",
+            "next": {"action": "run", "command": HANDOVER_STEP, "then": "vst.py handover"}}
 
 
 def _state_entry(ws: Path, package_id: str) -> dict | None:

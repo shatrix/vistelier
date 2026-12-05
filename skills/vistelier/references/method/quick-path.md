@@ -170,7 +170,7 @@ Goal: the full kit, built and checked, shown once. Nothing is locked until the c
 
     After the kit, `kit approve`, `handover` and `status` return one recommendation in
     `tell_client` and a `next` of `{"action": "ask", "if_yes": ..., "if_no": ...}`. Say the
-    `tell_client` line, ask the one question, then run `if_yes` or `if_no` (`package skip`).
+    `tell_client` line, ask the one question, then run `if_yes`, `if_no` or ("stop here") `if_stop`.
     Never list the whole catalogue. The first offer is **apply the brand**:
 
     ```

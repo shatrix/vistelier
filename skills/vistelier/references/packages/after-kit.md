@@ -26,7 +26,10 @@ photo the client supplies.
 The client makes one decision at a time. `kit approve`, `handover` and `status` return the
 recommendation in `tell_client` and a `next` of `{"action": "ask", "if_yes": ..., "if_no":
 ...}`. Say the line, ask the one question, run `if_yes` or `if_no` (`vst.py package skip ID
---said "<their words>"`; the skip is recorded in the decisions and the journal).
+--said "<their words>"`; the skip is recorded in the decisions and the journal). If the client
+wants no more packages at all ("stop here", "that's enough"), run `if_stop`:
+`vst.py package stop --said "<their words>"` records every open package as declined at once,
+then hand over. Do not leave them open: the next `status` would offer them again.
 Show the first piece, get the answer, then build the rest. Each `package approve` and
 `package skip` refreshes `board/index.html`; the board shows the delivered packages and the
 next one. Never list the whole catalogue, and never offer sound, 3D, product screens, trailers,

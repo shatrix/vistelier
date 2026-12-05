@@ -72,7 +72,7 @@ After the kit, `status` and `HANDOVER.md` return an `offer` of up to three packa
 `status.next` turns it into one recommendation and one question. The welcome board shows them
 under “After the kit”. Start one with `vst.py package start`, show the first piece, and ask
 one question. `package approve` builds the rest; `package skip` drops a package from the
-offer. Apply-brand is special: its first piece is a diff; `apply run` changes the project only
+offer, and `package stop` drops every open one. Apply-brand is special: its first piece is a diff; `apply run` changes the project only
 after a clear yes and a backup.
 
 ## Showing a decision

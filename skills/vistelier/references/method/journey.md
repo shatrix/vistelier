@@ -83,7 +83,8 @@ Nine steps, five gates. Move between steps with `vst.py step <step>`; gates are 
 - **packages.** Offer the catalogue for the project type: apply the brand, branded
   screenshots, social posts, landing page, one-page PDF and motion video (see
   [after-kit.md](../packages/after-kit.md)). Follow `status.next`: it carries one recommendation,
-  its first piece and one question, with `if_yes` and `if_no` (`package skip`). Start with
+  its first piece and one question, with `if_yes`, `if_no` (`package skip`) and `if_stop`
+  (`package stop`, for "stop here"). Start with
   `vst.py package start`, build the first piece with `package finish`, then ask. On a yes,
   `package approve` builds the rest. Apply is special: `apply plan` makes a diff, and
   `apply run --said` is the one approval and the only step that changes product files; it needs

@@ -211,6 +211,49 @@ class PackageTests(unittest.TestCase):
         packages.skip(self.ws, "motion-video")
         self.assertIsNone(packages.next_after_kit(self.ws))
 
+    def test_every_offer_carries_the_stop_command(self):
+        _, nxt = packages.next_after_kit(self.ws)
+        self.assertEqual(nxt["if_stop"], 'vst.py package stop --said "<their words>"')
+        packages.start(self.ws, "store-screenshots", "store-r01", [str(self.root / "screen.png")])
+        packages.set_status(self.ws, "store-screenshots", "first-ready", round="store-r01")
+        _, nxt = packages.next_after_kit(self.ws)
+        self.assertEqual(nxt["if_stop"], packages.STOP_COMMAND)
+
+    def test_stop_declines_every_open_package_at_once(self):
+        # A field run: the client said "stop here" and the model skipped nothing, so the
+        # declined packages were offered again on the next status.
+        packages.set_status(self.ws, "apply-brand", "done", round="apply-r01")
+        packages.start(self.ws, "store-screenshots", "store-r01", [str(self.root / "screen.png")])
+        code, out = run_cli("package", "stop", "--said", "stop here", cwd=self.root)
+        self.assertEqual((code, out["ok"], out["stopped"]), (0, True, True), out)
+        self.assertEqual(out["skipped"], ["store-screenshots", "social-posts", "landing-page",
+                                          "one-page-pdf", "motion-video"])
+        self.assertIn("I won't make the branded screenshots, social posts", out["tell_client"])
+        self.assertEqual(out["next"]["command"],
+                         'vst.py step handover --question "Anything missing before we finish?"')
+        self.assertEqual(out["next"]["then"], "vst.py handover")
+        statuses = {p["id"]: p["status"] for p in load_state(self.ws)["packages"]}
+        self.assertEqual(statuses["apply-brand"], "done")
+        self.assertTrue(all(s == "skipped" for k, s in statuses.items() if k != "apply-brand"))
+        decisions = json.loads((self.ws / "records" / "decisions.json").read_text())
+        self.assertEqual([d["chosen"] for d in decisions], ["stop after the kit"])
+        self.assertEqual((decisions[0]["said"], len(decisions[0]["rejected"])), ("stop here", 5))
+        self.assertEqual(packages.offer(self.ws), [])
+        self.assertIsNone(packages.next_after_kit(self.ws))
+        code, out = run_cli("status", cwd=self.root)
+        self.assertEqual((code, out["offer"]), (0, []))
+        # declined is not forbidden: the client can still ask for one later
+        packages.start(self.ws, "motion-video", "motion-r01")
+        self.assertEqual(packages._state_entry(self.ws, "motion-video")["status"], "started")
+
+    def test_stop_needs_the_clients_words(self):
+        code, out = run_cli("package", "stop", "--said", "  ", cwd=self.root)
+        self.assertEqual((code, out["ok"]), (1, False))
+        self.assertIn("client's own words", out["error"])
+        code, out = run_cli("package", "stop", cwd=self.root)
+        self.assertEqual((code, out["ok"]), (1, False))
+        self.assertFalse((self.ws / "records" / "decisions.json").read_text().strip("[] \n"))
+
     def test_other_project_types_get_neutral_words(self):
         write_record(self.ws / "records" / "project.json",
                      {"name": "Example App", "type_guess": "saas", "existing_art": []})

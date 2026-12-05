@@ -160,6 +160,9 @@ def build_parser() -> argparse.ArgumentParser:
     pskip.add_argument("package")
     pskip.add_argument("--said", default="", help="the client's own words, for the record")
     pskip.add_argument("--project", default=None, help=FOUND)
+    pstop = psub.add_parser("stop", help="the client wants no more packages now (\"stop here\")")
+    pstop.add_argument("--said", required=True, help="the client's own words")
+    pstop.add_argument("--project", default=None, help=FOUND)
     pcheck = psub.add_parser("check", help="report package state and files")
     pcheck.add_argument("package")
     pcheck.add_argument("--project", default=None, help=FOUND)
@@ -474,6 +477,8 @@ def main(argv=None) -> None:
                 cli_util.emit(**packages.approve(ws, args.package, args.said))
             if args.package_command == "skip":
                 cli_util.emit(**packages.skip(ws, args.package, args.said))
+            if args.package_command == "stop":
+                cli_util.emit(**packages.stop(ws, args.said))
             result = packages.check(ws, args.package)
             cli_util.emit(code=1 if result["problems"] else 0, **result)
         if args.command == "capture":

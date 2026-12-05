@@ -212,6 +212,7 @@ with `--folder vistelier`.
 | `vst.py package finish ID` | Build the first piece only |
 | `vst.py package approve ID --said TEXT` | Record the first-piece approval; build the rest |
 | `vst.py package skip ID --said TEXT` | The client does not want it now; recorded, and the offer moves on |
+| `vst.py package stop --said TEXT` | The client says "stop here": every open package is recorded as declined; then hand over |
 | `vst.py package check ID` | Report package state and files |
 | `vst.py capture FILE_OR_URL --out PNG [--width W] [--height H]` | Capture a local page or loopback URL inside the workspace |
 | `vst.py apply plan --round R --file TARGET=SOURCE ...` | Write a diff; touch no product file |
