@@ -208,6 +208,8 @@ def build_parser() -> argparse.ArgumentParser:
     check = sub.add_parser("check", help="report locked parts that changed; exits 1 if any")
     check.add_argument("--project", default=None, help=FOUND)
     status = sub.add_parser("status", help="show the studio's step, gates and resume point")
+    status.add_argument("--brief", action="store_true",
+                        help="only the step, the resume line, tell_client and next")
     step = sub.add_parser("step", help="move the studio to a step")
     step.add_argument("step", help="step name, such as logo")
     step.add_argument("--question", help="the open question the studio waits on")
@@ -453,9 +455,12 @@ def main(argv=None) -> None:
             result["review"] = path.relative_to(ws).as_posix()
             cli_util.emit(**result,
                           tell_client="I'm checking the round before showing it.",
-                          next={"action": "run",
-                                "command": f"vst.py critique {args.round} --verdict ready|fix "
-                                           "--note \"...\""})
+                          next={"action": "review",
+                                "prompt": "Answer the questions above, then run one of these.",
+                                "if_ready": f"vst.py critique {args.round} --verdict ready "
+                                            "--note \"<what you checked>\"",
+                                "if_fix": f"vst.py critique {args.round} --verdict fix "
+                                          "--note \"<the one fix>\""})
         if args.command == "critique":
             from vistelier import review
             ws = _find_ws(args.project)
@@ -476,7 +481,10 @@ def main(argv=None) -> None:
                               tell_client="The kit is ready for you to approve. I recommend "
                                           "approving; you decide.",
                               next={"action": "ask",
-                                    "prompt": "Do you approve this kit?"})
+                                    "prompt": "Do you approve this kit?",
+                                    "if_yes": 'vst.py kit approve --said "<their words>"',
+                                    "if_no": 'vst.py step system --question "What would you '
+                                             'change in the kit?"'})
             result = kit.approve(ws, args.said, args.why, args.round)
             from vistelier import packages
             offer_next = packages.next_after_kit(ws)
@@ -487,8 +495,7 @@ def main(argv=None) -> None:
             else:
                 tell = "The kit is approved, locked and built."
                 next_action = {"action": "step", "step": "handover",
-                               "prompt": "Run vst.py step handover --question \"Anything "
-                                         "missing before we finish?\""}
+                               "command": packages.HANDOVER_STEP, "then": "vst.py handover"}
             cli_util.emit(**result, tell_client=tell, next=next_action)
         if args.command == "handover":
             from vistelier import handover
@@ -666,6 +673,11 @@ def main(argv=None) -> None:
                 tell = services.first_question(
                     project_name, board.TYPE_LABELS.get(project_type, "Not sure yet"))
             tell, next_action = _after_kit(ws, st, tell, next_action)
+            if getattr(args, "brief", False):
+                cli_util.emit(step=st.get("step"), mode=state.get_mode(st),
+                              round=st.get("round"), open_question=st.get("open_question"),
+                              resume=state.resume_point(st), tell_client=tell,
+                              next=next_action)
             cli_util.emit(step=st.get("step"), mode=state.get_mode(st), round=st.get("round"),
                           open_question=st.get("open_question"),
                           gates=st.get("gates", {}), resume=state.resume_point(st),

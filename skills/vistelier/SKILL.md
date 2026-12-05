@@ -22,7 +22,10 @@ check every result before the client sees it.
 3. Read the result. Show its `intro` in the client's chat, once, as it is (`tell_client` is
    the same text). It says what the studio can make, how it works and ends with the first
    question, so `next` is `wait`. After the answer, ask each line of `next.then_ask`, one at a
-   time. Every later result carries a short `tell_client` line in plain words; use it.
+   time. Every later result carries a short `tell_client` line in plain words; use it. Then
+   follow `next` exactly: run its `command` (then its `then`); for an `ask`, put the `prompt`
+   to the client and run `if_yes`, `if_no` or `if_stop` with their words in place of
+   `<their words>`; after a review, run `if_ready` or `if_fix`.
 4. If `missing_capabilities` is not empty, hand the install to the client straight away. You
    never install anything and never run `sudo`, not even to test it: installing software is
    the client's own decision, done in their own terminal. In plain words, say what each missing
@@ -34,8 +37,8 @@ check every result before the client sees it.
    terminal or `pipx ensurepath` may be needed before `playwright install chromium`. Never ask
    for a password in chat. When they say it is done, run `vst.py env` and report what changed.
    Until then, carry on with the tools that are there.
-5. When you come back to a project that already has a workspace, run `vst.py status` and say
-   its resume line to the client before anything else. Then follow `status.next`.
+5. When you come back to a project that already has a workspace, run `vst.py status --brief`
+   and say its resume line to the client before anything else. Then follow `status.next`.
 
 ## The quick path (the default)
 
@@ -182,7 +185,7 @@ with `--folder vistelier`.
 | Command | What it does |
 |---|---|
 | `vst.py start [--folder NAME] [--mode quick\|full] [--open]` | Step 0 in one go: workspace, scan, tools, welcome board; returns `intro`, `services`, `next` |
-| `vst.py status` | Step, gates, current round, resume line, services and the next action |
+| `vst.py status [--brief]` | Step, gates, current round, resume line, services and the next action; `--brief` keeps only the step, resume line and next action |
 | `vst.py step STEP [--question Q] [--round ID] [--mode quick\|full]` | Move to a step; record what you wait for; returns the next action; `--mode` switches mode; `--round ""` clears |
 | `vst.py decide --gate G --chosen C --why W [--said S] [--shown A,B] [--rejected-json J]` | Record a decision; returns the next step |
 | `vst.py board [--round ID] [--open]` | Build `board/index.html` |

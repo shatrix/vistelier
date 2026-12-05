@@ -3,7 +3,7 @@ import datetime
 import shutil
 from pathlib import Path
 
-from . import board, qa, services, state
+from . import board, journey, qa, services, state
 from .brandfile import load_brand
 from .cli_util import UserError, read_json
 
@@ -268,7 +268,7 @@ def skip(ws: Path, package_id: str, said: str = "") -> dict:
             "tell_client": f"Skipped {pkg['label'].lower()}. " + tell, "next": next_action}
 
 
-HANDOVER_STEP = 'vst.py step handover --question "Anything missing before we finish?"'
+HANDOVER_STEP = journey.HANDOVER_STEP
 
 
 def stop(ws: Path, said: str) -> dict:
@@ -537,7 +537,9 @@ def finish(ws: Path, package_id: str) -> dict:
                 "tell_client": f"The apply plan is ready to show; the {product_noun(ws)} is "
                                "untouched.",
                 "next": {"action": "ask",
-                         "prompt": f"Do you approve these {product_noun(ws)} files?"}}
+                         "prompt": f"Do you approve these {product_noun(ws)} files?",
+                         "if_yes": f'vst.py apply run --round {round_id} --said "<their words>"',
+                         "if_no": f"vst.py package skip {package_id}", "if_stop": STOP_COMMAND}}
     if current.get("status") != "started":
         raise UserError(f"{package_id} is already {current.get('status')}; "
                         "start a new round to rebuild it")
@@ -546,7 +548,9 @@ def finish(ws: Path, package_id: str) -> dict:
                first_piece=FIRST[package_id], files=result["files"])
     return {"package": package_id, "round": round_id, **result,
             "tell_client": f"The first {pkg['label'].lower()} piece is ready to show.",
-            "next": {"action": "ask", "prompt": f"Do you approve the first piece?"}}
+            "next": {"action": "ask", "prompt": "Do you approve the first piece?",
+                     "if_yes": f'vst.py package approve {package_id} --said "<their words>"',
+                     "if_no": f"vst.py package skip {package_id}", "if_stop": STOP_COMMAND}}
 
 
 def approve(ws: Path, package_id: str, said: str) -> dict:

@@ -6,6 +6,7 @@ long guides, while a strong model can still choose its own words.
 from .state import STEPS, get_mode
 
 HANDOVER_QUESTION = "Anything missing before we finish?"
+HANDOVER_STEP = f'vst.py step handover --question "{HANDOVER_QUESTION}"'
 # Asked one at a time, each with a guess from the project scan.
 DISCOVERY_QUESTIONS = (
     "What is it, and who is it for?",
@@ -34,9 +35,8 @@ def for_step(step: str, round_id: str | None = None, open_question: str | None =
         return open_question, _action("wait", question=open_question)
     if step == "system" and locked:
         return ("The kit is approved and locked. I'll hand over the files and the open items.",
-                _action("step", step="handover",
-                        prompt="Run vst.py step handover --question \"Anything missing before "
-                               "we finish?\""))
+                _action("step", step="handover", command=HANDOVER_STEP,
+                        then="vst.py handover"))
     if mode is None:
         mode = "quick"
     if step == "hello":
@@ -54,7 +54,9 @@ def for_step(step: str, round_id: str | None = None, open_question: str | None =
         return ("I'll write the one-page brief from your answers and the project, then show it "
                 "to you.",
                 _action("make", prompt="Write records/brief.md, show it in a few lines, then "
-                                       "record the brief gate."))
+                                       "ask: Is this right?",
+                        if_yes='vst.py decide --gate brief --chosen "brief v1" --why "the '
+                               'client confirmed the one-page brief" --said "<their words>"'))
     if step == "directions":
         rid = round_id or "directions-r01"
         return ("I'll make three genuinely different directions, check them and show them on "
@@ -77,9 +79,8 @@ def for_step(step: str, round_id: str | None = None, open_question: str | None =
     if step == "packages":
         return ("The kit is the current package. I'll hand over the files and what is still "
                 "open.",
-                _action("step", step="handover",
-                        prompt="Run vst.py step handover --question \"Anything missing before "
-                               "we finish?\""))
+                _action("step", step="handover", command=HANDOVER_STEP,
+                        then="vst.py handover"))
     if step == "handover":
         return ("Everything is ready. I'll show you where each file is and what could not be "
                 "checked.", _action("wait", question="Anything missing before we finish?"))
@@ -99,8 +100,7 @@ def for_gate(gate: str, round_id: str | None = None, mode: str | None = None) ->
         "system": "The kit is approved and locked. I'll hand over the files.",
         "packages": "Recorded. I'll hand over the files and the open items.",
     }
-    return tells.get(gate, "Recorded."), _action(
-        "step", step=step, prompt=f"Run vst.py step {step} with the next question.")
+    return tells.get(gate, "Recorded."), _action("step", step=step, command=f"vst.py step {step}")
 
 
 def for_status(step: str | None, round_id: str | None, open_question: str | None,
