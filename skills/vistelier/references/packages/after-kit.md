@@ -118,8 +118,10 @@ supported: say so plainly, and do not edit them by hand.
 
 Start with one hero image at **1920×1080**. After approval, build **1280×720**.
 
-- Put the screenshot at 16:9 beside a full-height brand panel: inverse logo, caption, dark
-  background. The panel is purposeful; no empty side bars.
+- The screenshot keeps its own shape, framed evenly on the dark background, beside a brand
+  panel as tall as the screenshot: inverse logo, caption. No bars around the screenshot. The
+  panel widens (up to a quarter of the image) so a stacked lockup's small line still reads;
+  past that, `package finish` warns.
 - Keep the frame quiet; the product is the subject.
 - Use the brand text family for the caption; no invented claims.
 - No demo, test or developer UI in the captured screen.

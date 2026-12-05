@@ -9,7 +9,7 @@ everyday words: "this one is sturdy and quiet, this one is light and friendly".
 Each direction has five parts, all made, none only described:
 
 1. **A mark**: the symbol, built with one method from [logo-methods.md](../library/logo-methods.md).
-2. **A lockup**: the mark and the name together.
+2. **A lockup**: the mark and the name. A smaller second line must read at 320 px (`kit check`).
 3. **A palette** from `vst.py palette` (see [colour.md](../library/colour.md)).
 4. **A font pairing** from `vst.py fonts find` (see [fonts.md](../library/fonts.md)). Before
    drawing, ask once for all three's fonts with their total size (`bytes`); on a yes, fetch them

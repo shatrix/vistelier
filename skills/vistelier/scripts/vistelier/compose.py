@@ -60,9 +60,39 @@ def _image_alt(ws: Path) -> str:
     return packages.image_word(ws).capitalize()
 
 
-def _store_page(ws: Path, package_id: str, size: str, width: int, height: int,
+def _logo_ratio(ws: Path, logo: Path) -> float | None:
+    try:
+        variant = launch.load_variant(ws, logo.stem, {"svg": logo.relative_to(ws).as_posix()})
+        _, _, w, h = (float(n) for n in variant.viewbox.split())
+        return w / h
+    except (UserError, ValueError):
+        return None
+
+
+def store_layout(width: int, height: int, shot: tuple[int, int], logo_need: int | None) -> dict:
+    """Boxes for a store image: the screenshot at its own shape (never letterboxed) beside a
+    brand panel as tall as the screenshot. The panel is wide enough for the lockup's smallest
+    line when that fits in a quarter of the width."""
+    pad = round(min(width, height) * 0.07)
+    cap = round(width * 0.24)
+    inner_min = min(cap, max(round(width * 0.16), logo_need or 0))
+    aspect = shot[0] / shot[1]
+    shot_h = height - 2 * pad
+    shot_w = shot_h * aspect
+    if width - shot_w - 3 * pad < inner_min:
+        shot_w = width - 3 * pad - inner_min
+        shot_h = shot_w / aspect
+    shot_w, shot_h = round(shot_w), round(shot_h)
+    top = (height - shot_h) // 2
+    return {"pad": pad, "shot": (pad, top, shot_w, shot_h),
+            "panel": (2 * pad + shot_w, top, width - shot_w - 3 * pad, shot_h)}
+
+
+def _store_page(ws: Path, round_id: str, package_id: str, size: str, width: int, height: int,
                 brand: dict, source_data: dict, warnings: list[str]) -> str:
-    """A 16:9 screenshot beside a full-height brand panel; no empty side bars."""
+    """The real screenshot at its own shape, framed on the dark background, beside a panel
+    with the lockup and the caption. No bars: the frame around the screenshot is even."""
+    from . import legibility
     colors = _colors(brand)
     faces = sheet.font_faces(ws, warnings, prefix="../../../", listed_only=True)
     font = _font(brand)
@@ -71,17 +101,39 @@ def _store_page(ws: Path, package_id: str, size: str, width: int, height: int,
         logo = ws / "kit" / "logo" / "lockup.svg"
     if not logo.is_file():
         logo = ws / "kit" / "logo" / "mark.svg"
-    logo_src = "../../../" + quote(logo.relative_to(ws).as_posix(), safe="/") \
-        if logo.is_file() else ""
+    logo_rel = logo.relative_to(ws).as_posix() if logo.is_file() else ""
+    logo_src = "../../../" + quote(logo_rel, safe="/") if logo_rel else ""
     source = source_data.get("file") if isinstance(source_data.get("file"), str) else ""
     caption = source_data.get("caption") if isinstance(source_data.get("caption"), str) else ""
+    shot_size = (16, 9)
+    if source:
+        try:
+            shot_size = qa.png_size(ws / "work" / round_id / source, root=ws)
+        except UserError:
+            pass
+    need = None
+    if logo_rel and logo.stem.startswith("lockup"):
+        try:
+            need = legibility.min_width(ws, logo_rel)
+        except UserError:
+            need = None
+    box = store_layout(width, height, shot_size, need)
+    sx, sy, sw, sh = box["shot"]
+    px, py, pw, ph = box["panel"]
+    ratio = _logo_ratio(ws, logo) if logo_rel else None
+    logo_w = pw
+    if ratio:
+        logo_w = min(pw, round(ph * 0.3 * ratio))  # a tall lockup keeps room for the caption
+    if need and logo_w < need:
+        warnings.append(f"{size}: " + legibility.warning_text(logo_rel, need, logo_w,
+                                                              "this image"))
     image_src = quote(Path("../" + source).as_posix(), safe="/") if source else ""
-    image = (f'<img class="shot" src="{_escape(image_src)}" '
-             f'alt="{_image_alt(ws)}">'
+    image = (f'<img class="shot" src="{_escape(image_src)}" alt="{_image_alt(ws)}">'
              if image_src else "")
     logo_html = f'<img class="logo" src="{_escape(logo_src)}" alt="Brand logo">' if logo_src else ""
     caption_html = (f'<p class="caption"{dir_attrs(caption)}>{_escape(caption)}</p>'
                     if caption else "")
+    radius = max(8, width // 160)
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width={width}, initial-scale=1">
@@ -90,24 +142,22 @@ def _store_page(ws: Path, package_id: str, size: str, width: int, height: int,
 {faces}
 * {{ box-sizing: border-box; }}
 html, body {{ margin: 0; width: {width}px; height: {height}px; overflow: hidden; }}
-body {{ font: 16px/1.35 {font}; color: {colors["dark-text"]};
+body {{ position: relative; font: 16px/1.35 {font}; color: {colors["dark-text"]};
         background: {colors["dark-background"]}; }}
-.frame {{ width: 100%; height: 100%; display: flex; }}
-.shot-wrap {{ flex: 0 0 83.3333%; height: 83.3333%; align-self: center; overflow: hidden;
-              background: {colors["dark-background"]}; }}
-.shot {{ display: block; width: 100%; height: 100%; object-fit: contain; }}
-.panel {{ flex: 1; min-width: 0; height: 100%; padding: {max(24, width // 40)}px;
-          display: flex; flex-direction: column; justify-content: space-between;
-          border-left: 1px solid {colors["dark-primary"]}33;
-          background: {colors["dark-background"]}; color: {colors["dark-text"]}; }}
-.logo {{ display: block; max-height: {max(28, height // 22)}px; max-width: 100%; }}
-.caption {{ margin: 0; font-size: {max(18, width // 42)}px; line-height: 1.15;
+.shot {{ position: absolute; left: {sx}px; top: {sy}px; width: {sw}px; height: {sh}px;
+         display: block; border-radius: {radius}px;
+         box-shadow: 0 {radius * 2}px {radius * 6}px rgb(0 0 0 / 0.35),
+                     0 0 0 1px {colors["dark-primary"]}33; }}
+.panel {{ position: absolute; left: {px}px; top: {py}px; width: {pw}px; height: {ph}px;
+          display: flex; flex-direction: column; justify-content: space-between; }}
+.logo {{ display: block; width: {logo_w}px; height: auto; }}
+.caption {{ margin: 0; font-size: {max(18, min(width // 42, pw // 7))}px; line-height: 1.15;
             font-weight: 600; overflow-wrap: anywhere; }}
 </style></head>
-<body><main class="frame">
-<div class="shot-wrap">{image}</div>
+<body>
+{image}
 <aside class="panel">{logo_html}<div>{caption_html}</div></aside>
-</main></body></html>
+</body></html>
 '''
 
 
@@ -162,7 +212,8 @@ body {{ font: 16px/1.2 {font}; color: {text}; background: {background}; }}
 def _page(ws: Path, round_id: str, package_id: str, size: str, width: int, height: int,
           brand: dict, source_data: dict, warnings: list[str]) -> str:
     if package_id == "store-screenshots":
-        return _store_page(ws, package_id, size, width, height, brand, source_data, warnings)
+        return _store_page(ws, round_id, package_id, size, width, height, brand, source_data,
+                           warnings)
     if not source_data.get("file"):
         return _brand_page(ws, package_id, size, width, height, brand, source_data, warnings)
     colors = _colors(brand)
@@ -173,6 +224,22 @@ def _page(ws: Path, round_id: str, package_id: str, size: str, width: int, heigh
         logo = ws / "kit" / "logo" / "mark.svg"
     logo_src = "../../../" + quote(logo.relative_to(ws).as_posix(), safe="/") \
         if logo.is_file() else ""
+    # 42 px high suits a one-line lockup; a stacked one is sized so its small line reads
+    logo_css = "max-height: 42px; max-width: 38%;"
+    if logo.is_file() and logo.stem == "lockup":
+        from . import legibility
+        rel = logo.relative_to(ws).as_posix()
+        try:
+            need = legibility.min_width(ws, rel)
+        except UserError:
+            need = None
+        ratio = _logo_ratio(ws, logo)
+        if need and ratio and 42 * ratio < need:
+            shown = min(need, round(width * 0.38))
+            logo_css = f"width: {shown}px; height: auto;"
+            if shown < need:
+                warnings.append(f"{size}: " + legibility.warning_text(rel, need, shown,
+                                                                      "this image"))
     source = source_data.get("file") if isinstance(source_data.get("file"), str) else ""
     caption = source_data.get("caption") if isinstance(source_data.get("caption"), str) else ""
     image_src = quote(Path("../" + source).as_posix(), safe="/") if source else ""
@@ -195,7 +262,7 @@ body {{ font: 16px/1.35 {font}; color: {colors["text"]}; background: {colors["ba
 .frame {{ width: 100%; height: 100%; padding: {max(28, width // 28)}px; display: flex;
           flex-direction: column; gap: {max(18, height // 30)}px; }}
 .top {{ display: flex; align-items: center; min-height: 46px; }}
-.logo {{ display: block; max-height: 42px; max-width: 38%; }}
+.logo {{ display: block; {logo_css} }}
 .shot-wrap {{ flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
               background: {colors["surface"]}; border: 1px solid {colors["primary"]}33;
               border-radius: {max(10, width // 100)}px; overflow: hidden; }}

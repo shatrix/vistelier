@@ -166,9 +166,33 @@ class ComposeTests(unittest.TestCase):
         self.assertTrue(any("store-wide.png" in s for s in decisions[-1]["shown"]))
         wide = (self.ws / "work" / "store-r01" / "compose" / "store-wide.html").read_text(
             encoding="utf-8")
-        self.assertIn("object-fit: contain", wide)
+        # the screenshot keeps its 16:9 shape: 800 x 450 in, so no bars around it
+        self.assertIn("width: 1385px; height: 779px;", wide)
+        self.assertNotIn("object-fit", wide)
         self.assertIn('class="panel"', wide)
         self.assertIn("lockup-inverse", wide)
+
+    @unittest.skipUnless(shutil.which("rsvg-convert"), "rsvg-convert is not installed")
+    def test_stacked_lockup_is_sized_to_read(self):
+        stacked = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250">'
+                   '<circle cx="110" cy="125" r="100" fill="#EEF3FF"/>'
+                   '<rect x="300" y="40" width="660" height="100" fill="#EEF3FF"/>'
+                   '<rect x="300" y="180" width="400" height="25" fill="#EEF3FF"/></svg>')
+        for name in ("lockup", "lockup-inverse"):
+            (self.ws / "kit" / "logo" / f"{name}.svg").write_text(stacked, encoding="utf-8")
+        # the 25-unit line reads at 400 px wide: wider than the 307 px panel of 1280 x 720
+        packages.start(self.ws, "store-screenshots", "store-r01", [str(self.screen)], "Race")
+        first = packages.finish(self.ws, "store-screenshots")
+        self.assertEqual(first["warnings"], [])
+        wide = (self.ws / "work" / "store-r01" / "compose" / "store-wide.html").read_text()
+        self.assertIn(".logo { display: block; width: 400px;", wide)
+        rest = packages.approve(self.ws, "store-screenshots", "Yes")
+        self.assertTrue(any(w.startswith("store-small: kit/logo/lockup-inverse.svg")
+                            and "400 px wide" in w for w in rest["warnings"]), rest["warnings"])
+        packages.start(self.ws, "social-posts", "social-r01", [str(self.screen)], "Race")
+        packages.finish(self.ws, "social-posts")
+        square = (self.ws / "work" / "social-r01" / "compose" / "social-square.html").read_text()
+        self.assertIn(".logo { display: block; width: 400px; height: auto; }", square)
 
     def test_cli_store(self):
         code, out = run_cli("package", "start", "store-screenshots", "--round", "store-cli",
