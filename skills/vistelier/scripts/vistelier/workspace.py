@@ -80,3 +80,30 @@ def init_with_report(project_root: Path, folder: str | None = None,
                      project_name: str = "") -> tuple[Path, list[str]]:
     """Like init_workspace, also returning the relative paths created this run."""
     return _init(Path(project_root), folder, project_name)
+
+
+def out_path(ws: Path, value: str) -> Path:
+    """The file a command-line output path means. A relative path is read from the workspace,
+    except one that starts with the workspace's own folder name (brand/work/a.png), which is
+    read from the project root, so it never becomes brand/brand/work/a.png. Absolute paths are
+    kept. The caller still checks that the result is inside the workspace."""
+    given = Path(value)
+    if given.is_absolute():
+        return given
+    if len(given.parts) > 1 and given.parts[0] == Path(ws).name:
+        return Path(ws).parent / given
+    return Path(ws) / given
+
+
+def in_path(ws: Path, value: str, cwd: Path | None = None) -> Path:
+    """The existing file a command-line input path means: from the current folder, the project
+    root or the workspace, the first that exists. A name found nowhere is read as an output
+    path, so the error names the place a model most likely meant."""
+    given = Path(value)
+    if given.is_absolute():
+        return given
+    here = Path(cwd) if cwd is not None else Path.cwd()
+    for base in (here, Path(ws).parent, Path(ws)):
+        if (base / given).exists():
+            return base / given
+    return out_path(ws, value)

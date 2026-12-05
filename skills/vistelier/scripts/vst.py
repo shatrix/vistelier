@@ -477,14 +477,19 @@ def main(argv=None) -> None:
             result = packages.check(ws, args.package)
             cli_util.emit(code=1 if result["problems"] else 0, **result)
         if args.command == "capture":
-            from vistelier import capture, qa
+            from vistelier import capture, qa, workspace
             ws = _find_ws(args.project)
-            out = Path(args.out)
-            if not out.is_absolute():
-                out = ws / out
+            # work/x.png and brand/work/x.png both mean the same file
+            out = workspace.out_path(ws, args.out)
             if not out.resolve().is_relative_to(ws.resolve()):
-                raise cli_util.UserError("--out must be inside the workspace")
-            result = capture.capture(args.source, out, args.width, args.height, args.wait_ms)
+                raise cli_util.UserError(
+                    f"--out must be inside the workspace, such as work/<round>/{Path(args.out).name}")
+            source = args.source
+            if not source.startswith(("http://", "https://")):
+                source = str(workspace.in_path(ws, source))
+            result = capture.capture(source, out, args.width, args.height, args.wait_ms)
+            result["source"] = args.source
+            result["out"] = out.resolve().relative_to(ws.resolve()).as_posix()
             problems = qa.check_png(out, args.width, args.height, root=ws.parent)
             cli_util.emit(code=1 if problems else 0, **result, problems=problems)
         if args.command == "apply":
@@ -556,6 +561,12 @@ def main(argv=None) -> None:
             for name in args.files:
                 # relative names are taken from --project, then from the current folder
                 path = qa.locate(project, name)
+                if not os.path.lexists(path):
+                    from vistelier import workspace
+                    ws = workspace.find_workspace(project) or (
+                        project if workspace.find_workspace(project.parent) == project else None)
+                    if ws is not None:  # kit/x.svg from the project, brand/kit/x.svg from brand/
+                        path = workspace.in_path(ws, name)
                 if path.suffix.lower() == ".png":
                     problems = qa.check_png(path, args.width, args.height, root=project)
                 elif path.suffix.lower() == ".ico":

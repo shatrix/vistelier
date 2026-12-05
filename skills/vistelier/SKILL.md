@@ -171,8 +171,9 @@ Always run from the client's project folder, as `python3 <skill dir>/scripts/vst
 (or pass `--project DIR`). Never run it from inside the skill's own folder: `init`, `start` and
 the other commands refuse it, since the next install would delete the workspace. Every command
 except `version` takes `--project DIR` (default: the current folder; run inside `brand/`, a
-command finds the project above it) and prints one JSON
-object: `{"ok": true, ...}`, or `{"ok": false, "error": "..."}` with exit 1. `check`, `lint`,
+command finds the project above it). A file path may be given from the workspace
+(`work/r01/a.png`) or from the project root (`brand/work/r01/a.png`); both mean the same file.
+Each command prints one JSON object: `{"ok": true, ...}`, or `{"ok": false, "error": "..."}` with exit 1. `check`, `lint`,
 `qa`, `export launch`, `brand check`, `kit check` and `package check` are reports: they print `"ok": true` and
 exit 1 when they find problems.
 If a `brand/` folder that Vistelier did not make already exists, `start` stops; run it again
@@ -218,7 +219,7 @@ with `--folder vistelier`.
 | `vst.py apply undo --round R` | Restore the before-apply files |
 | `vst.py sheet ROUND [--brand]` | Build `work/ROUND/sheet.html`: each option's mark at real sizes, on dark, as a silhouette, and a line of each brand font; `--brand` builds the one-page `work/ROUND/brand-sheet.html` instead |
 | `vst.py export launch [--draft [--round ID]]` | Compose the launch files into `deliveries/launch/` (needs the logo locked); `--draft` writes them to `work/ROUND/launch/` to show before the client's yes |
-| `vst.py qa FILE... [--width W] [--height H] [--no-text]` | Check size, PNG dimensions, ICO sizes, SVG text; paths as seen from the project root, or from `--project` |
+| `vst.py qa FILE... [--width W] [--height H] [--no-text]` | Check size, PNG dimensions, ICO sizes, SVG text; paths from the project root or the workspace |
 | `vst.py tiles ROUND [--count N]` | Build `work/ROUND/taste.html`: 6 to 9 contrasting style tiles, lettered, to react to |
 | `vst.py taste ROUND --right A,C --wrong F [--note N]` | Record the reactions in `records/taste.json`: a lean per pair of opposites, a list to avoid (two or more wrong tiles) and a `maybe_avoid` list (one wrong tile) |
 | `vst.py neighbours ROUND --mark FILE [...]` | Build `work/ROUND/neighbours.html`: your marks beside the client's reference files or your convention sketches (from `records/references/sketches/` and `work/ROUND/conventions/`) |

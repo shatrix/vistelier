@@ -115,6 +115,32 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual((code, out["ok"]), (1, False))
         self.assertIn("workspace", out["error"])
 
+    def test_capture_accepts_workspace_and_project_paths(self):
+        # A field run passed brand/work/... from the project root and got brand/brand/work/.
+        round_dir = self.ws / "work" / "directions-r01"
+        round_dir.mkdir(parents=True)
+        (round_dir / "a.html").write_text("<h1>A</h1>", encoding="utf-8")
+        cases = [(self.root, "brand/work/directions-r01/a.html", "brand/work/directions-r01/p1.png"),
+                 (self.root, "work/directions-r01/a.html", "work/directions-r01/p2.png"),
+                 (self.ws, "work/directions-r01/a.html", "brand/work/directions-r01/p3.png"),
+                 (self.ws, "brand/work/directions-r01/a.html", "work/directions-r01/p4.png")]
+        for cwd, source, dest in cases:
+            code, out = run_cli("capture", source, "--out", dest, "--width", "320",
+                                "--height", "200", cwd=cwd)
+            self.assertEqual((code, out["ok"]), (0, True), (cwd, source, dest, out))
+            name = Path(dest).name
+            self.assertEqual(out["out"], f"work/directions-r01/{name}")
+            self.assertTrue((round_dir / name).is_file(), name)
+        self.assertFalse((self.ws / "brand").exists())
+
+    def test_qa_finds_files_from_root_or_workspace(self):
+        logo = self.ws / "kit" / "logo" / "mark.svg"
+        for cwd, name in ((self.root, "kit/logo/mark.svg"), (self.root, "brand/kit/logo/mark.svg"),
+                          (self.ws, "kit/logo/mark.svg"), (self.ws, "brand/kit/logo/mark.svg")):
+            code, out = run_cli("qa", name, cwd=cwd)
+            self.assertEqual((code, out["results"][name]), (0, []), (cwd, name))
+        self.assertTrue(logo.is_file())
+
     def test_capture_refuses_remote_url(self):
         with self.assertRaises(UserError) as cm:
             capture.capture("https://example.com", self.root / "remote.png", 320, 200)
