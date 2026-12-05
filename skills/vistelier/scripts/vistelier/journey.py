@@ -24,6 +24,19 @@ GATE_STEP = {
 }
 
 
+# Guides a step needs, as paths from the skill folder. A model reads only these sections; the
+# headings are checked by the tests, so a renamed heading fails the build, not the run.
+STRATEGY = "references/desks/strategy.md"
+IDENTITY = "references/desks/identity.md"
+LOGO_METHODS = "references/library/logo-methods.md"
+AFTER_KIT = "references/packages/after-kit.md"
+
+
+def read(path: str, *sections: str) -> dict:
+    """One guide to read: the named sections only, or the whole file when none are named."""
+    return {"file": path, "sections": list(sections)} if sections else {"file": path}
+
+
 def _action(kind: str, **fields) -> dict:
     return {"action": kind, **fields}
 
@@ -56,7 +69,8 @@ def for_step(step: str, round_id: str | None = None, open_question: str | None =
                 _action("make", prompt="Write records/brief.md, show it in a few lines, then "
                                        "ask: Is this right?",
                         if_yes='vst.py decide --gate brief --chosen "brief v1" --why "the '
-                               'client confirmed the one-page brief" --said "<their words>"'))
+                               'client confirmed the one-page brief" --said "<their words>"',
+                        read=[read(STRATEGY, "Writing the brief", "Honesty")]))
     if step == "directions":
         rid = round_id or "directions-r01"
         return ("I'll make three genuinely different directions, check them and show them on "
@@ -66,12 +80,16 @@ def for_step(step: str, round_id: str | None = None, open_question: str | None =
                         command=f"vst.py directions plan {rid} --name A=<name> "
                                 "--color A=<#RRGGBB> --display A=<font slug> "
                                 "--text A=<font slug> ...",
-                        then=f"vst.py directions sample {rid}"))
+                        then=f"vst.py directions sample {rid}",
+                        read=[read(IDENTITY, "Make them differ", "Banned defaults",
+                                   "Building in VectorCraft"), read(LOGO_METHODS)]))
     if step == "logo":
         code = "vst.py round finish " + (round_id or "logo-r01")
         return ("I'll refine the chosen direction and show the marks at real sizes.",
                 _action("make", prompt="Make the logo round in the round folder, then run "
-                                       f"{code}.", then=code))
+                                       f"{code}.", then=code,
+                        read=[read(IDENTITY, "The five tests", "Variants the export needs",
+                                   "Clear space and smallest size")]))
     if step == "system":
         code = "vst.py kit draft" + (f" --round {round_id}" if round_id else "")
         return ("I'll build the brand sheet, the launch files and the guidelines for you to "

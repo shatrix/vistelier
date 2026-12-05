@@ -170,6 +170,10 @@ def _plan_summary(ws: Path, round_id: str) -> str:
                                        [e["target"] for e in entries if not e.get("before")])
 
 
+def _guide(pkg: dict) -> list[dict]:
+    return [journey.read(journey.AFTER_KIT, pkg["label"], "What the client supplies", "Checks")]
+
+
 def next_after_kit(ws: Path, lead: str = "The kit is done.") -> tuple[str, dict] | None:
     """(tell_client, next) once the kit is approved, or None when no package applies.
 
@@ -192,7 +196,7 @@ def next_after_kit(ws: Path, lead: str = "The kit is done.") -> tuple[str, dict]
                         {"action": "make",
                          "prompt": f"Prepare the changed files in work/{rid}/apply/, then run "
                                    f"vst.py apply plan --round {rid} --file TARGET=SOURCE ...",
-                         "package": pkg["id"], "round": rid})
+                         "package": pkg["id"], "round": rid, "read": _guide(pkg)})
             return (f"The diff is ready: it shows the exact {noun} files that would change"
                     f"{_plan_summary(ws, rid)}. The {noun} is untouched until you say yes.",
                     {"action": "ask", "prompt": f"Do you approve these exact {noun} files?",
@@ -203,13 +207,13 @@ def next_after_kit(ws: Path, lead: str = "The kit is done.") -> tuple[str, dict]
         if status == "started":
             return (f"I'm building the first {label} piece.",
                     {"action": "run", "command": f"vst.py package finish {pkg['id']}",
-                     "package": pkg["id"], "round": rid})
+                     "package": pkg["id"], "round": rid, "read": _guide(pkg)})
         return (f"The first {label} piece is ready to show.",
                 {"action": "ask", "prompt": "Do you approve the first piece?",
                  "package": pkg["id"], "round": rid,
                  "if_yes": f"vst.py package approve {pkg['id']} --said \"<their words>\"",
                  "if_no": f"vst.py package skip {pkg['id']}",
-                     "if_stop": STOP_COMMAND})
+                 "if_stop": STOP_COMMAND})
     choices = offer(ws)
     if not choices:
         return None
@@ -242,7 +246,8 @@ def next_after_kit(ws: Path, lead: str = "The kit is done.") -> tuple[str, dict]
                  + ". I'll give you the exact command.")
     tell += " If you would rather stop here, just say so. " + question
     action = {"action": "ask", "prompt": question, "package": first["id"], "if_yes": start,
-              "if_no": f"vst.py package skip {first['id']}", "if_stop": STOP_COMMAND}
+              "if_no": f"vst.py package skip {first['id']}", "if_stop": STOP_COMMAND,
+              "read": _guide(first)}
     if without_image:
         action["if_yes_without_image"] = without_image
     return tell.strip(), action

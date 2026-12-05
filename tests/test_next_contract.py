@@ -3,14 +3,16 @@
 A small model follows `next` literally, so each one is either a wait on the client, a question
 with a command for each answer, or an exact vst.py command.
 """
+import re
 import unittest
 from pathlib import Path
 
-from tests.helpers import run_cli, temp_dir, write_png
+from tests.helpers import VST, run_cli, temp_dir, write_png
 from vistelier import journey, packages, state
 from vistelier.state import write_record
 from vistelier.workspace import init_workspace
 
+SKILL = VST.parent.parent
 COMMAND_KEYS = ("command", "then", "if_yes", "if_no", "if_stop", "if_ready", "if_fix",
                 "if_yes_without_image")
 
@@ -37,6 +39,15 @@ def problems(action: dict) -> list[str]:
             found.append(f"{key} is not a vst.py command: {value!r}")
         if isinstance(value, str) and "|" in value.replace("\\|", ""):
             found.append(f"{key} offers a choice inside one command: {value!r}")
+    for guide in action.get("read", []):
+        path = SKILL / guide["file"]
+        if not path.is_file():
+            found.append(f"read names a missing guide: {guide['file']}")
+            continue
+        headings = set(re.findall(r"^#{2,3} (.+)$", path.read_text(encoding="utf-8"), re.M))
+        for section in guide.get("sections", []):
+            if section not in headings:
+                found.append(f"{guide['file']} has no section {section!r}")
     return found
 
 
@@ -56,6 +67,22 @@ class NextContractTests(unittest.TestCase):
             _, action = journey.for_gate(gate, f"{gate}-r01")
             self.assertActionable(action, f"gate {gate}")
 
+    def test_make_steps_name_only_the_guides_they_need(self):
+        wanted = {"brief": ["references/desks/strategy.md"],
+                  "directions": ["references/desks/identity.md",
+                                 "references/library/logo-methods.md"],
+                  "logo": ["references/desks/identity.md"]}
+        for step, files in wanted.items():
+            _, action = journey.for_step(step, f"{step}-r01")
+            self.assertEqual([g["file"] for g in action["read"]], files, step)
+        _, action = journey.for_step("directions", "directions-r01")
+        self.assertIn("Building in VectorCraft", action["read"][0]["sections"])
+        self.assertNotIn("sections", action["read"][1])  # the whole of logo-methods.md
+        self.assertActionable(action, "directions")
+        self.assertEqual(problems({"action": "run", "command": "vst.py x",
+                                   "read": [journey.read(journey.IDENTITY, "No such part")]}),
+                         ["references/desks/identity.md has no section 'No such part'"])
+
     def test_package_offers_and_answers(self):
         with temp_dir() as tmp:
             root = Path(tmp)
@@ -70,6 +97,7 @@ class NextContractTests(unittest.TestCase):
                     break
                 _, action = following
                 self.assertActionable(action, f"offer {action.get('package')}")
+                self.assertEqual(action["read"][0]["file"], journey.AFTER_KIT)
                 self.assertEqual(action["if_stop"], packages.STOP_COMMAND)
                 packages.skip(ws, action["package"])
                 seen += 1

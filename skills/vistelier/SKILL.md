@@ -45,17 +45,18 @@ check every result before the client sees it.
 New workspaces start in quick mode: the client makes three decisions (About you, Pick a
 direction, Approve your kit) and you do the work between them, ending with a locked brand kit,
 brand guidelines and the launch files. Read [quick-path.md](references/method/quick-path.md)
-before you start and
-follow it. If the client wants more say, switch with `vst.py step <step> --mode full` and use
-the slower journey below.
+once, before you start, and follow it. Open another guide only when a `next` names it in
+`read` (`{"file": ..., "sections": [...]}`, a path from this skill's folder), and read only
+those sections; with no `sections`, read the file. If the client wants more say, switch with
+`vst.py step <step> --mode full` and use the slower journey below.
 
-Before you start a package after the kit, read [after-kit.md](references/packages/after-kit.md) and use
-`vst.py package list`; it carries the current catalogue and the exact commands.
+After the kit, each package offer's `read` names its part of
+[after-kit.md](references/packages/after-kit.md); `vst.py package list` shows the catalogue.
 
 ## The journey
 
-Nine steps. A diamond marks a gate: you stop and the client decides. Each step is described in
-[journey.md](references/method/journey.md); read it before you start a step.
+Nine steps. A diamond marks a gate: you stop and the client decides. On the slower journey
+(`--mode full`), read [journey.md](references/method/journey.md) before you start a step.
 
 | Step | What happens | Gate |
 |---|---|---|

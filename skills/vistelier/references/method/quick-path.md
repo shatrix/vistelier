@@ -43,8 +43,8 @@ Everything the client sees goes through this loop first.
 
 ## Decision 1: About you
 
-Goal: a one-page brief, written from the project and three short answers. Follow
-[strategy.md](../desks/strategy.md).
+Goal: a one-page brief, written from the project and three short answers. Read the parts of
+[strategy.md](../desks/strategy.md) that `next.read` names.
 
 1. `vst.py start` (add `--open` for the board). Show `intro` once, as it is; it ends with the
    first question (what it is and who it is for), and `next` is `wait`.
@@ -66,10 +66,10 @@ three different directions. Is this right?"
 
 ## Decision 2: Pick a direction
 
-Goal: three truly different directions, each already checked. Follow
-[identity.md](../desks/identity.md), build the marks by hand with a method from
-[logo-methods.md](../library/logo-methods.md); colour and type: [colour.md](../library/colour.md),
-[fonts.md](../library/fonts.md).
+Goal: three truly different directions, each already checked. Read only the parts of
+[identity.md](../desks/identity.md) and [logo-methods.md](../library/logo-methods.md) that
+`next.read` names. `vst.py palette` gives colours and `vst.py fonts find` fonts; open
+[colour.md](../library/colour.md) or [fonts.md](../library/fonts.md) only if a question remains.
 
 1. **Plan first, so the names never change.** Choose each direction's name, main colour and
    fonts (`vst.py fonts find --script latin --genre sans`), then write them once:
