@@ -209,6 +209,7 @@ with `--folder vistelier`.
 | `vst.py directions plan ROUND --name A=N --color A=HEX --display A=SLUG --text A=SLUG ...` | Fix each direction's name, colour and fonts before drawing; returns the one font question |
 | `vst.py directions fonts ROUND --yes\|--stand-in` | Fetch every planned font after the yes, or note stand-ins |
 | `vst.py directions sample ROUND` | Render each direction's applied sample from its mark; returns the exact `round new` command |
+| `vst.py mark start ROUND ID --method grid\|monogram\|emblem\|abstract [--color HEX]` | Write a code-drawn starting shape and its construction grid; the review refuses it unchanged |
 | `vst.py round new ROUND --gate G --question Q --option ID=FILE ...` | Write a valid `round.json` without hand-editing JSON |
 | `vst.py round finish ROUND` | Build the sheet, neighbour page when possible, checks, review template and board |
 | `vst.py review ROUND` | Print machine facts and the few questions the reviewer must answer |

@@ -10,7 +10,7 @@ from . import journey, locks, packages, state
 from .cli_util import UserError, read_json
 
 LARGE_BYTES = 20 * 1024 * 1024
-ROUND_FILES = ("round.json", "package.json", "directions.json")
+ROUND_FILES = ("round.json", "package.json", "directions.json", "starters.json")
 
 
 def _size(folder: Path) -> int:

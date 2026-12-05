@@ -8,6 +8,12 @@ look at it at 16 px and blurred.
 Always build from simple shapes with a fill, and keep the construction notes in the round
 folder so a later round can adjust a measurement instead of redrawing.
 
+For methods 1, 4, 5 and 6, `vst.py mark start ROUND A --method monogram` (or `grid`, `emblem`,
+`abstract`) writes a starting shape drawn by code as `work/ROUND/a.svg`, with its 8 by 8 grid
+in `a-construction.svg`: the canvas, the grid unit and gaps that read at 16 px. It is a
+scaffold, not a mark. Change it into the direction's own idea; the review refuses a round while
+a mark is still the unchanged starter. Lettermarks and wordmarks start from outlined type.
+
 ## 1. Monogram
 
 One to three letters locked into one shape, often inside a container (a square, a shield).

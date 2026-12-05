@@ -107,6 +107,15 @@ def build_parser() -> argparse.ArgumentParser:
     dsample = dsub.add_parser("sample", help="render each direction's applied sample")
     dsample.add_argument("round")
     dsample.add_argument("--project", default=None, help=FOUND)
+    markp = sub.add_parser("mark", help="start a mark from a code-drawn shape on a grid")
+    msub = markp.add_subparsers(dest="mark_command", metavar="COMMAND", required=True)
+    mstart = msub.add_parser("start", help="write a starting shape and its construction grid")
+    mstart.add_argument("round")
+    mstart.add_argument("option", help="the option letter, such as A")
+    mstart.add_argument("--method", required=True,
+                        help="grid, monogram, emblem or abstract (see logo-methods.md)")
+    mstart.add_argument("--color", help="fill colour (default: the planned or main colour)")
+    mstart.add_argument("--project", default=None, help=FOUND)
     roundp = sub.add_parser("round", help="create, finish or show a round")
     rsub = roundp.add_subparsers(dest="round_command", metavar="COMMAND", required=True)
     rnew = rsub.add_parser("new", help="write a valid round.json from option flags")
@@ -430,6 +439,10 @@ def main(argv=None) -> None:
             if args.directions_command == "fonts":
                 cli_util.emit(**directions.get_fonts(ws, args.round, args.yes, args.stand_in))
             cli_util.emit(**directions.make_samples(ws, args.round))
+        if args.command == "mark":
+            from vistelier import marks
+            cli_util.emit(**marks.start(_find_ws(args.project), args.round, args.option,
+                                        args.method, args.color))
         if args.command == "round":
             from vistelier import rounds
             ws = _find_ws(args.project)
