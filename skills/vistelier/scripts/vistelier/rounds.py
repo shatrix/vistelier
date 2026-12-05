@@ -73,6 +73,21 @@ def _gather_options(ws: Path, round_id: str, options: list[str], labels: list[st
     return out
 
 
+def _planned_labels(ws: Path, round_id: str, options: list[str], labels: list[str]) -> list[str]:
+    """With a directions plan, each option is named as the client already heard it."""
+    from . import directions
+    if directions.load_plan(ws, round_id) is None:
+        return labels
+    given = {}
+    for item in labels:
+        opt_id, sep, text = item.partition("=")
+        if sep and opt_id:
+            given[opt_id] = text
+    merged = directions.check_labels(ws, round_id, given)
+    ids = [item.partition("=")[0] for item in options]
+    return [f"{k}={v}" for k, v in merged.items() if k in ids or k in given]
+
+
 def new_round(ws: Path, round_id: str, gate: str, question: str, context: str | None = None,
               options: list[str] | None = None, labels: list[str] | None = None,
               notes: list[str] | None = None, images: list[str] | None = None,
@@ -89,8 +104,8 @@ def new_round(ws: Path, round_id: str, gate: str, question: str, context: str | 
     if path.exists():
         raise UserError(f"work/{round_id}/round.json already exists; edit it or use another "
                         "round id")
-    parsed = _gather_options(ws, round_id, options or [], labels or [], notes or [],
-                             images or [])
+    labels = _planned_labels(ws, round_id, options or [], labels or [])
+    parsed = _gather_options(ws, round_id, options or [], labels, notes or [], images or [])
     if not parsed:
         raise UserError("give at least one option with --option A=file.svg")
     ids = {o["id"] for o in parsed}

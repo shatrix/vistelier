@@ -146,7 +146,11 @@ class SkillLayoutTests(unittest.TestCase):
             self.assertGreater(quick.find(needle), yes, needle)
         self.assertLess(quick.find("lock logo"), quick.rfind("vst.py export launch"))
         self.assertLess(quick.find("vst.py sheet system-r01 --brand"), yes)
-        self.assertLess(quick.find("fonts fetch SLUG --yes"), quick.find("Make three directions"))
+        # names and fonts are planned before any mark, and samples come after the marks
+        plan, marks = quick.find("vst.py directions plan"), quick.find("Draw three different marks")
+        self.assertGreater(plan, 0)
+        self.assertLess(plan, marks)
+        self.assertLess(marks, quick.find("vst.py directions sample"))
         self.assertLess(quick.find("round new"), quick.find("round finish"))
         for needle in ("text.addFontFiles", "~/.fonts", "VectorCraft's own font library",
                        "warnings"):

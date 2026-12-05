@@ -10,12 +10,12 @@ Each direction has five parts, all made, none only described:
 
 1. **A mark**: the symbol, built with one method from [logo-methods.md](../library/logo-methods.md).
 2. **A lockup**: the mark and the name. A smaller second line must read at 320 px (`kit check`).
-3. **A palette** from `vst.py palette` (see [colour.md](../library/colour.md)).
-4. **A font pairing** from `vst.py fonts find` (see [fonts.md](../library/fonts.md)). Before
-   drawing, ask once for all three's fonts with their total size (`bytes`); on a yes, fetch them
-   and add them to VectorCraft (below); on a no, the round's `context` says "stand-in fonts".
-5. **A small applied sample**: the logo on a plain card, a browser tab and a phone icon, so the
-   client sees it in use. Keep it simple and made from shapes and text only.
+3. **A main colour**; `vst.py palette` builds the rest (see [colour.md](../library/colour.md)).
+4. **A font pairing** from `vst.py fonts find` (see [fonts.md](../library/fonts.md)). Write the
+   names, colours and fonts with `vst.py directions plan` before drawing; its result is the one
+   font question. On a yes, add the fonts to VectorCraft (below); on a no, stand-in fonts.
+5. **A small applied sample**: `vst.py directions sample` puts the logo on a card, a browser
+   tab, phone icons and the colours. Never build the sample page by hand.
 
 ## Make them differ
 
@@ -28,7 +28,7 @@ Change at least three of these four between any two directions:
 - **Density**: airy and minimal, medium, rich with detail.
 
 If you could describe two directions with the same sentence, rework one. Give each a short
-plain name ("Sturdy", "Open", "Spark") and one line on why it fits the brief.
+plain name ("Sturdy", "Open", "Spark") in the plan and one line on why it fits the brief.
 
 ## Neighbours and conventions
 

@@ -56,11 +56,15 @@ def for_step(step: str, round_id: str | None = None, open_question: str | None =
                 _action("make", prompt="Write records/brief.md, show it in a few lines, then "
                                        "record the brief gate."))
     if step == "directions":
-        code = "vst.py round finish " + (round_id or "directions-r01")
+        rid = round_id or "directions-r01"
         return ("I'll make three genuinely different directions, check them and show them on "
                 "the board.",
-                _action("make", prompt="Make three directions in the round folder, then run "
-                                       f"{code}.", then=code))
+                _action("make", prompt="Plan the three directions (name, colour, fonts) before "
+                                       "drawing; then draw each mark and make the samples.",
+                        command=f"vst.py directions plan {rid} --name A=<name> "
+                                "--color A=<#RRGGBB> --display A=<font slug> "
+                                "--text A=<font slug> ...",
+                        then=f"vst.py directions sample {rid}"))
     if step == "logo":
         code = "vst.py round finish " + (round_id or "logo-r01")
         return ("I'll refine the chosen direction and show the marks at real sizes.",

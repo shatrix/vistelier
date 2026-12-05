@@ -89,6 +89,24 @@ def build_parser() -> argparse.ArgumentParser:
     bvoice.add_argument("--project", default=None, help=FOUND)
     bcheck = bsub.add_parser("check", help="report brand.json problems and empty kit fields")
     bcheck.add_argument("--project", default=None, help=FOUND)
+    dirp = sub.add_parser("directions", help="plan, fetch fonts for and sample the directions")
+    dsub = dirp.add_subparsers(dest="directions_command", metavar="COMMAND", required=True)
+    dplan = dsub.add_parser("plan", help="fix each direction's name, colour and fonts first")
+    dplan.add_argument("round")
+    dplan.add_argument("--name", action="append", default=[], metavar="ID=NAME")
+    dplan.add_argument("--note", action="append", default=[], metavar="ID=NOTE")
+    dplan.add_argument("--color", action="append", default=[], metavar="ID=HEX")
+    dplan.add_argument("--display", action="append", default=[], metavar="ID=SLUG")
+    dplan.add_argument("--text", action="append", default=[], metavar="ID=SLUG")
+    dplan.add_argument("--project", default=None, help=FOUND)
+    dfonts = dsub.add_parser("fonts", help="fetch the plan's fonts after a yes, or use stand-ins")
+    dfonts.add_argument("round")
+    dfonts.add_argument("--yes", action="store_true", help="the client agreed to the download")
+    dfonts.add_argument("--stand-in", action="store_true", help="the client said no")
+    dfonts.add_argument("--project", default=None, help=FOUND)
+    dsample = dsub.add_parser("sample", help="render each direction's applied sample")
+    dsample.add_argument("round")
+    dsample.add_argument("--project", default=None, help=FOUND)
     roundp = sub.add_parser("round", help="create, finish or show a round")
     rsub = roundp.add_subparsers(dest="round_command", metavar="COMMAND", required=True)
     rnew = rsub.add_parser("new", help="write a valid round.json from option flags")
@@ -395,6 +413,20 @@ def main(argv=None) -> None:
                     values["avoid"] or None))
             result = brandops.check_brand(ws)
             cli_util.emit(code=1 if result["problems"] else 0, **result)
+        if args.command == "directions":
+            from vistelier import directions
+            ws = _find_ws(args.project)
+            if args.directions_command == "plan":
+                data = directions.make_plan(ws, args.round, args.name, args.note, args.color,
+                                            args.display, args.text)
+                tell, next_action = directions.font_question(ws, data)
+                cli_util.emit(plan=f"work/{args.round}/{directions.PLAN}",
+                              directions=[{"id": o["id"], "name": o["name"]}
+                                          for o in data["options"]],
+                              tell_client=tell, next=next_action)
+            if args.directions_command == "fonts":
+                cli_util.emit(**directions.get_fonts(ws, args.round, args.yes, args.stand_in))
+            cli_util.emit(**directions.make_samples(ws, args.round))
         if args.command == "round":
             from vistelier import rounds
             ws = _find_ws(args.project)
