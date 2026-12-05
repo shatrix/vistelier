@@ -98,6 +98,8 @@ def build_review(ws: Path, round_id: str) -> dict:
             "requires_critique": round_requires_critique(gate),
             "problems": facts["problems"], "warnings": facts["warnings"],
             "notes": facts["notes"],
+            "look": (f"work/{round_id}/look.png"
+                     if (Path(ws) / "work" / round_id / "look.png").is_file() else None),
             "questions": QUESTIONS.get(gate, [
                 "Does this look right for the project?",
                 "Would a stranger understand it quickly?",

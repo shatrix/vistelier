@@ -28,10 +28,10 @@ Everything the client sees goes through this loop first.
      --recommendation B --why "It reads at 16 px."
    ```
    `round new` never overwrites a `round.json`. Keep hand-drawn marks the default.
-2. **Build and check.** `vst.py round finish ROUND` writes the contact sheet, the neighbour
-   page when sources exist, the file checks, a `review.md` template and the board.
-3. **Review.** `vst.py review ROUND` prints the machine facts and three plain questions. Answer
-   them, then write the critique:
+2. **Build and check.** `vst.py round finish ROUND` writes the contact sheet, `look.png` (every
+   option on one screen), the neighbour page, the checks, a `review.md` template and the board.
+3. **Review.** `vst.py review ROUND` prints the machine facts and three plain questions. Look at
+   `look.png` once (never capture pages yourself), answer them, then write the critique:
    ```
    vst.py critique ROUND --verdict ready|fix --note "what you checked, or the one fix"
    ```

@@ -456,7 +456,10 @@ def main(argv=None) -> None:
             cli_util.emit(**result,
                           tell_client="I'm checking the round before showing it.",
                           next={"action": "review",
-                                "prompt": "Answer the questions above, then run one of these.",
+                                "prompt": (f"Look at {result['look']} once: every option "
+                                           "at real sizes, on dark and as a silhouette. "
+                                           if result.get("look") else "")
+                                          + "Answer the questions above, then run one of these.",
                                 "if_ready": f"vst.py critique {args.round} --verdict ready "
                                             "--note \"<what you checked>\"",
                                 "if_fix": f"vst.py critique {args.round} --verdict fix "

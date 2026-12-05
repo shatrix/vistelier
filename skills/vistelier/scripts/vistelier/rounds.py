@@ -121,6 +121,23 @@ def new_round(ws: Path, round_id: str, gate: str, question: str, context: str | 
     return data
 
 
+def _look_image(ws: Path, round_id: str, warnings: list[str]) -> str | None:
+    """work/<round>/look.png: every option on one screen, so the review takes one look instead
+    of a hand-made capture of each page. Skipped quietly when no browser is installed."""
+    import shutil as _shutil
+    from . import render
+    if not _shutil.which("playwright"):
+        return None
+    html = sheet.build_look(ws, round_id)
+    png = board.round_output(ws, round_id, "look.png")
+    try:
+        render.page_to_png(html, png, *sheet.LOOK_SIZE)
+    except UserError as e:
+        warnings.append(f"look.png: {e}")
+        return None
+    return f"work/{round_id}/look.png"
+
+
 def finish_round(ws: Path, round_id: str) -> dict:
     """Build the sheet, neighbours, checks, review template and board for a round."""
     from . import review as review_mod
@@ -129,6 +146,7 @@ def finish_round(ws: Path, round_id: str) -> dict:
     data = board.load_round(ws, round_id)
     sheet_path, sheet_warnings = sheet.build_sheet(ws, round_id)
     warnings = [f"sheet: {w}" for w in sheet_warnings]
+    look = _look_image(ws, round_id, warnings)
     notes: list[str] = [f"contact sheet: {sheet_path.relative_to(ws).as_posix()}"]
     marks = []
     for opt in data["options"]:
@@ -159,7 +177,7 @@ def finish_round(ws: Path, round_id: str) -> dict:
             "warnings": warnings, "sheet": str(sheet_path),
             "review": review_path.relative_to(ws).as_posix(),
             "neighbours": str(near_path) if near_path else None,
-            "board": str(board_path)}
+            "board": str(board_path), "look": look}
 
 
 def show_round(ws: Path, round_id: str) -> dict:
