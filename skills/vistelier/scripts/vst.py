@@ -89,6 +89,33 @@ def build_parser() -> argparse.ArgumentParser:
     bvoice.add_argument("--project", default=None, help=FOUND)
     bcheck = bsub.add_parser("check", help="report brand.json problems and empty kit fields")
     bcheck.add_argument("--project", default=None, help=FOUND)
+    dirp = sub.add_parser("directions", help="plan, fetch fonts for and sample the directions")
+    dsub = dirp.add_subparsers(dest="directions_command", metavar="COMMAND", required=True)
+    dplan = dsub.add_parser("plan", help="fix each direction's name, colour and fonts first")
+    dplan.add_argument("round")
+    dplan.add_argument("--name", action="append", default=[], metavar="ID=NAME")
+    dplan.add_argument("--note", action="append", default=[], metavar="ID=NOTE")
+    dplan.add_argument("--color", action="append", default=[], metavar="ID=HEX")
+    dplan.add_argument("--display", action="append", default=[], metavar="ID=SLUG")
+    dplan.add_argument("--text", action="append", default=[], metavar="ID=SLUG")
+    dplan.add_argument("--project", default=None, help=FOUND)
+    dfonts = dsub.add_parser("fonts", help="fetch the plan's fonts after a yes, or use stand-ins")
+    dfonts.add_argument("round")
+    dfonts.add_argument("--yes", action="store_true", help="the client agreed to the download")
+    dfonts.add_argument("--stand-in", action="store_true", help="the client said no")
+    dfonts.add_argument("--project", default=None, help=FOUND)
+    dsample = dsub.add_parser("sample", help="render each direction's applied sample")
+    dsample.add_argument("round")
+    dsample.add_argument("--project", default=None, help=FOUND)
+    markp = sub.add_parser("mark", help="start a mark from a code-drawn shape on a grid")
+    msub = markp.add_subparsers(dest="mark_command", metavar="COMMAND", required=True)
+    mstart = msub.add_parser("start", help="write a starting shape and its construction grid")
+    mstart.add_argument("round")
+    mstart.add_argument("option", help="the option letter, such as A")
+    mstart.add_argument("--method", required=True,
+                        help="grid, monogram, emblem or abstract (see logo-methods.md)")
+    mstart.add_argument("--color", help="fill colour (default: the planned or main colour)")
+    mstart.add_argument("--project", default=None, help=FOUND)
     roundp = sub.add_parser("round", help="create, finish or show a round")
     rsub = roundp.add_subparsers(dest="round_command", metavar="COMMAND", required=True)
     rnew = rsub.add_parser("new", help="write a valid round.json from option flags")
@@ -160,6 +187,9 @@ def build_parser() -> argparse.ArgumentParser:
     pskip.add_argument("package")
     pskip.add_argument("--said", default="", help="the client's own words, for the record")
     pskip.add_argument("--project", default=None, help=FOUND)
+    pstop = psub.add_parser("stop", help="the client wants no more packages now (\"stop here\")")
+    pstop.add_argument("--said", required=True, help="the client's own words")
+    pstop.add_argument("--project", default=None, help=FOUND)
     pcheck = psub.add_parser("check", help="report package state and files")
     pcheck.add_argument("package")
     pcheck.add_argument("--project", default=None, help=FOUND)
@@ -187,6 +217,8 @@ def build_parser() -> argparse.ArgumentParser:
     check = sub.add_parser("check", help="report locked parts that changed; exits 1 if any")
     check.add_argument("--project", default=None, help=FOUND)
     status = sub.add_parser("status", help="show the studio's step, gates and resume point")
+    status.add_argument("--brief", action="store_true",
+                        help="only the step, the resume line, tell_client and next")
     step = sub.add_parser("step", help="move the studio to a step")
     step.add_argument("step", help="step name, such as logo")
     step.add_argument("--question", help="the open question the studio waits on")
@@ -242,6 +274,7 @@ def build_parser() -> argparse.ArgumentParser:
                              "needs no lock and never touches kit/")
     guidep.add_argument("--round", help="round id for --draft (default: the current round)")
     lintp = sub.add_parser("lint", help="find colours in deliveries/ and kit/ that are not brand colours")
+    auditp = sub.add_parser("audit", help="report workspace slips before the handover; exits 1 on problems")
     startp = sub.add_parser("start", help="studio step 0: workspace, scan, tools and welcome board")
     startp.add_argument("--folder", help="workspace folder name (default: brand)")
     startp.add_argument("--mode", help="quick or full (default: quick for a new workspace)")
@@ -249,7 +282,7 @@ def build_parser() -> argparse.ArgumentParser:
     for p in (startp, qap):
         p.add_argument("--project", default=".", help="project folder (default: current)")
     for p in (status, step, decide, scan, envp, board, sheetp, tilesp, neighp, tastep, lintp,
-              guidep):
+              guidep, auditp):
         p.add_argument("--project", default=None, help=FOUND)
     return parser
 
@@ -392,6 +425,24 @@ def main(argv=None) -> None:
                     values["avoid"] or None))
             result = brandops.check_brand(ws)
             cli_util.emit(code=1 if result["problems"] else 0, **result)
+        if args.command == "directions":
+            from vistelier import directions
+            ws = _find_ws(args.project)
+            if args.directions_command == "plan":
+                data = directions.make_plan(ws, args.round, args.name, args.note, args.color,
+                                            args.display, args.text)
+                tell, next_action = directions.font_question(ws, data)
+                cli_util.emit(plan=f"work/{args.round}/{directions.PLAN}",
+                              directions=[{"id": o["id"], "name": o["name"]}
+                                          for o in data["options"]],
+                              tell_client=tell, next=next_action)
+            if args.directions_command == "fonts":
+                cli_util.emit(**directions.get_fonts(ws, args.round, args.yes, args.stand_in))
+            cli_util.emit(**directions.make_samples(ws, args.round))
+        if args.command == "mark":
+            from vistelier import marks
+            cli_util.emit(**marks.start(_find_ws(args.project), args.round, args.option,
+                                        args.method, args.color))
         if args.command == "round":
             from vistelier import rounds
             ws = _find_ws(args.project)
@@ -418,9 +469,15 @@ def main(argv=None) -> None:
             result["review"] = path.relative_to(ws).as_posix()
             cli_util.emit(**result,
                           tell_client="I'm checking the round before showing it.",
-                          next={"action": "run",
-                                "command": f"vst.py critique {args.round} --verdict ready|fix "
-                                           "--note \"...\""})
+                          next={"action": "review",
+                                "prompt": (f"Look at {result['look']} once: every option "
+                                           "at real sizes, on dark and as a silhouette. "
+                                           if result.get("look") else "")
+                                          + "Answer the questions above, then run one of these.",
+                                "if_ready": f"vst.py critique {args.round} --verdict ready "
+                                            "--note \"<what you checked>\"",
+                                "if_fix": f"vst.py critique {args.round} --verdict fix "
+                                          "--note \"<the one fix>\""})
         if args.command == "critique":
             from vistelier import review
             ws = _find_ws(args.project)
@@ -441,7 +498,10 @@ def main(argv=None) -> None:
                               tell_client="The kit is ready for you to approve. I recommend "
                                           "approving; you decide.",
                               next={"action": "ask",
-                                    "prompt": "Do you approve this kit?"})
+                                    "prompt": "Do you approve this kit?",
+                                    "if_yes": 'vst.py kit approve --said "<their words>"',
+                                    "if_no": 'vst.py step system --question "What would you '
+                                             'change in the kit?"'})
             result = kit.approve(ws, args.said, args.why, args.round)
             from vistelier import packages
             offer_next = packages.next_after_kit(ws)
@@ -452,8 +512,7 @@ def main(argv=None) -> None:
             else:
                 tell = "The kit is approved, locked and built."
                 next_action = {"action": "step", "step": "handover",
-                               "prompt": "Run vst.py step handover --question \"Anything "
-                                         "missing before we finish?\""}
+                               "command": packages.HANDOVER_STEP, "then": "vst.py handover"}
             cli_util.emit(**result, tell_client=tell, next=next_action)
         if args.command == "handover":
             from vistelier import handover
@@ -474,17 +533,24 @@ def main(argv=None) -> None:
                 cli_util.emit(**packages.approve(ws, args.package, args.said))
             if args.package_command == "skip":
                 cli_util.emit(**packages.skip(ws, args.package, args.said))
+            if args.package_command == "stop":
+                cli_util.emit(**packages.stop(ws, args.said))
             result = packages.check(ws, args.package)
             cli_util.emit(code=1 if result["problems"] else 0, **result)
         if args.command == "capture":
-            from vistelier import capture, qa
+            from vistelier import capture, qa, workspace
             ws = _find_ws(args.project)
-            out = Path(args.out)
-            if not out.is_absolute():
-                out = ws / out
+            # work/x.png and brand/work/x.png both mean the same file
+            out = workspace.out_path(ws, args.out)
             if not out.resolve().is_relative_to(ws.resolve()):
-                raise cli_util.UserError("--out must be inside the workspace")
-            result = capture.capture(args.source, out, args.width, args.height, args.wait_ms)
+                raise cli_util.UserError(
+                    f"--out must be inside the workspace, such as work/<round>/{Path(args.out).name}")
+            source = args.source
+            if not source.startswith(("http://", "https://")):
+                source = str(workspace.in_path(ws, source))
+            result = capture.capture(source, out, args.width, args.height, args.wait_ms)
+            result["source"] = args.source
+            result["out"] = out.resolve().relative_to(ws.resolve()).as_posix()
             problems = qa.check_png(out, args.width, args.height, root=ws.parent)
             cli_util.emit(code=1 if problems else 0, **result, problems=problems)
         if args.command == "apply":
@@ -556,6 +622,12 @@ def main(argv=None) -> None:
             for name in args.files:
                 # relative names are taken from --project, then from the current folder
                 path = qa.locate(project, name)
+                if not os.path.lexists(path):
+                    from vistelier import workspace
+                    ws = workspace.find_workspace(project) or (
+                        project if workspace.find_workspace(project.parent) == project else None)
+                    if ws is not None:  # kit/x.svg from the project, brand/kit/x.svg from brand/
+                        path = workspace.in_path(ws, name)
                 if path.suffix.lower() == ".png":
                     problems = qa.check_png(path, args.width, args.height, root=project)
                 elif path.suffix.lower() == ".ico":
@@ -575,6 +647,10 @@ def main(argv=None) -> None:
             from vistelier import guidelines
             cli_util.emit(**guidelines.build_guidelines(_find_ws(args.project), args.draft,
                                                         args.round))
+        if args.command == "audit":
+            from vistelier import audit
+            result = audit.audit(_find_ws(args.project))
+            cli_util.emit(code=1 if result["problems"] else 0, **result)
         if args.command == "lint":
             from vistelier import lint
             findings = lint.lint_workspace(_find_ws(args.project))
@@ -618,6 +694,11 @@ def main(argv=None) -> None:
                 tell = services.first_question(
                     project_name, board.TYPE_LABELS.get(project_type, "Not sure yet"))
             tell, next_action = _after_kit(ws, st, tell, next_action)
+            if getattr(args, "brief", False):
+                cli_util.emit(step=st.get("step"), mode=state.get_mode(st),
+                              round=st.get("round"), open_question=st.get("open_question"),
+                              resume=state.resume_point(st), tell_client=tell,
+                              next=next_action)
             cli_util.emit(step=st.get("step"), mode=state.get_mode(st), round=st.get("round"),
                           open_question=st.get("open_question"),
                           gates=st.get("gates", {}), resume=state.resume_point(st),

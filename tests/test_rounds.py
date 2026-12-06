@@ -66,6 +66,39 @@ class RoundTests(unittest.TestCase):
         self.assertIn("## Notes", review)
         self.assertIn("contact sheet", review)
 
+    def test_finish_renders_one_look_image_for_the_review(self):
+        import os
+        from unittest import mock
+        from tests.helpers import write_png
+        from tests.test_compose import _stub_playwright
+        write_png(self.dir / "a-sample.png", 120, 62)
+        rounds.new_round(self.ws, "logo-r01", "logo", "Which one?", None,
+                         ["A=a.svg", "B=b.svg"], ["A=Quiet", "B=Bold"], [],
+                         images=["A=a-sample.png"])
+        stub = _stub_playwright(self.root / "bin")
+        with mock.patch.dict(os.environ, {"PATH": f"{stub.parent}:{os.environ['PATH']}"}):
+            result = rounds.finish_round(self.ws, "logo-r01")
+            self.assertEqual(result["look"], "work/logo-r01/look.png")
+            code, out = run_cli("review", "logo-r01", cwd=self.root)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["look"], "work/logo-r01/look.png")
+        self.assertTrue(out["next"]["prompt"].startswith("Look at work/logo-r01/look.png once"))
+        page = (self.dir / "look.html").read_text(encoding="utf-8")
+        for needle in ("A · Quiet", "B · Bold", "brand background", "on dark", "one colour",
+                       'width="16" height="16"', 'class="sample" src="a-sample.png"'):
+            self.assertIn(needle, page)
+        self.assertEqual(page.count('class="sample"'), 1)  # B has no sample image
+        self.assertNotIn("http", page)
+
+    def test_finish_without_a_browser_has_no_look_and_no_warning(self):
+        from unittest import mock
+        rounds.new_round(self.ws, "logo-r01", "logo", "Which one?", None, ["A=a.svg"], [], [])
+        with mock.patch("shutil.which", return_value=None):
+            result = rounds.finish_round(self.ws, "logo-r01")
+        self.assertIsNone(result["look"])
+        self.assertFalse(any("look" in w for w in result["warnings"]))
+        self.assertFalse((self.dir / "look.png").exists())
+
     def test_workspace_paths_are_normalised(self):
         data = rounds.new_round(self.ws, "logo-r01", "logo", "Q",
                                 options=["A=work/logo-r01/a.svg"],

@@ -165,6 +165,15 @@ class KitTests(unittest.TestCase):
         self.assertEqual(again["next"]["action"], "ask")
         self.assertEqual(again["next"]["package"], "apply-brand")
         self.assertIn("Shall I make", again["tell_client"])
+        # The packages are offered, not reported; other slips are.
+        slips = [w for w in again["warnings"] if w.startswith("audit:")]
+        self.assertEqual(slips, ["audit: work/system-r01 has no critique; fix: run vst.py "
+                                 "review system-r01, then vst.py critique system-r01"])
+        (self.ws / "work" / "scratch").mkdir()
+        slips = [w for w in handover.generate(self.ws)["warnings"] if w.startswith("audit:")]
+        self.assertEqual(len(slips), 2, slips)
+        self.assertIn("not rounds (no round.json or package.json): scratch", slips[0])
+        (self.ws / "work" / "scratch").rmdir()
         code, out = run_cli("handover", cwd=self.root)
         self.assertEqual((code, out["ok"], out["handover"]), (0, True, "HANDOVER.md"))
         run_cli("step", "handover", "--question", "Anything missing before we finish?",

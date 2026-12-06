@@ -285,3 +285,54 @@ def build_brand_sheet(ws: Path, round_id: str) -> tuple[Path, list[str]]:
     out.parent.mkdir(parents=True, exist_ok=True)
     _write_atomic(out, _page(f"Brand sheet · {title}", fonts, body))
     return out, warnings
+
+
+LOOK_SIZE = (1600, 900)
+
+
+def build_look(ws: Path, round_id: str) -> Path:
+    """work/<round>/look.html: every option side by side on one 1600 x 900 screen (the brand
+    background at 96, 32 and 16 px, on dark, as a silhouette), for one look at a review."""
+    ws = Path(ws)
+    out = round_output(ws, round_id, "look.html")
+    data = load_round(ws, round_id)
+    bg = _background(ws)
+    columns = []
+    for opt in data["options"]:
+        rel = opt.get("svg")
+        target, _ = round_file(ws, round_id, rel) if rel else (None, "")
+        label = opt.get("label") or opt["id"]
+        if target is None:
+            cells = '<p class="warn">mark file missing</p>'
+        else:
+            src = _e(quote(Path(rel).as_posix()))
+            sizes = "".join(f'<img src="{src}" width="{n}" height="{n}" alt="">' for n in (96, 32, 16))
+            cells = "".join(
+                f'<div class="cell{extra}" style="background:{colour}">'
+                f'<span class="tag">{tag}</span>{sizes}</div>'
+                for tag, colour, extra in (("brand background", _e(bg), ""),
+                                           ("on dark", DARK, " dark"),
+                                           ("one colour", _e(bg), " sil")))
+            images = opt.get("images") if isinstance(opt.get("images"), list) else []
+            sample = next((i for i in images if isinstance(i, str)
+                           and round_file(ws, round_id, i)[0] is not None), None)
+            if sample:
+                cells += f'<img class="sample" src="{_e(quote(sample))}" alt="">'
+        columns.append(f'<section><h2{dir_attrs(label)}>{_e(opt["id"])} · {_e(label)}</h2>'
+                       f'{cells}</section>')
+    width, height = LOOK_SIZE
+    css = (f"* {{ box-sizing: border-box; }} html, body {{ margin: 0; width: {width}px; "
+           f"height: {height}px; overflow: hidden; }} body {{ padding: 28px; display: grid; "
+           f"grid-template-columns: repeat({max(1, len(columns))}, 1fr); gap: 18px; "
+           "background: #f2f2f0; font: 15px/1.3 system-ui, sans-serif; color: #1d1d1f; } "
+           "h2 { font-size: 20px; margin: 0 0 10px; } "
+           ".cell { position: relative; display: flex; align-items: flex-end; gap: 18px; "
+           "padding: 18px; border-radius: 10px; border: 1px solid #ccc; margin-bottom: 10px; "
+           "height: 140px; } .tag { position: absolute; right: 12px; top: 8px; font-size: 12px; "
+           "color: #888; } .dark .tag { color: #aaa; } .sil img { filter: brightness(0); } "
+           ".sample { display: block; width: 100%; height: 300px; object-fit: contain; "
+           "object-position: left top; } .warn { color: #9a3b00; }")
+    _write_atomic(out, '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+                       f'<title>Look · {_e(round_id)}</title><style>{css}</style></head>'
+                       f'<body>{"".join(columns)}</body></html>\n')
+    return out

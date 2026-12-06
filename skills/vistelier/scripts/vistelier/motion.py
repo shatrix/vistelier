@@ -1,4 +1,5 @@
 """A short silent logo-loop video built from the approved brand kit."""
+import re
 import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -11,6 +12,8 @@ FPS = 24
 SECONDS = 4
 FRAMES = FPS * SECONDS
 POSTER_FRAME = FRAMES // 2
+KEY_FRAMES = (1, POSTER_FRAME + 1, FRAMES)  # kept as SVG after encoding
+FRAME_NAME = re.compile(r"frame-\d{4}\.(svg|png)")
 SQUARE = ("motion-square", 1080, 1080)
 WIDE = ("motion-wide", 1920, 1080)
 
@@ -105,6 +108,7 @@ def build(ws: Path, round_id: str, package_id: str, first_only: bool = True) -> 
         raise UserError("the approved kit has no logo file for the motion video")
     sizes = [SQUARE] if first_only else [SQUARE, WIDE]
     frames_root = board.round_folder(ws, round_id) / "motion" / "frames"
+    _check_no_links(ws, round_id, frames_root)
     frames_root.mkdir(parents=True, exist_ok=True)
     parent = ws / "deliveries"
     parent.mkdir(exist_ok=True)
@@ -116,7 +120,12 @@ def build(ws: Path, round_id: str, package_id: str, first_only: bool = True) -> 
         files = []
         for name, width, height in sizes:
             frame_dir = frames_root / name
-            frame_dir.mkdir(parents=True, exist_ok=True)
+            _check_no_links(ws, round_id, frame_dir)
+            if frame_dir.is_dir():
+                # an earlier build's frames: the folder is ours and not a link, so clear it
+                # whole; rmtree removes a link inside it without following it
+                shutil.rmtree(frame_dir)
+            frame_dir.mkdir(parents=True)
             for index in range(FRAMES):
                 svg = frame_dir / f"frame-{index + 1:04d}.svg"
                 png = frame_dir / f"frame-{index + 1:04d}.png"
@@ -139,6 +148,7 @@ def build(ws: Path, round_id: str, package_id: str, first_only: bool = True) -> 
                 raise UserError(f"{video.name}: duration is {duration!r}, expected {SECONDS}s")
             poster = stage / f"poster-{'square' if name == 'motion-square' else 'wide'}.png"
             shutil.copy2(frame_dir / f"frame-{POSTER_FRAME + 1:04d}.png", poster)
+            _prune_frames(frame_dir)
             files += [f"deliveries/motion/{video.name}", f"deliveries/motion/{poster.name}"]
         (stage / "README.md").write_text(_readme(ws, round_id, sizes, warnings),
                                          encoding="utf-8")
@@ -148,6 +158,29 @@ def build(ws: Path, round_id: str, package_id: str, first_only: bool = True) -> 
     files, sizes_done = launch.swap_folder(parent, "motion", make, "deliveries/motion")
     return {"files": files, "warnings": warnings, "sizes": sizes_done,
             "first_piece": "motion-square"}
+
+
+def _check_no_links(ws: Path, round_id: str, folder: Path) -> None:
+    """Refuse a frames folder reached through a link: frames are written and deleted there."""
+    round_dir = board.round_folder(ws, round_id)
+    path = round_dir
+    for part in folder.relative_to(round_dir).parts:
+        path = path / part
+        if path.is_symlink() or (path.exists() and not path.is_dir()):
+            raise UserError(f"{path.relative_to(ws).as_posix()} is a link or a file, not written")
+    if not folder.resolve().is_relative_to(Path(ws).resolve()):
+        raise UserError(f"work/{round_id}/motion is outside the workspace, not written")
+
+
+def _prune_frames(frame_dir: Path) -> None:
+    """Keep the first, middle and last frame as SVG; the rest (about 25 MB for both sizes)
+    are rebuilt exactly from the approved logo whenever the loop is made again. Only the
+    loop's own frame files are deleted, never a link or anything else in the folder."""
+    names = {f"frame-{n:04d}.svg" for n in KEY_FRAMES}
+    for path in frame_dir.iterdir():
+        if (path.name not in names and FRAME_NAME.fullmatch(path.name)
+                and path.is_file() and not path.is_symlink()):
+            path.unlink()
 
 
 def _readme(ws: Path, round_id: str, sizes: list[tuple[str, int, int]], warnings: list[str]) -> str:
@@ -171,7 +204,8 @@ def _readme(ws: Path, round_id: str, sizes: list[tuple[str, int, int]], warnings
         "- exact video size",
         "- H.264, silent, one short loop",
         "- no remote assets; the logo is the approved file",
-        "", f"Source frames are in `work/{round_id}/motion/frames/`.",
+        "", f"Key frames (first, middle, last) are kept as SVG in `work/{round_id}/motion/frames/`;",
+        "the other frames are rebuilt from the approved logo each time the loop is made.",
     ]
     if warnings:
         lines += ["", "## Warnings", ""] + [f"- {w}" for w in warnings]

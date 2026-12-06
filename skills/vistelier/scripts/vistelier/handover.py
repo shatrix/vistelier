@@ -244,6 +244,11 @@ def generate(ws: Path) -> dict:
         board_warnings = [f"board: {e}"]
     warnings = [f"lint: {f}" for f in lint_findings]
     warnings += board_warnings
+    from . import audit
+    # Open packages are offered below; every other slip is worth fixing before the client
+    # reads the handover.
+    warnings += [f"audit: {f['message']}; fix: {f['fix']}" for f in audit.audit(ws)["findings"]
+                 if f["check"] != "open-packages"]
     gates = current.get("gates") if isinstance(current.get("gates"), dict) else {}
     for gate in ("taste", "brief", "directions", "logo", "system"):
         if gate not in gates:

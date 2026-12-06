@@ -3,7 +3,7 @@ import datetime
 import shutil
 from pathlib import Path
 
-from . import board, qa, services, state
+from . import board, journey, qa, services, state
 from .brandfile import load_brand
 from .cli_util import UserError, read_json
 
@@ -142,6 +142,8 @@ ROUND_PREFIX = {"apply-brand": "apply", "store-screenshots": "store",
                 "social-posts": "social", "landing-page": "landing",
                 "one-page-pdf": "print", "motion-video": "motion"}
 IN_PROGRESS = ("started", "first-ready", "first-approved")
+# The client's "stop here": every open package is recorded as declined at once.
+STOP_COMMAND = 'vst.py package stop --said "<their words>"'
 
 
 def _free_round(ws: Path, package_id: str) -> str:
@@ -151,6 +153,25 @@ def _free_round(ws: Path, package_id: str) -> str:
         if not (Path(ws) / "work" / rid).exists():
             return rid
     return f"{prefix}-r99"
+
+
+def _plan_summary(ws: Path, round_id: str) -> str:
+    """": 5 changed files and 6 new files" from the round's apply plan, or "" without one."""
+    from . import apply
+    try:
+        loaded = apply.load_plan(ws, round_id)
+    except UserError:
+        return ""
+    entries = loaded["data"].get("entries") if isinstance(loaded, dict) else None
+    if not isinstance(entries, list):
+        return ""
+    entries = [e for e in entries if isinstance(e, dict) and isinstance(e.get("target"), str)]
+    return ": " + apply.change_summary([e["target"] for e in entries if e.get("before")],
+                                       [e["target"] for e in entries if not e.get("before")])
+
+
+def _guide(pkg: dict) -> list[dict]:
+    return [journey.read(journey.AFTER_KIT, pkg["label"], "What the client supplies", "Checks")]
 
 
 def next_after_kit(ws: Path, lead: str = "The kit is done.") -> tuple[str, dict] | None:
@@ -175,22 +196,24 @@ def next_after_kit(ws: Path, lead: str = "The kit is done.") -> tuple[str, dict]
                         {"action": "make",
                          "prompt": f"Prepare the changed files in work/{rid}/apply/, then run "
                                    f"vst.py apply plan --round {rid} --file TARGET=SOURCE ...",
-                         "package": pkg["id"], "round": rid})
-            return (f"The diff is ready: it shows the exact {noun} files that would change. "
-                    f"The {noun} is untouched until you say yes.",
+                         "package": pkg["id"], "round": rid, "read": _guide(pkg)})
+            return (f"The diff is ready: it shows the exact {noun} files that would change"
+                    f"{_plan_summary(ws, rid)}. The {noun} is untouched until you say yes.",
                     {"action": "ask", "prompt": f"Do you approve these exact {noun} files?",
                      "package": pkg["id"], "round": rid,
                      "if_yes": f"vst.py apply run --round {rid} --said \"<their words>\"",
-                     "if_no": f"vst.py package skip {pkg['id']}"})
+                     "if_no": f"vst.py package skip {pkg['id']}",
+                     "if_stop": STOP_COMMAND})
         if status == "started":
             return (f"I'm building the first {label} piece.",
                     {"action": "run", "command": f"vst.py package finish {pkg['id']}",
-                     "package": pkg["id"], "round": rid})
+                     "package": pkg["id"], "round": rid, "read": _guide(pkg)})
         return (f"The first {label} piece is ready to show.",
                 {"action": "ask", "prompt": "Do you approve the first piece?",
                  "package": pkg["id"], "round": rid,
                  "if_yes": f"vst.py package approve {pkg['id']} --said \"<their words>\"",
-                 "if_no": f"vst.py package skip {pkg['id']}"})
+                 "if_no": f"vst.py package skip {pkg['id']}",
+                 "if_stop": STOP_COMMAND})
     choices = offer(ws)
     if not choices:
         return None
@@ -223,7 +246,8 @@ def next_after_kit(ws: Path, lead: str = "The kit is done.") -> tuple[str, dict]
                  + ". I'll give you the exact command.")
     tell += " If you would rather stop here, just say so. " + question
     action = {"action": "ask", "prompt": question, "package": first["id"], "if_yes": start,
-              "if_no": f"vst.py package skip {first['id']}"}
+              "if_no": f"vst.py package skip {first['id']}", "if_stop": STOP_COMMAND,
+              "read": _guide(first)}
     if without_image:
         action["if_yes_without_image"] = without_image
     return tell.strip(), action
@@ -247,6 +271,38 @@ def skip(ws: Path, package_id: str, said: str = "") -> dict:
         {"action": "wait", "question": "Anything missing before we finish?"})
     return {"package": package_id, "skipped": True,
             "tell_client": f"Skipped {pkg['label'].lower()}. " + tell, "next": next_action}
+
+
+HANDOVER_STEP = journey.HANDOVER_STEP
+
+
+def stop(ws: Path, said: str) -> dict:
+    """The client wants no more packages now ("stop here"): every package that is not done is
+    recorded as skipped in one decision, so no later status offers them again."""
+    if not isinstance(said, str) or not said.strip():
+        raise UserError("--said needs the client's own words, such as \"stop here\"")
+    open_entries = [p for p in entries(ws) if p.get("state", {}).get("status") != "done"]
+    ids = [p["id"] for p in open_entries]
+    if ids:
+        state.record_decision(ws, "packages", ids, said.strip(), "stop after the kit",
+                              "the client wants no more packages now",
+                              [{"option": i, "why": "declined: stop here"} for i in ids])
+        for pkg in open_entries:
+            rid = pkg.get("state", {}).get("round")
+            set_status(ws, pkg["id"], "skipped",
+                       **({"round": rid} if isinstance(rid, str) else {}))
+        _refresh_board(ws)
+    labels = [p["label"].lower() for p in open_entries]
+    if not labels:
+        lead = "Nothing more to make."
+    elif len(labels) == 1:
+        lead = f"Stopped here; I won't make the {labels[0]}."
+    else:
+        lead = f"Stopped here; I won't make the {', '.join(labels[:-1])} or {labels[-1]}."
+    return {"skipped": ids, "stopped": True,
+            "tell_client": lead + " Any of them can still be made later if you ask. "
+                                  "I'll hand over the files and what is still open.",
+            "next": {"action": "run", "command": HANDOVER_STEP, "then": "vst.py handover"}}
 
 
 def _state_entry(ws: Path, package_id: str) -> dict | None:
@@ -486,7 +542,9 @@ def finish(ws: Path, package_id: str) -> dict:
                 "tell_client": f"The apply plan is ready to show; the {product_noun(ws)} is "
                                "untouched.",
                 "next": {"action": "ask",
-                         "prompt": f"Do you approve these {product_noun(ws)} files?"}}
+                         "prompt": f"Do you approve these {product_noun(ws)} files?",
+                         "if_yes": f'vst.py apply run --round {round_id} --said "<their words>"',
+                         "if_no": f"vst.py package skip {package_id}", "if_stop": STOP_COMMAND}}
     if current.get("status") != "started":
         raise UserError(f"{package_id} is already {current.get('status')}; "
                         "start a new round to rebuild it")
@@ -495,7 +553,9 @@ def finish(ws: Path, package_id: str) -> dict:
                first_piece=FIRST[package_id], files=result["files"])
     return {"package": package_id, "round": round_id, **result,
             "tell_client": f"The first {pkg['label'].lower()} piece is ready to show.",
-            "next": {"action": "ask", "prompt": f"Do you approve the first piece?"}}
+            "next": {"action": "ask", "prompt": "Do you approve the first piece?",
+                     "if_yes": f'vst.py package approve {package_id} --said "<their words>"',
+                     "if_no": f"vst.py package skip {package_id}", "if_stop": STOP_COMMAND}}
 
 
 def approve(ws: Path, package_id: str, said: str) -> dict:

@@ -74,6 +74,10 @@ def machine_checks(ws: Path, round_id: str) -> dict:
             else:
                 problems += [f"option {opt['id']}: {rel}: {p}"
                              for p in qa.check_file(target, root=ws)]
+    from . import marks
+    for opt_id, name in marks.unchanged(ws, round_id).items():
+        problems.append(f"option {opt_id}: {name} is still the unchanged starting shape from "
+                        "vst.py mark start; change it into the direction's own idea")
     findings = lint.lint_workspace(ws)
     problems += [f"lint: {f}" for f in findings]
     folder = ws / "work" / round_id
@@ -98,6 +102,8 @@ def build_review(ws: Path, round_id: str) -> dict:
             "requires_critique": round_requires_critique(gate),
             "problems": facts["problems"], "warnings": facts["warnings"],
             "notes": facts["notes"],
+            "look": (f"work/{round_id}/look.png"
+                     if (Path(ws) / "work" / round_id / "look.png").is_file() else None),
             "questions": QUESTIONS.get(gate, [
                 "Does this look right for the project?",
                 "Would a stranger understand it quickly?",

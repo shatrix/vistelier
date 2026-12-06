@@ -59,10 +59,10 @@ Nine steps, five gates. Move between steps with `vst.py step <step>`; gates are 
 - **directions.** The routes must differ in real ways: how the mark is built, the type
   style, the colour temperature, the density. Not three versions of one idea. Start from
   `records/taste.json` (the lean) and keep its `avoid` list as the anti-generic list.
-  Before you draw them, ask the client once for the candidate fonts of all the directions:
-  name them and give their total size from `vst.py fonts find`. On a yes, fetch them and add
-  them to VectorCraft (see [identity.md](../desks/identity.md)), so the samples show the real
-  type. On a no, the round's `context` must say the type is shown in stand-in fonts.
+  Before you draw, fix each one's name, colour and fonts with `vst.py directions plan`; its
+  result is the one font question, naming every direction. On a yes (`if_yes`), add the fonts
+  to VectorCraft (see [identity.md](../desks/identity.md)); on a no, stand-in fonts are noted.
+  `vst.py directions sample` makes the samples and the exact `round new` command.
 - **logo.** Each round answers the last reaction ("C, but less heavy"). Before showing a
   round, run the checks (below) and the swap and squint tests, and the neighbour check
   (see "Neighbours" below).
@@ -83,7 +83,8 @@ Nine steps, five gates. Move between steps with `vst.py step <step>`; gates are 
 - **packages.** Offer the catalogue for the project type: apply the brand, branded
   screenshots, social posts, landing page, one-page PDF and motion video (see
   [after-kit.md](../packages/after-kit.md)). Follow `status.next`: it carries one recommendation,
-  its first piece and one question, with `if_yes` and `if_no` (`package skip`). Start with
+  its first piece and one question, with `if_yes`, `if_no` (`package skip`) and `if_stop`
+  (`package stop`, for "stop here"). Start with
   `vst.py package start`, build the first piece with `package finish`, then ask. On a yes,
   `package approve` builds the rest. Apply is special: `apply plan` makes a diff, and
   `apply run --said` is the one approval and the only step that changes product files; it needs

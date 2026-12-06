@@ -58,6 +58,27 @@ def _logo_problems(ws: Path, brand: dict) -> list[str]:
     return problems
 
 
+# Store panels and post headers give a lockup about this much width.
+LOCKUP_SLOT_PX = 320
+
+
+def lockup_warnings(ws: Path, logo: dict) -> list[str]:
+    """A warning for each lockup whose smallest line of lettering cannot be read at the width
+    the after-kit images give it, so the line is fixed before the kit is approved."""
+    from . import legibility
+    variants = logo.get("variants") if isinstance(logo.get("variants"), dict) else {}
+    out = []
+    for name in sorted(variants):
+        spec = variants[name]
+        rel = spec.get("svg") if isinstance(spec, dict) else None
+        if name.startswith("lockup") and isinstance(rel, str) and (ws / rel).is_file():
+            text = legibility.lockup_warning(ws, rel, LOCKUP_SLOT_PX,
+                                             "a store image or post header")
+            if text:
+                out.append(text)
+    return out
+
+
 def check_kit(ws: Path) -> dict:
     """Problems that block approval, and warnings about artifacts not built yet."""
     ws = Path(ws)
@@ -99,6 +120,7 @@ def check_kit(ws: Path) -> dict:
             or (isinstance(voice.get("avoid"), list) and voice["avoid"])):
         problems.append("voice.use or voice.avoid needs at least one line")
 
+    warnings += lockup_warnings(ws, logo)
     if not (ws / "kit" / "guidelines" / "index.html").is_file():
         warnings.append("final guidelines are not built yet; kit approve builds them after approval")
     if not (ws / "deliveries" / "launch").is_dir():

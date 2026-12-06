@@ -30,7 +30,8 @@ Package decisions record the package round and the files shown. The status in
 
 - `vst.py status` prints the step, round, open question, passed gates and a resume line such as
   `step logo, round logo-r02, waiting for: Which mark?`. Say that line to the client when a
-  session resumes.
+  session resumes. `vst.py status --brief` prints only that line, the step and `next`; it is a
+  fraction of the size, so use it whenever you only need to know what to do next.
 - Steps, in order: `hello`, `discovery`, `taste`, `brief`, `directions`, `logo`, `system`,
   `packages`, `handover`. Gates: `taste`, `brief`, `directions`, `logo`, `system`.
 

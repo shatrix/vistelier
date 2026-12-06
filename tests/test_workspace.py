@@ -206,6 +206,21 @@ class FindFromInsideTests(unittest.TestCase):
         with mock.patch.object(Path, "cwd", return_value=deep):
             self.assertEqual(vst._find_ws(None), self.ws)
 
+    def test_out_path_never_doubles_the_workspace(self):
+        from vistelier.workspace import in_path, out_path
+        self.assertEqual(out_path(self.ws, "work/a.png"), self.ws / "work" / "a.png")
+        self.assertEqual(out_path(self.ws, "brand/work/a.png"), self.ws / "work" / "a.png")
+        self.assertEqual(out_path(self.ws, "brand"), self.ws / "brand")  # a bare name stays
+        absolute = self.root / "x.png"
+        self.assertEqual(out_path(self.ws, str(absolute)), absolute)
+        (self.ws / "work" / "a.png").write_bytes(b"x")
+        for cwd in (self.root, self.ws, self.ws / "work"):
+            for name in ("work/a.png", "brand/work/a.png"):
+                self.assertEqual(in_path(self.ws, name, cwd).resolve(),
+                                 (self.ws / "work" / "a.png").resolve(), (cwd, name))
+        self.assertEqual(in_path(self.ws, "brand/work/missing.png", self.ws),
+                         self.ws / "work" / "missing.png")
+
     def test_project_flag_wins(self):
         other = self.root / "other"
         other.mkdir()

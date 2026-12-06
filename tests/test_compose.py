@@ -115,6 +115,32 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual((code, out["ok"]), (1, False))
         self.assertIn("workspace", out["error"])
 
+    def test_capture_accepts_workspace_and_project_paths(self):
+        # A field run passed brand/work/... from the project root and got brand/brand/work/.
+        round_dir = self.ws / "work" / "directions-r01"
+        round_dir.mkdir(parents=True)
+        (round_dir / "a.html").write_text("<h1>A</h1>", encoding="utf-8")
+        cases = [(self.root, "brand/work/directions-r01/a.html", "brand/work/directions-r01/p1.png"),
+                 (self.root, "work/directions-r01/a.html", "work/directions-r01/p2.png"),
+                 (self.ws, "work/directions-r01/a.html", "brand/work/directions-r01/p3.png"),
+                 (self.ws, "brand/work/directions-r01/a.html", "work/directions-r01/p4.png")]
+        for cwd, source, dest in cases:
+            code, out = run_cli("capture", source, "--out", dest, "--width", "320",
+                                "--height", "200", cwd=cwd)
+            self.assertEqual((code, out["ok"]), (0, True), (cwd, source, dest, out))
+            name = Path(dest).name
+            self.assertEqual(out["out"], f"work/directions-r01/{name}")
+            self.assertTrue((round_dir / name).is_file(), name)
+        self.assertFalse((self.ws / "brand").exists())
+
+    def test_qa_finds_files_from_root_or_workspace(self):
+        logo = self.ws / "kit" / "logo" / "mark.svg"
+        for cwd, name in ((self.root, "kit/logo/mark.svg"), (self.root, "brand/kit/logo/mark.svg"),
+                          (self.ws, "kit/logo/mark.svg"), (self.ws, "brand/kit/logo/mark.svg")):
+            code, out = run_cli("qa", name, cwd=cwd)
+            self.assertEqual((code, out["results"][name]), (0, []), (cwd, name))
+        self.assertTrue(logo.is_file())
+
     def test_capture_refuses_remote_url(self):
         with self.assertRaises(UserError) as cm:
             capture.capture("https://example.com", self.root / "remote.png", 320, 200)
@@ -140,9 +166,33 @@ class ComposeTests(unittest.TestCase):
         self.assertTrue(any("store-wide.png" in s for s in decisions[-1]["shown"]))
         wide = (self.ws / "work" / "store-r01" / "compose" / "store-wide.html").read_text(
             encoding="utf-8")
-        self.assertIn("object-fit: contain", wide)
+        # the screenshot keeps its 16:9 shape: 800 x 450 in, so no bars around it
+        self.assertIn("width: 1385px; height: 779px;", wide)
+        self.assertNotIn("object-fit", wide)
         self.assertIn('class="panel"', wide)
         self.assertIn("lockup-inverse", wide)
+
+    @unittest.skipUnless(shutil.which("rsvg-convert"), "rsvg-convert is not installed")
+    def test_stacked_lockup_is_sized_to_read(self):
+        stacked = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250">'
+                   '<circle cx="110" cy="125" r="100" fill="#EEF3FF"/>'
+                   '<rect x="300" y="40" width="660" height="100" fill="#EEF3FF"/>'
+                   '<rect x="300" y="180" width="400" height="25" fill="#EEF3FF"/></svg>')
+        for name in ("lockup", "lockup-inverse"):
+            (self.ws / "kit" / "logo" / f"{name}.svg").write_text(stacked, encoding="utf-8")
+        # the 25-unit line reads at 400 px wide: wider than the 307 px panel of 1280 x 720
+        packages.start(self.ws, "store-screenshots", "store-r01", [str(self.screen)], "Race")
+        first = packages.finish(self.ws, "store-screenshots")
+        self.assertEqual(first["warnings"], [])
+        wide = (self.ws / "work" / "store-r01" / "compose" / "store-wide.html").read_text()
+        self.assertIn(".logo { display: block; width: 400px;", wide)
+        rest = packages.approve(self.ws, "store-screenshots", "Yes")
+        self.assertTrue(any(w.startswith("store-small: kit/logo/lockup-inverse.svg")
+                            and "400 px wide" in w for w in rest["warnings"]), rest["warnings"])
+        packages.start(self.ws, "social-posts", "social-r01", [str(self.screen)], "Race")
+        packages.finish(self.ws, "social-posts")
+        square = (self.ws / "work" / "social-r01" / "compose" / "social-square.html").read_text()
+        self.assertIn(".logo { display: block; width: 400px; height: auto; }", square)
 
     def test_cli_store(self):
         code, out = run_cli("package", "start", "store-screenshots", "--round", "store-cli",

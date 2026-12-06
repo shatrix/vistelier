@@ -22,31 +22,29 @@ Everything the client sees goes through this loop first.
 1. **Make** the options in `work/<round>/` (a mark is an SVG with outlined shapes). Write a valid
    round with one command:
    ```
-   vst.py round new directions-r01 --gate directions --question "Which feels right?" \
-     --option A=work/directions-r01/a.svg --label "A=Quiet" \
-     --option B=work/directions-r01/b.svg --label "B=Bold" \
+   vst.py round new logo-r01 --gate logo --question "Which mark feels right?" \
+     --option A=work/logo-r01/a.svg --label "A=Quiet" \
+     --option B=work/logo-r01/b.svg --label "B=Bold" \
      --recommendation B --why "It reads at 16 px."
    ```
-   `round new` refuses to overwrite a `round.json` you wrote; edit it if you need a note the
-   flags do not cover. Keep hand-drawn marks the default.
-2. **Build and check.** `vst.py round finish ROUND` writes the contact sheet, the neighbour
-   page when sources exist, the file checks, a `review.md` template and the board.
-3. **Review.** `vst.py review ROUND` prints the machine facts and three plain questions. Answer
-   them, then write the critique:
+   `round new` never overwrites a `round.json`. Keep hand-drawn marks the default.
+2. **Build and check.** `vst.py round finish ROUND` writes the contact sheet, `look.png` (every
+   option on one screen), the neighbour page, the checks, a `review.md` template and the board.
+3. **Review.** `vst.py review ROUND` prints the machine facts and three plain questions. Look at
+   `look.png` once (never capture pages yourself), answer them, then write the critique:
    ```
    vst.py critique ROUND --verdict ready|fix --note "what you checked, or the one fix"
    ```
-   `critique` writes the exact first line the board reads into
-   `work/<round>/critique.md`. It refuses `ready` while machine problems remain; fix them first.
-   Taste tiles and internal pages do not need a critique.
+   `critique` writes the first line the board reads into `work/<round>/critique.md`; it
+   refuses `ready` while machine problems remain. Taste tiles and internal pages need none.
 4. **Show.** `vst.py board` and tell the client the question in the chat. A round without a
    required critique shows "I'm still checking"; never show a `Verdict: fix` round as final.
 5. **Fix** what the critique names, run `round finish` and `review` again, then show it.
 
 ## Decision 1: About you
 
-Goal: a one-page brief, written from the project and three short answers. Follow
-[strategy.md](../desks/strategy.md).
+Goal: a one-page brief, written from the project and three short answers. Read the parts of
+[strategy.md](../desks/strategy.md) that `next.read` names.
 
 1. `vst.py start` (add `--open` for the board). Show `intro` once, as it is; it ends with the
    first question (what it is and who it is for), and `next` is `wait`.
@@ -68,27 +66,29 @@ three different directions. Is this right?"
 
 ## Decision 2: Pick a direction
 
-Goal: three truly different directions, each already checked. Follow
-[identity.md](../desks/identity.md); build the marks by hand with a method from
-[logo-methods.md](../library/logo-methods.md), and choose a first palette and type with
-[colour.md](../library/colour.md) and [fonts.md](../library/fonts.md).
+Goal: three truly different directions, each already checked. Read only the parts of
+[identity.md](../desks/identity.md) and [logo-methods.md](../library/logo-methods.md) that
+`next.read` names. `vst.py palette` gives colours and `vst.py fonts find` fonts; open
+[colour.md](../library/colour.md) or [fonts.md](../library/fonts.md) only if a question remains.
 
-1. **Fonts first, with a yes.** Pick each direction's families with
-   `vst.py fonts find --script latin --genre sans` (add `--script arabic` for an Arabic name).
-   Ask once, before any lockup: name the families and their size, say the files come from the
-   `google/fonts` repository and are free under the OFL. `vst.py fonts fetch SLUG` without
-   `--yes` prints that question. Only after a yes: `vst.py fonts fetch SLUG --yes` for each.
-2. **Make the fonts available to VectorCraft** through its own font library (see "Fonts in
-   VectorCraft" in [identity.md](../desks/identity.md)), and tell the client in plain words:
-   "I am adding the fonts to VectorCraft's own font library so it can draw your name; nothing
-   goes into your system's font folders." Then set the names and outline them with
-   `vectorcraft-cli convert IN.svg OUT.svg --outline-text`. A `warnings` entry about a missing
-   or substituted font means stop and fix it; never deliver a lockup drawn in a fallback font.
-3. **Make three directions.** Draw three genuinely different marks (construction method, type
-   genre, colour temperature, density) in `work/directions-r01/`. Run `vst.py round new`, then
-   `vst.py round finish directions-r01`, `vst.py review`, `vst.py critique`, and `vst.py board`.
-   Start the step with `vst.py step directions --question "Which one feels most like you?"
-   --round directions-r01`.
+1. **Plan first, so the names never change.** Choose each direction's name, main colour and
+   fonts (`vst.py fonts find --script latin --genre sans`), then write them once:
+   ```
+   vst.py directions plan directions-r01 --name A=Sturdy --name B=Open --name C=Spark \
+     --color A=#7A2E1D --display A=archivo-black --text A=public-sans --note "A=Calm and plain" ...
+   ```
+   Its `tell_client` is the one font question: every direction by name, the families, the size,
+   the source and the OFL. Ask it, then run `if_yes` (`--yes`) or `if_no`. Keep these names.
+2. **Add the fonts to VectorCraft's own font library** (see "Fonts in VectorCraft" in
+   [identity.md](../desks/identity.md)) and say so: "nothing goes into your system's font
+   folders." Outline the names with `vectorcraft-cli convert IN.svg OUT.svg --outline-text`; a
+   `warnings` entry about a missing or substituted font means stop and fix it.
+3. **Draw three different marks** (construction method, type genre, colour temperature,
+   density) as `work/directions-r01/a.svg`, `b.svg`, `c.svg`, with an optional `a-lockup.svg`.
+   `vst.py directions sample directions-r01` makes each one's applied sample and returns the
+   exact `vst.py round new` command: pick `--recommendation`, run it, then `round finish`,
+   `review`, `critique`, `board`. Start the step with `vst.py step directions --question "Which
+   one feels most like you?" --round directions-r01`.
 4. Say what you would pick and why, in one or two sentences, and one line on each of the others.
    "you decide" is a fine answer: pick, say why, and record it as theirs to overturn.
 5. When they choose, record the directions gate and the logo gate with the same choice:
@@ -166,11 +166,11 @@ Goal: the full kit, built and checked, shown once. Nothing is locked until the c
     `kit approve` already writes `brand/HANDOVER.md`, the kit READMEs and
     `brand/build/rebuild.sh`; run `vst.py handover` if you need to refresh them. Read the
     summary to the client, say where `deliveries/launch/` and `kit/guidelines/` are, and list
-    placeholders and what could not be checked.
+    placeholders and what could not be checked. Fix each `audit:` warning first (`vst.py audit`).
 
     After the kit, `kit approve`, `handover` and `status` return one recommendation in
     `tell_client` and a `next` of `{"action": "ask", "if_yes": ..., "if_no": ...}`. Say the
-    `tell_client` line, ask the one question, then run `if_yes` or `if_no` (`package skip`).
+    `tell_client` line, ask the one question, then run `if_yes`, `if_no` or ("stop here") `if_stop`.
     Never list the whole catalogue. The first offer is **apply the brand**:
 
     ```

@@ -2,6 +2,40 @@
 
 ## Unreleased
 
+Field-test fixes, most of them aimed at smaller models, which slip wherever the CLI leaves a
+gap for them to fill:
+
+- `capture` and `qa` accept `work/...` and `brand/work/...` alike, so a model no longer makes
+  a nested `brand/brand/` folder.
+- `package stop --said "<their words>"` records "stop here" as one decision: every open
+  package is declined and the handover is next. Every package offer carries it as `if_stop`.
+- Branded store screenshots are framed at the screenshot's own shape, with no dark bands. A
+  stacked lockup is given enough room; `kit check` warns when a lockup's lines would fall
+  below 10 px in its slot. The dot of an i and other accents no longer count as a line of
+  their own, which had made a one-word lockup look like it needed twice the room.
+- The logo loop keeps only the first, poster and last frames after encoding, not every frame;
+  the field run's work folder went from 27 MB to 172 KB.
+- The apply plan reports changed and new files apart ("5 changed, 6 new").
+- `directions plan` fixes each direction's name, colour and fonts before anything is drawn,
+  so the font question and the board use the same names. `directions fonts` fetches every
+  planned family after one yes, and `directions sample` renders each direction's sample and
+  returns the exact `round new` command.
+- Every `next` gives an exact `vst.py` command for each answer (`if_yes`, `if_no`, `if_stop`,
+  `if_ready`, `if_fix`); a test holds every command to that contract. `status --brief`
+  returns only the step, the resume line and the next action.
+- `round finish` renders `look.png`: every option of the round on one screen, on the brand
+  background, on dark and in one colour, so the review looks at one image.
+- `vst.py audit` reports workspace slips: a nested workspace, loose files and stray folders in
+  `work/`, very large folders, hand-made direction samples, names that changed between plan,
+  board and decision, missing critiques and packages neither made nor declined. `handover`
+  lists the same findings in its warnings.
+- The next action of each making step names the guide sections it needs in `read`; the skill
+  says to read the quick path once and only what `read` names after that.
+- `vst.py mark start` writes a code-drawn starting shape (monogram, grid, emblem or abstract)
+  with its construction grid. The review refuses a mark that is still the unchanged starter.
+- The first message introduces a small brand studio instead of "I design how your project
+  looks", and the agent is told never to call the work a redesign.
+
 Documentation corrections:
 
 - The agent guides list all six after-kit packages and the current not-yet list, instead of the

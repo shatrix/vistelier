@@ -219,12 +219,61 @@ class ProductionTests(unittest.TestCase):
         self.assertTrue((self.ws / "deliveries" / "motion" /
                          "poster-square.png").is_file())
         self.assertTrue((self.ws / "deliveries" / "motion" / "README.md").is_file())
-        frame = (self.ws / "work" / "motion-r01" / "motion" / "frames" /
-                 "motion-square" / "frame-0002.svg").read_text(encoding="utf-8")
+        frames = self.ws / "work" / "motion-r01" / "motion" / "frames"
+        for size in ("motion-square", "motion-wide"):
+            # only the key frames stay: a field run kept 192 frames, about 27 MB
+            self.assertEqual(sorted(p.name for p in (frames / size).iterdir()),
+                             ["frame-0001.svg", "frame-0049.svg", "frame-0096.svg"], size)
+        frame = (frames / "motion-square" / "frame-0049.svg").read_text(encoding="utf-8")
         self.assertIn("<svg", frame)
         self.assertIn("url(#bg)", frame)
         self.assertIn("v1-bg", frame)
         self.assertEqual(load_state(self.ws)["packages"][-1]["status"], "done")
+
+    def test_motion_refuses_frames_through_a_link_and_prunes_only_frames(self):
+        from vistelier import motion
+        packages.start(self.ws, "motion-video", "motion-r01")
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "frame-0002.svg").write_text("keep", encoding="utf-8")
+        (self.ws / "work" / "motion-r01" / "motion").symlink_to(outside, target_is_directory=True)
+        with self.assertRaises(UserError) as cm:
+            motion.build(self.ws, "motion-r01", "motion-video")
+        self.assertIn("is a link", str(cm.exception))
+        self.assertEqual((outside / "frame-0002.svg").read_text(encoding="utf-8"), "keep")
+        folder = self.root / "frames"
+        folder.mkdir()
+        for name in ("frame-0001.svg", "frame-0002.svg", "frame-0002.png", "notes.txt"):
+            (folder / name).write_text("x", encoding="utf-8")
+        (folder / "frame-0003.svg").symlink_to(outside / "frame-0002.svg")
+        motion._prune_frames(folder)
+        self.assertEqual(sorted(p.name for p in folder.iterdir()),
+                         ["frame-0001.svg", "frame-0003.svg", "notes.txt"])
+        self.assertTrue((outside / "frame-0002.svg").is_file())
+
+    def test_motion_never_writes_through_a_link_in_the_frames_folder(self):
+        from vistelier import motion
+        packages.start(self.ws, "motion-video", "motion-r01")
+        target = self.root / "victim.txt"
+        target.write_text("untouched", encoding="utf-8")
+        frames = self.ws / "work" / "motion-r01" / "motion" / "frames" / "motion-square"
+        frames.mkdir(parents=True)
+        (frames / "frame-0002.svg").symlink_to(target)
+
+        def fake_svg(svg, png, width, height):
+            write_png(Path(png), 2, 2)
+
+        def fake_video(frames_dir, fps, out):
+            Path(out).write_bytes(b"fake mp4" * 20)
+
+        info = {"streams": [{"width": 1080, "height": 1080, "codec_name": "h264"}],
+                "format": {"duration": "4.0"}}
+        with mock.patch("vistelier.render.svg_to_png", side_effect=fake_svg), \
+                mock.patch("vistelier.render.frames_to_video", side_effect=fake_video), \
+                mock.patch("vistelier.render.video_info", return_value=info):
+            motion.build(self.ws, "motion-r01", "motion-video")
+        self.assertEqual(target.read_text(encoding="utf-8"), "untouched")
+        self.assertFalse((frames / "frame-0002.svg").is_symlink())
 
     def test_motion_video_has_no_copy_file(self):
         with self.assertRaises(UserError):

@@ -26,7 +26,10 @@ photo the client supplies.
 The client makes one decision at a time. `kit approve`, `handover` and `status` return the
 recommendation in `tell_client` and a `next` of `{"action": "ask", "if_yes": ..., "if_no":
 ...}`. Say the line, ask the one question, run `if_yes` or `if_no` (`vst.py package skip ID
---said "<their words>"`; the skip is recorded in the decisions and the journal).
+--said "<their words>"`; the skip is recorded in the decisions and the journal). If the client
+wants no more packages at all ("stop here", "that's enough"), run `if_stop`:
+`vst.py package stop --said "<their words>"` records every open package as declined at once,
+then hand over. Do not leave them open: the next `status` would offer them again.
 Show the first piece, get the answer, then build the rest. Each `package approve` and
 `package skip` refreshes `board/index.html`; the board shows the delivered packages and the
 next one. Never list the whole catalogue, and never offer sound, 3D, product screens, trailers,
@@ -89,7 +92,8 @@ This package is deliberately conservative.
    or theme file with the brand colours and fonts, the favicon, the page title.
 2. `vst.py apply plan --round <round> --file TARGET=SOURCE ...` writes a plan and a unified diff.
    It touches no project file.
-3. The plan is shown to the client. They approve the exact files.
+3. The plan is shown to the client. They approve the exact files. Say its `summary` ("2 changed
+   files and 3 new files"); `changed` and `new` list them.
 4. `vst.py apply run --round <round> --said "<their words>"` is the one approval. It refuses
    before the kit is approved and refuses a bare "ok", "go" or "continue". It backs up the
    targets, copies the approved files, records the change and never commits.
@@ -115,8 +119,10 @@ supported: say so plainly, and do not edit them by hand.
 
 Start with one hero image at **1920×1080**. After approval, build **1280×720**.
 
-- Put the screenshot at 16:9 beside a full-height brand panel: inverse logo, caption, dark
-  background. The panel is purposeful; no empty side bars.
+- The screenshot keeps its own shape, framed evenly on the dark background, beside a brand
+  panel as tall as the screenshot: inverse logo, caption. No bars around the screenshot. The
+  panel widens (up to a quarter of the image) so a stacked lockup's small line still reads;
+  past that, `package finish` warns.
 - Keep the frame quiet; the product is the subject.
 - Use the brand text family for the caption; no invented claims.
 - No demo, test or developer UI in the captured screen.
@@ -191,7 +197,8 @@ Start with one **1080×1080** silent logo loop. After approval, build the **1920
 
 The loop is four seconds at 24 fps, H.264, with no audio. It uses the approved logo, colours
 and type; there is no generative video. The MP4 and a poster PNG are in `deliveries/motion/`.
-The source SVG frames stay in `work/R/motion/frames/`. Check: exact size, H.264, four seconds,
+Three key frames (first, middle, last) stay as SVG in `work/R/motion/frames/`; the others are
+deleted after encoding and rebuilt on the next run. Check: exact size, H.264, four seconds,
 silent, README.
 
 ## Sizes

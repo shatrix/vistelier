@@ -22,7 +22,10 @@ check every result before the client sees it.
 3. Read the result. Show its `intro` in the client's chat, once, as it is (`tell_client` is
    the same text). It says what the studio can make, how it works and ends with the first
    question, so `next` is `wait`. After the answer, ask each line of `next.then_ask`, one at a
-   time. Every later result carries a short `tell_client` line in plain words; use it.
+   time. Every later result carries a short `tell_client` line in plain words; use it. Then
+   follow `next` exactly: run its `command` (then its `then`); for an `ask`, put the `prompt`
+   to the client and run `if_yes`, `if_no` or `if_stop` with their words in place of
+   `<their words>`; after a review, run `if_ready` or `if_fix`.
 4. If `missing_capabilities` is not empty, hand the install to the client straight away. You
    never install anything and never run `sudo`, not even to test it: installing software is
    the client's own decision, done in their own terminal. In plain words, say what each missing
@@ -34,25 +37,26 @@ check every result before the client sees it.
    terminal or `pipx ensurepath` may be needed before `playwright install chromium`. Never ask
    for a password in chat. When they say it is done, run `vst.py env` and report what changed.
    Until then, carry on with the tools that are there.
-5. When you come back to a project that already has a workspace, run `vst.py status` and say
-   its resume line to the client before anything else. Then follow `status.next`.
+5. When you come back to a project that already has a workspace, run `vst.py status --brief`
+   and say its resume line to the client before anything else. Then follow `status.next`.
 
 ## The quick path (the default)
 
 New workspaces start in quick mode: the client makes three decisions (About you, Pick a
 direction, Approve your kit) and you do the work between them, ending with a locked brand kit,
 brand guidelines and the launch files. Read [quick-path.md](references/method/quick-path.md)
-before you start and
-follow it. If the client wants more say, switch with `vst.py step <step> --mode full` and use
-the slower journey below.
+once, before you start, and follow it. Open another guide only when a `next` names it in
+`read` (`{"file": ..., "sections": [...]}`, a path from this skill's folder), and read only
+those sections; with no `sections`, read the file. If the client wants more say, switch with
+`vst.py step <step> --mode full` and use the slower journey below.
 
-Before you start a package after the kit, read [after-kit.md](references/packages/after-kit.md) and use
-`vst.py package list`; it carries the current catalogue and the exact commands.
+After the kit, each package offer's `read` names its part of
+[after-kit.md](references/packages/after-kit.md); `vst.py package list` shows the catalogue.
 
 ## The journey
 
-Nine steps. A diamond marks a gate: you stop and the client decides. Each step is described in
-[journey.md](references/method/journey.md); read it before you start a step.
+Nine steps. A diamond marks a gate: you stop and the client decides. On the slower journey
+(`--mode full`), read [journey.md](references/method/journey.md) before you start a step.
 
 | Step | What happens | Gate |
 |---|---|---|
@@ -75,6 +79,8 @@ icons from my logo"), skip discovery and taste. See "Short requests and experts"
 
 - Use plain words. Say "the main colour", not "the primary swatch". Explain a design term only
   if you must use it.
+- Call the work the brand: the logo, colours, fonts and launch files. Never call it a redesign;
+  the product's screens stay as they are unless the client approves the apply package.
 - Show, do not ask. Put real work on the board and let the client react. Do not ask them to
   describe a style.
 - One decision at a time. Offer two to four options, say which one you would pick and why.
@@ -171,9 +177,10 @@ Always run from the client's project folder, as `python3 <skill dir>/scripts/vst
 (or pass `--project DIR`). Never run it from inside the skill's own folder: `init`, `start` and
 the other commands refuse it, since the next install would delete the workspace. Every command
 except `version` takes `--project DIR` (default: the current folder; run inside `brand/`, a
-command finds the project above it) and prints one JSON
-object: `{"ok": true, ...}`, or `{"ok": false, "error": "..."}` with exit 1. `check`, `lint`,
-`qa`, `export launch`, `brand check`, `kit check` and `package check` are reports: they print `"ok": true` and
+command finds the project above it). A file path may be given from the workspace
+(`work/r01/a.png`) or from the project root (`brand/work/r01/a.png`); both mean the same file.
+Each command prints one JSON object: `{"ok": true, ...}`, or `{"ok": false, "error": "..."}` with exit 1. `check`, `lint`,
+`qa`, `audit`, `export launch`, `brand check`, `kit check` and `package check` are reports: they print `"ok": true` and
 exit 1 when they find problems.
 If a `brand/` folder that Vistelier did not make already exists, `start` stops; run it again
 with `--folder vistelier`.
@@ -181,13 +188,14 @@ with `--folder vistelier`.
 | Command | What it does |
 |---|---|
 | `vst.py start [--folder NAME] [--mode quick\|full] [--open]` | Step 0 in one go: workspace, scan, tools, welcome board; returns `intro`, `services`, `next` |
-| `vst.py status` | Step, gates, current round, resume line, services and the next action |
+| `vst.py status [--brief]` | Step, gates, current round, resume line, services and the next action; `--brief` keeps only the step, resume line and next action |
 | `vst.py step STEP [--question Q] [--round ID] [--mode quick\|full]` | Move to a step; record what you wait for; returns the next action; `--mode` switches mode; `--round ""` clears |
 | `vst.py decide --gate G --chosen C --why W [--said S] [--shown A,B] [--rejected-json J]` | Record a decision; returns the next step |
 | `vst.py board [--round ID] [--open]` | Build `board/index.html` |
 | `vst.py lock PART --note N` | Lock an approved brand part (`colors`, `logo`, `typography`, ...) |
 | `vst.py unlock PART` | Unlock a part, only when the client asks for a change |
 | `vst.py check` | List locked parts that changed; exits 1 if any |
+| `vst.py audit` | Report workspace slips (nested `brand/brand/`, stray work folders, hand-made samples, renamed directions, open packages, missing critiques); exits 1 on problems; `handover` lists them too |
 | `vst.py tokens [--approved]` | Write design tokens (colours, fonts, type sizes, motion) to `kit/tokens/`; `--approved` also checks roles, type licence and contrast pairs, and writes nothing if one fails (use it at the system gate) |
 | `vst.py palette (--mood M \| --from HEX) [--neutral HEX] [--write]` | Build a palette with guaranteed contrast; `--neutral` tints the background, surface, text and muted roles with a second colour; `--write` saves it to `brand.json` (refuses if `colors` is locked) |
 | `vst.py fonts find [--script S] [--genre G]` | List open-licence families from the catalogue |
@@ -198,6 +206,10 @@ with `--folder vistelier`.
 | `vst.py brand type-scale 14,16,20,28,40` | Set the typography scale |
 | `vst.py brand voice [--tone T] [--use U] [--avoid A]` | Set voice lines (comma-separated; repeatable) |
 | `vst.py brand check` | Report draft problems and empty kit fields; exits 1 on problems |
+| `vst.py directions plan ROUND --name A=N --color A=HEX --display A=SLUG --text A=SLUG ...` | Fix each direction's name, colour and fonts before drawing; returns the one font question |
+| `vst.py directions fonts ROUND --yes\|--stand-in` | Fetch every planned font after the yes, or note stand-ins |
+| `vst.py directions sample ROUND` | Render each direction's applied sample from its mark; returns the exact `round new` command |
+| `vst.py mark start ROUND ID --method grid\|monogram\|emblem\|abstract [--color HEX]` | Write a code-drawn starting shape and its construction grid; the review refuses it unchanged |
 | `vst.py round new ROUND --gate G --question Q --option ID=FILE ...` | Write a valid `round.json` without hand-editing JSON |
 | `vst.py round finish ROUND` | Build the sheet, neighbour page when possible, checks, review template and board |
 | `vst.py review ROUND` | Print machine facts and the few questions the reviewer must answer |
@@ -211,6 +223,7 @@ with `--folder vistelier`.
 | `vst.py package finish ID` | Build the first piece only |
 | `vst.py package approve ID --said TEXT` | Record the first-piece approval; build the rest |
 | `vst.py package skip ID --said TEXT` | The client does not want it now; recorded, and the offer moves on |
+| `vst.py package stop --said TEXT` | The client says "stop here": every open package is recorded as declined; then hand over |
 | `vst.py package check ID` | Report package state and files |
 | `vst.py capture FILE_OR_URL --out PNG [--width W] [--height H]` | Capture a local page or loopback URL inside the workspace |
 | `vst.py apply plan --round R --file TARGET=SOURCE ...` | Write a diff; touch no product file |
@@ -218,7 +231,7 @@ with `--folder vistelier`.
 | `vst.py apply undo --round R` | Restore the before-apply files |
 | `vst.py sheet ROUND [--brand]` | Build `work/ROUND/sheet.html`: each option's mark at real sizes, on dark, as a silhouette, and a line of each brand font; `--brand` builds the one-page `work/ROUND/brand-sheet.html` instead |
 | `vst.py export launch [--draft [--round ID]]` | Compose the launch files into `deliveries/launch/` (needs the logo locked); `--draft` writes them to `work/ROUND/launch/` to show before the client's yes |
-| `vst.py qa FILE... [--width W] [--height H] [--no-text]` | Check size, PNG dimensions, ICO sizes, SVG text; paths as seen from the project root, or from `--project` |
+| `vst.py qa FILE... [--width W] [--height H] [--no-text]` | Check size, PNG dimensions, ICO sizes, SVG text; paths from the project root or the workspace |
 | `vst.py tiles ROUND [--count N]` | Build `work/ROUND/taste.html`: 6 to 9 contrasting style tiles, lettered, to react to |
 | `vst.py taste ROUND --right A,C --wrong F [--note N]` | Record the reactions in `records/taste.json`: a lean per pair of opposites, a list to avoid (two or more wrong tiles) and a `maybe_avoid` list (one wrong tile) |
 | `vst.py neighbours ROUND --mark FILE [...]` | Build `work/ROUND/neighbours.html`: your marks beside the client's reference files or your convention sketches (from `records/references/sketches/` and `work/ROUND/conventions/`) |

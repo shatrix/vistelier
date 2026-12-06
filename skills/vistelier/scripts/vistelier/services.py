@@ -194,7 +194,7 @@ def build_intro(project_name: str, type_label: str, now: list[dict],
     """The first message to the client: short, plain, and ending in one question."""
     name = project_name.strip() or "this project"
     lines = [
-        "Hi, I'm Vistelier. I design how your project looks, right here on your computer.",
+        "Hi, I'm Vistelier, a small brand studio right here on your computer.",
         "",
         f"For {name} I can make:",
     ]

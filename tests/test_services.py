@@ -62,7 +62,9 @@ class ServicesTests(unittest.TestCase):
         offering = services.for_type(self.manifest, "game")
         text = services.build_intro("Example Project", "Game", offering["now"],
                                     self.manifest["not_yet_summary"], offering["packages"])
-        self.assertIn("Vistelier", text)
+        # "Design how it looks" read as a redesign of the screens; the studio makes a brand.
+        self.assertEqual(text.splitlines()[0],
+                         "Hi, I'm Vistelier, a small brand studio right here on your computer.")
         self.assertIn("For Example Project I can make", text)
         self.assertIn("Not yet", text)
         self.assertIn("How it works, in three steps:", text)
@@ -80,7 +82,7 @@ class ServicesTests(unittest.TestCase):
         self.assertIn("No AI image, video, voice or music generators, and nothing is "
                       "uploaded", text)
         for banned in ("vst.py", "SoundCraft", "EffectCraft", "tokens", "locks", "quick mode",
-                       "full mode", "package catalogue", "design values", "SaaS"):
+                       "full mode", "package catalogue", "design values", "SaaS", "redesign"):
             self.assertNotIn(banned, text)
 
     def test_intro_ends_with_one_question(self):
