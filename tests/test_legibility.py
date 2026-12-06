@@ -42,6 +42,33 @@ class DecodeTests(unittest.TestCase):
         alpha = [bytes(255 if c == "X" else 0 for c in row) for row in grid]
         self.assertEqual(legibility.line_heights(28, 6, alpha), [3, 1])
 
+    def test_a_dot_or_accent_over_a_line_is_not_a_line(self):
+        # "i" dots above a word, then a small second line: the dots are marks on the word,
+        # so the rows that count are the word (3) and the small line (1)
+        # the right-hand dot overhangs the word by one column, as a round dot does
+        grid = ["X.....................X......X",
+                "X.............................",
+                "X...................XXXXXXXXX.",
+                "X...................XXXXXXXXXX",
+                "X...................XXXXXXXXXX",
+                "X.............................",
+                "X...................XXXXXX...."]
+        alpha = [bytes(255 if c == "X" else 0 for c in row) for row in grid]
+        self.assertEqual(legibility.line_heights(30, 7, alpha), [3, 1])
+        # a single-line word with a dot over it is one line, not two
+        one = [row[:30] for row in grid[:5]]
+        alpha = [bytes(255 if c == "X" else 0 for c in row) for row in one]
+        self.assertEqual(legibility.line_heights(30, 5, alpha), [])
+
+    def test_a_short_line_wider_than_a_quarter_still_counts(self):
+        # a small eyebrow over a wide word is a real line, however short
+        grid = ["X...................XXXX......",
+                "X.............................",
+                "X...................XXXXXXXXXX",
+                "X...................XXXXXXXXXX"]
+        alpha = [bytes(255 if c == "X" else 0 for c in row) for row in grid]
+        self.assertEqual(legibility.line_heights(30, 4, alpha), [1, 2])
+
 
 @unittest.skipUnless(RSVG, "rsvg-convert is not installed")
 class MeasureTests(unittest.TestCase):

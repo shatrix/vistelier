@@ -11,7 +11,8 @@ gap for them to fill:
   package is declined and the handover is next. Every package offer carries it as `if_stop`.
 - Branded store screenshots are framed at the screenshot's own shape, with no dark bands. A
   stacked lockup is given enough room; `kit check` warns when a lockup's lines would fall
-  below 10 px in its slot.
+  below 10 px in its slot. The dot of an i and other accents no longer count as a line of
+  their own, which had made a one-word lockup look like it needed twice the room.
 - The logo loop keeps only the first, poster and last frames after encoding, not every frame;
   the field run's work folder went from 27 MB to 172 KB.
 - The apply plan reports changed and new files apart ("5 changed, 6 new").

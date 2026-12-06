@@ -17,6 +17,7 @@ from .cli_util import UserError
 
 REFERENCE_WIDTH = 1000  # rendered width for the measurement
 MIN_LINE_PX = 10        # a line of lettering shorter than this does not read on a screen
+MARK_SHARE = 0.25       # a row covering less of the line beside it than this is a dot or accent
 
 
 def decode_png(data: bytes) -> tuple[int, int, list[bytes]]:
@@ -81,15 +82,31 @@ def _runs(flags: list[bool], min_gap: int) -> list[tuple[int, int]]:
     return [(a, b) for a, b in runs]
 
 
+def _is_mark(cols: list[int], tall: int, beside: list[int]) -> bool:
+    """True when a row of ink is a dot or accent riding on the line beside it: it covers less
+    than MARK_SHARE of that line's columns and sits inside that line's width. A round dot may
+    overhang its stem, so the width is widened by the row's own height."""
+    return (bool(beside) and len(cols) < MARK_SHARE * len(beside)
+            and beside[0] - tall <= cols[0] and cols[-1] <= beside[-1] + tall)
+
+
 def line_heights(width: int, height: int, alpha: list[bytes]) -> list[int]:
-    """The height of every row of ink in each side-by-side block that has two or more rows."""
+    """The height of every row of ink in each side-by-side block that has two or more rows.
+    Dots and accents (the dot of an i, an acute) leave their own thin row above or below the
+    word; they are marks on that line, not a line of lettering, so they are left out."""
     ink = [[v > 127 for v in row] for row in alpha]
     columns = [any(ink[y][x] for y in range(height)) for x in range(width)]
     blocks = _runs(columns, max(2, width // 100))
     heights: list[int] = []
     for x0, x1 in blocks:
         rows = [any(ink[y][x0:x1]) for y in range(height)]
-        lines = _runs(rows, 1)  # any empty row splits two lines
+        found = _runs(rows, 1)  # any empty row splits two lines
+        cols = [[x for x in range(x0, x1) if any(ink[y][x] for y in range(a, b))]
+                for a, b in found]
+        lines = [found[i] for i in range(len(found))
+                 if not any(_is_mark(cols[i], found[i][1] - found[i][0], cols[j])
+                            for j in (i - 1, i + 1)
+                            if 0 <= j < len(found))]
         if len(lines) >= 2:
             heights += [b - a for a, b in lines]
     return heights
